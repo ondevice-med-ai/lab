@@ -1,0 +1,100 @@
+# EXP-001 - Benchmarking local AI pipelines for clinical laboratory report extraction
+
+Protocol version 0.1 (2026-11-25). Changes after the first official run require a new version
+and a dated note in `docs/LAB_NOTEBOOK.md`.
+
+## 1. Question
+On a consumer laptop (RTX 4050 6 GB, 16 GB RAM, Windows 11), how do four pipeline families
+compare in **faithful extraction** of laboratory results (analyte, value, unit, reference range,
+flag, comments, dates, issuer) and in **cost** (latency, memory, disk)?
+
+Sub-questions:
+- Q1. Where do errors originate: reading (OCR/vision) or structuring (row/column assignment)?
+- Q2. Do generative models introduce errors that deterministic pipelines do not (invented rows,
+  normalised units, values from the "Previous" column, invented ranges) and vice versa?
+- Q3. How much do layout and rendition (native PDF / clean image / scan) change the ranking?
+- Q4. When is an LLM worth its cost: everywhere, nowhere, or only on rows that rules fail (D)?
+
+This is an **exploratory pilot**. No confirmatory hypotheses; observations will motivate
+confirmatory tests in later experiments.
+
+## 2. Data
+- `datasets/labsynth/v0.1` (ADR-0002): 12 contents x 4 layouts x 3 renditions; 1,064 GT rows.
+  **Dev** C001-C006 (development, prompts, rules), **holdout** C007-C012 (sealed until freeze).
+- External smoke: GritWorks synthetic lab-report sample (CC BY 4.0), after writing an adapter
+  to the output contract. Reported separately, never pooled with labsynth.
+- Controls: blank page (expected: zero results).
+
+## 3. Pipelines - first batch (circumscribed)
+All emit the contract in ADR-0003. Multi-page documents: A processes each page independently
+and concatenates results in page order (document fields: first non-null). Others process the
+whole document.
+
+| ID | Family | Input | Components | Notes |
+|---|---|---|---|---|
+| A-gemma | A | PNG / scan JPEG | Gemma 4 E2B UD-Q4_K_XL + mmproj F16, llama.cpp | native PDF rendition = its 200-DPI PNG |
+| A-qwen | A | PNG / scan JPEG | Qwen3.5-4B UD-Q4_K_XL + mmproj F16, llama.cpp | idem |
+| B-textlayer-{gemma,qwen} | B | native PDF | pypdfium2 text layer -> LLM (text only) | "perfect OCR" control for digital PDFs (isolates structuring, Q1) |
+| B-docling-{gemma,qwen} | B | all | Docling (pinned) markdown -> LLM | Docling default OCR on images |
+| C-docling-rules | C | all | Docling table cells -> header mapping + regex | no generative model |
+| C-ocr-rules | C | images | PaddleOCR (PP-OCRv5/v6) or RapidOCR word boxes -> row/column clustering -> regex | engine chosen after install feasibility (open Q2) |
+| D-hybrid | D | all | best C + validators; LLM (Gemma E2B) only on rows/pages that fail validation | report LLM call rate |
+
+Prompt: `experiments/EXP-001/prompts/extract-v0.1.md` (frozen for the batch; text pipelines use
+the same instructions with "attached report" replaced by the text block).
+
+Not in this batch: unconstrained decoding, other quantisations (EXP-004), other models (EXP-002),
+fine-tuning (only if error analysis justifies it).
+
+## 4. Measurements
+Quality (ADR-0005): detection and correct-record P/R/F1; per-field exact/equivalent/missing/
+fabricated/wrong; **critical error counts** (value, unit, range, misattribution) with subtypes;
+omissions, invented and duplicate rows; flags missed/fabricated; document fields; notes;
+schema validity; documents with zero errors. Lenient and strict end-to-end views.
+
+Cost: model load time (server start -> healthy); first request after load ("cold") and
+subsequent ("warm") wall time; prefill/decode tokens and tok/s; peak device VRAM (nvidia-smi,
+with idle baseline) and peak process RSS - separately; weights and projector file sizes; download
+size; total deployment disk (runtime + weights + Python environment for B/C/D); timeouts, OOM,
+crashes as outcomes. Model file size is not reported as memory.
+
+## 5. Procedure
+1. Develop pipelines on **dev** documents only. Record every prompt/rule change in git.
+2. Freeze: tag `exp001-freeze-N`; configs, prompt, dataset manifest hash and code commit are
+   recorded in each `run.json`.
+3. Official run: every pipeline on dev + holdout, all applicable renditions, one pass
+   (greedy decoding; determinism checked by re-running 4 documents).
+   Latency: first request after load recorded separately; 3 warm repetitions on 4 dev documents.
+4. Score (`omai score`), report (`omai report`), error analysis on `records.jsonl`.
+5. Holdout results are reported as obtained, even if worse; no post-hoc tuning on holdout.
+
+## 6. Analysis plan
+- Report per pipeline x rendition, plus per layout. Headline numbers on holdout; dev in appendix.
+- Uncertainty: cluster bootstrap over contents (6 holdout contents) - expect wide intervals; with
+  this size only large differences are interpretable.
+- Never rank pipelines on a single aggregate; critical error counts are shown next to every
+  accuracy figure. Cost/quality shown as separate panels (no dual axes).
+- Negative results (e.g. "LLM adds nothing over rules on native PDFs") are first-class findings.
+
+## 7. Validity safeguards
+GT generated before rendering; systems read only `docs/`; raw outputs stored before scoring;
+scorer validated with injected errors; same documents, prompt, decoding and hardware for all
+pipelines; differences in preprocessing are documented per pipeline; runs execute one at a time
+with no other GPU workload; all failures kept in denominators (strict view).
+
+Threats: synthetic, generator-specific layouts (mitigated by GritWorks external check);
+small n; physiologically incoherent values; mild synthetic scans; single machine; device-level VRAM.
+
+## 8. Feasibility status (2026-11-25, not official)
+Pipeline A smoke on 4 dev pages: both models load in 6 GB, honour the schema, return zero rows
+on a blank page. Gemma: 96.1% correct / 72.4% exact rows, 1 critical (range), median 25.7 s/page,
+peak VRAM 3.3 GB. Qwen: 100% / 96.1%, 0 critical, 38.0 s/page, 4.4 GB.
+Source: `experiments/EXP-001/reports/2026-11-25_feasibility-smoke-A/` (generated).
+
+## 9. Open questions
+- Q-open-1: Docling version pin and whether its default OCR on Windows needs torch CUDA or runs
+  acceptably on CPU.
+- Q-open-2: PaddleOCR on Windows (paddlepaddle CPU vs GPU wheel) vs RapidOCR (same PP-OCR models
+  via ONNX Runtime) - pick the one that installs reproducibly; document the substitution.
+- Q-open-3: whether to cap output length or use a compact output format (decode dominates latency).
+- Q-open-4: traceability metric (page/bbox provenance) - contract v0.2?

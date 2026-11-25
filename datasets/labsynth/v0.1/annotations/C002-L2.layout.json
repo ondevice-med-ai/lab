@@ -1,0 +1,650 @@
+{
+  "doc_id": "C002-L2",
+  "layout_id": "L2",
+  "page_size_pt": [
+    595.2755905511812,
+    841.8897637795277
+  ],
+  "n_pages": 1,
+  "coordinate_system": "PDF points, origin top-left",
+  "fields": [
+    {
+      "path": "document/lab_name",
+      "text": "St. Aurelia General Hospital - Laboratory Medicine",
+      "page": 1,
+      "bbox_pt": [
+        131.6,
+        36,
+        463.67,
+        51.75
+      ]
+    },
+    {
+      "path": "document/lab_address/0",
+      "text": "9 Cathedral Way",
+      "page": 1,
+      "bbox_pt": [
+        266.89,
+        56,
+        328.39,
+        65.45
+      ]
+    },
+    {
+      "path": "document/lab_address/1",
+      "text": "Port Linden, KV 10458",
+      "page": 1,
+      "bbox_pt": [
+        255.63,
+        67,
+        339.64,
+        76.45
+      ]
+    },
+    {
+      "path": "patient/name",
+      "text": "NORTHCOTT, Sawyer",
+      "page": 1,
+      "bbox_pt": [
+        123,
+        92,
+        213.76,
+        101.97
+      ]
+    },
+    {
+      "path": "document/accession",
+      "text": "T70213925",
+      "page": 1,
+      "bbox_pt": [
+        383,
+        92,
+        426.8,
+        101.97
+      ]
+    },
+    {
+      "path": "patient/date_of_birth",
+      "text": "22 Oct 1946",
+      "page": 1,
+      "bbox_pt": [
+        123,
+        105,
+        169.97,
+        114.97
+      ]
+    },
+    {
+      "path": "document/physician",
+      "text": "Dr. Sawyer Oakhurst",
+      "page": 1,
+      "bbox_pt": [
+        383,
+        105,
+        463.47,
+        114.97
+      ]
+    },
+    {
+      "path": "patient/sex",
+      "text": "M",
+      "page": 1,
+      "bbox_pt": [
+        123,
+        118,
+        131.45,
+        127.97
+      ]
+    },
+    {
+      "path": "patient/mrn",
+      "text": "SYN9578573",
+      "page": 1,
+      "bbox_pt": [
+        383,
+        118,
+        435.25,
+        127.97
+      ]
+    },
+    {
+      "path": "document/collection_date",
+      "text": "12 Jun 2025",
+      "page": 1,
+      "bbox_pt": [
+        123,
+        131,
+        169.45,
+        140.97
+      ]
+    },
+    {
+      "path": "document/collection_time",
+      "text": "08:55",
+      "page": 1,
+      "bbox_pt": [
+        174.45,
+        131,
+        196.09,
+        140.97
+      ]
+    },
+    {
+      "path": "document/report_date",
+      "text": "13 Jun 2025",
+      "page": 1,
+      "bbox_pt": [
+        383,
+        131,
+        429.45,
+        140.97
+      ]
+    },
+    {
+      "path": "document/report_time",
+      "text": "09:55",
+      "page": 1,
+      "bbox_pt": [
+        434.45,
+        131,
+        456.09,
+        140.97
+      ]
+    },
+    {
+      "path": "panels/0",
+      "text": "Complete Blood Count",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        178,
+        154.56,
+        189.55
+      ]
+    },
+    {
+      "path": "results/r01/analyte",
+      "text": "WBC",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        196,
+        69.78,
+        206.5
+      ]
+    },
+    {
+      "path": "results/r01/value",
+      "text": "13.3",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        196,
+        259.5,
+        206.5
+      ]
+    },
+    {
+      "path": "results/r01/unit",
+      "text": "x10^9/L",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        196,
+        345.58,
+        206.5
+      ]
+    },
+    {
+      "path": "results/r01/reference_range",
+      "text": "(4.0-11.0)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        196,
+        441.99,
+        206.5
+      ]
+    },
+    {
+      "path": "results/r01/flag",
+      "text": "High",
+      "page": 1,
+      "bbox_pt": [
+        502,
+        196,
+        523.12,
+        206.5
+      ]
+    },
+    {
+      "path": "results/r02/analyte",
+      "text": "RBC",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        211,
+        67.01,
+        221.5
+      ]
+    },
+    {
+      "path": "results/r02/value",
+      "text": "5.57",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        211,
+        259.5,
+        221.5
+      ]
+    },
+    {
+      "path": "results/r02/unit",
+      "text": "x10^12/L",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        211,
+        350.58,
+        221.5
+      ]
+    },
+    {
+      "path": "results/r02/reference_range",
+      "text": "(4.20-5.90)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        211,
+        446.99,
+        221.5
+      ]
+    },
+    {
+      "path": "results/r03/analyte",
+      "text": "Hemoglobin",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        226,
+        97.0,
+        236.5
+      ]
+    },
+    {
+      "path": "results/r03/value",
+      "text": "128",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        226,
+        257.0,
+        236.5
+      ]
+    },
+    {
+      "path": "results/r03/unit",
+      "text": "g/L",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        226,
+        325.89,
+        236.5
+      ]
+    },
+    {
+      "path": "results/r03/reference_range",
+      "text": "(120-175)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        226,
+        441.99,
+        236.5
+      ]
+    },
+    {
+      "path": "results/r04/analyte",
+      "text": "Hematocrit",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        241,
+        91.99,
+        251.5
+      ]
+    },
+    {
+      "path": "results/r04/value",
+      "text": "0.46",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        241,
+        259.5,
+        251.5
+      ]
+    },
+    {
+      "path": "results/r04/unit",
+      "text": "L/L",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        241,
+        327.0,
+        251.5
+      ]
+    },
+    {
+      "path": "results/r04/reference_range",
+      "text": "(0.36-0.52)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        241,
+        446.99,
+        251.5
+      ]
+    },
+    {
+      "path": "results/r05/analyte",
+      "text": "MCV",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        256,
+        69.78,
+        266.5
+      ]
+    },
+    {
+      "path": "results/r05/value",
+      "text": "108.6",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        256,
+        264.5,
+        266.5
+      ]
+    },
+    {
+      "path": "results/r05/unit",
+      "text": "fL",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        256,
+        321.44,
+        266.5
+      ]
+    },
+    {
+      "path": "results/r05/reference_range",
+      "text": "(80.0-100.0)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        256,
+        451.99,
+        266.5
+      ]
+    },
+    {
+      "path": "results/r05/flag",
+      "text": "High",
+      "page": 1,
+      "bbox_pt": [
+        502,
+        256,
+        523.12,
+        266.5
+      ]
+    },
+    {
+      "path": "results/r06/analyte",
+      "text": "MCH",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        271,
+        69.78,
+        281.5
+      ]
+    },
+    {
+      "path": "results/r06/value",
+      "text": "27.6",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        271,
+        259.5,
+        281.5
+      ]
+    },
+    {
+      "path": "results/r06/unit",
+      "text": "pg",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        271,
+        322.0,
+        281.5
+      ]
+    },
+    {
+      "path": "results/r06/reference_range",
+      "text": "(27.0-33.0)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        271,
+        446.99,
+        281.5
+      ]
+    },
+    {
+      "path": "results/r07/analyte",
+      "text": "MCHC",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        286,
+        76.45,
+        296.5
+      ]
+    },
+    {
+      "path": "results/r07/value",
+      "text": "351",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        286,
+        257.0,
+        296.5
+      ]
+    },
+    {
+      "path": "results/r07/unit",
+      "text": "g/L",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        286,
+        325.89,
+        296.5
+      ]
+    },
+    {
+      "path": "results/r07/reference_range",
+      "text": "(320-360)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        286,
+        441.99,
+        296.5
+      ]
+    },
+    {
+      "path": "results/r08/analyte",
+      "text": "RDW",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        301,
+        70.33,
+        311.5
+      ]
+    },
+    {
+      "path": "results/r08/value",
+      "text": "12.1",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        301,
+        259.5,
+        311.5
+      ]
+    },
+    {
+      "path": "results/r08/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        301,
+        320.33,
+        311.5
+      ]
+    },
+    {
+      "path": "results/r08/reference_range",
+      "text": "(11.5-14.5)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        301,
+        446.99,
+        311.5
+      ]
+    },
+    {
+      "path": "results/r09/analyte",
+      "text": "Platelets",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        316,
+        80.89,
+        326.5
+      ]
+    },
+    {
+      "path": "results/r09/value",
+      "text": "310",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        316,
+        257.0,
+        326.5
+      ]
+    },
+    {
+      "path": "results/r09/unit",
+      "text": "x10^9/L",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        316,
+        345.58,
+        326.5
+      ]
+    },
+    {
+      "path": "results/r09/reference_range",
+      "text": "(150-400)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        316,
+        441.99,
+        326.5
+      ]
+    },
+    {
+      "path": "results/r09/comment",
+      "text": "Platelet clumps seen; count may be underestimated.",
+      "page": 1,
+      "bbox_pt": [
+        84.0,
+        329,
+        271.22,
+        338.45
+      ]
+    },
+    {
+      "path": "results/r10/analyte",
+      "text": "MPV",
+      "page": 1,
+      "bbox_pt": [
+        47,
+        344,
+        68.67,
+        354.5
+      ]
+    },
+    {
+      "path": "results/r10/value",
+      "text": "10.2",
+      "page": 1,
+      "bbox_pt": [
+        242,
+        344,
+        259.5,
+        354.5
+      ]
+    },
+    {
+      "path": "results/r10/unit",
+      "text": "fL",
+      "page": 1,
+      "bbox_pt": [
+        312,
+        344,
+        321.44,
+        354.5
+      ]
+    },
+    {
+      "path": "results/r10/reference_range",
+      "text": "(7.5-11.5)",
+      "page": 1,
+      "bbox_pt": [
+        402,
+        344,
+        441.99,
+        354.5
+      ]
+    },
+    {
+      "path": "notes/0",
+      "text": "Reference intervals are method-specific and apply to adults.",
+      "page": 1,
+      "bbox_pt": [
+        51,
+        380,
+        278.94,
+        389.98
+      ]
+    }
+  ]
+}

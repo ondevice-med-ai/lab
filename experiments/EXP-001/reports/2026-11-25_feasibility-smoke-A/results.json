@@ -1,0 +1,118 @@
+{
+  "title": "EXP-001 feasibility smoke - pipeline A (page image -> VLM -> JSON), llama.cpp b12686, RTX 4050 6 GB",
+  "caveat": "Feasibility smoke, NOT an official EXP-001 result: 4 single-page DEV documents (76 result rows), one run per model, one blank-page control. Synthetic data; not clinical validation.",
+  "rows": [
+    {
+      "run_id": "20261125T013119Z_smoke-A_gemma4-e2b-it-ud-q4_k_xl_ec0ba7",
+      "label": "gemma4-e2b-it-ud-q4_k_xl",
+      "pipeline": "A",
+      "official": false,
+      "kind": "feasibility_smoke",
+      "n_documents": 4,
+      "n_schema_valid": 4,
+      "n_gt_records": 76,
+      "n_matched": 76,
+      "record_correct_pct": 96.1,
+      "record_exact_pct": 72.4,
+      "strict_e2e_correct_pct": 96.1,
+      "n_omitted": 0,
+      "n_hallucinated": 0,
+      "n_duplicate": 0,
+      "critical_value_wrong": 0,
+      "critical_unit_wrong": 0,
+      "critical_range_wrong": 1,
+      "critical_misattribution": 0,
+      "flag_missing": 2,
+      "flag_fabricated": 1,
+      "fields_fabricated": 0,
+      "documents_perfect": 2,
+      "median_wall_s_per_page": 25.69,
+      "load_time_s": 8.63,
+      "vram_peak_mib_device": 3273,
+      "vram_idle_mib_device": 0,
+      "server_rss_peak_gib": 2.45,
+      "model_files_gb": 4.17
+    },
+    {
+      "run_id": "20261125T013352Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_2f56d6",
+      "label": "qwen3.5-4b-ud-q4_k_xl",
+      "pipeline": "A",
+      "official": false,
+      "kind": "feasibility_smoke",
+      "n_documents": 4,
+      "n_schema_valid": 4,
+      "n_gt_records": 76,
+      "n_matched": 76,
+      "record_correct_pct": 100.0,
+      "record_exact_pct": 96.1,
+      "strict_e2e_correct_pct": 100.0,
+      "n_omitted": 0,
+      "n_hallucinated": 0,
+      "n_duplicate": 0,
+      "critical_value_wrong": 0,
+      "critical_unit_wrong": 0,
+      "critical_range_wrong": 0,
+      "critical_misattribution": 0,
+      "flag_missing": 0,
+      "flag_fabricated": 0,
+      "fields_fabricated": 0,
+      "documents_perfect": 4,
+      "median_wall_s_per_page": 37.99,
+      "load_time_s": 6.02,
+      "vram_peak_mib_device": 4355,
+      "vram_idle_mib_device": null,
+      "server_rss_peak_gib": 3.44,
+      "model_files_gb": 3.58
+    }
+  ],
+  "provenance": [
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013119Z_smoke-A_gemma4-e2b-it-ud-q4_k_xl_ec0ba7/run.json",
+      "sha256": "627cb5ba3d017affb4f4dfa8c8bea32cd8367aa7d0dbfd44de7b3ec3129220be"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013119Z_smoke-A_gemma4-e2b-it-ud-q4_k_xl_ec0ba7/scores/aggregate.json",
+      "sha256": "04dad9059ae13449d80e23f6e30ebc115af7b25d6207fa5a8b501bfc89cccfbb"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013119Z_smoke-A_gemma4-e2b-it-ud-q4_k_xl_ec0ba7/predictions/C001-L1__png.json",
+      "sha256": "039be6f18658bf3c0a40ac2fa0b096120417459471dedc5d3c1f3d423d481169"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013119Z_smoke-A_gemma4-e2b-it-ud-q4_k_xl_ec0ba7/predictions/C002-L3__png.json",
+      "sha256": "5a5d88327491ad4dada1abfc0b89d2b2be3615aa810149ce429d8d138aacc348"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013119Z_smoke-A_gemma4-e2b-it-ud-q4_k_xl_ec0ba7/predictions/C003-L4__png.json",
+      "sha256": "2fd6dad7d198d821eac81420e984c0c1f51ce912e58e0f88493fc57c42ac868a"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013119Z_smoke-A_gemma4-e2b-it-ud-q4_k_xl_ec0ba7/predictions/C005-L2__scan.json",
+      "sha256": "6f28d22e68c53f1b3ae04dbad753d02fe0c51ab1287f2465b4d0afdf12815d05"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013352Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_2f56d6/run.json",
+      "sha256": "5e2d4e702075c5ef20e73a9405b28a956b5400733412870cf31572c2759b66d1"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013352Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_2f56d6/scores/aggregate.json",
+      "sha256": "0dfa2580e3d8f083a5e336d0ea8abb42d036a4ab144670e0ac2ee0be7bb18891"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013352Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_2f56d6/predictions/C001-L1__png.json",
+      "sha256": "503cb7da76e48f6ff9c5a706f11652cb00f7a5fa0a81b058a93f6dd8de0a4631"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013352Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_2f56d6/predictions/C002-L3__png.json",
+      "sha256": "f5a938f0ae0644ca736839d24b039572a99d5ef5a9ce8a1e6286d53699429bdb"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013352Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_2f56d6/predictions/C003-L4__png.json",
+      "sha256": "974af8612d8ea9f532e97ef03556bde95ee0240f69c26da2f58d18eed613cd14"
+    },
+    {
+      "path": "experiments/EXP-001/runs/feasibility/20261125T013352Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_2f56d6/predictions/C005-L2__scan.json",
+      "sha256": "8c822a8d9d43a1b39f7d7a3d58f06d02ec052d7d096f558d887702e35c6bc73e"
+    }
+  ]
+}

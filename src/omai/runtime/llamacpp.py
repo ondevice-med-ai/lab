@@ -1,0 +1,217 @@
+"""Minimal llama.cpp ``llama-server`` lifecycle manager and client.
+
+The harness STARTS the server itself (instead of attaching to a GUI-managed one) so
+that model load time ("cold start") is measurable and every server flag is declared
+in versioned configuration. Only loopback binding is used; no remote inference.
+
+Resource measurements:
+* VRAM: device-level ``memory.used`` sampled by ``nvidia-smi -lms``. On Windows/WDDM
+  per-process VRAM is not available, so the idle baseline is recorded and subtracted
+  explicitly in reports (both numbers are stored).
+* RAM: peak RSS (working set) of the llama-server process, sampled with psutil.
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import socket
+import subprocess
+import threading
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import psutil
+
+
+def free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+class GpuSampler:
+    """Samples device memory.used (MiB) with nvidia-smi every ``interval_ms``."""
+
+    def __init__(self, interval_ms: int = 200):
+        self.interval_ms = interval_ms
+        self.samples: list[tuple[float, int]] = []
+        self._proc: subprocess.Popen | None = None
+        self._thread: threading.Thread | None = None
+        self.error: str | None = None
+
+    def start(self) -> GpuSampler:
+        try:
+            self._proc = subprocess.Popen(
+                ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits",
+                 f"-lms={self.interval_ms}"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        except OSError as e:
+            self.error = repr(e)
+            return self
+        self._thread = threading.Thread(target=self._read, daemon=True)
+        self._thread.start()
+        return self
+
+    def _read(self) -> None:
+        assert self._proc and self._proc.stdout
+        for line in self._proc.stdout:
+            try:
+                self.samples.append((time.perf_counter(), int(line.strip().split(",")[0])))
+            except ValueError:
+                pass
+
+    def stop(self) -> None:
+        if self._proc:
+            self._proc.terminate()
+            self._proc.wait(timeout=10)
+
+    def peak_between(self, t0: float, t1: float) -> int | None:
+        vals = [v for t, v in self.samples if t0 <= t <= t1]
+        return max(vals) if vals else None
+
+
+class RssSampler:
+    def __init__(self, pid: int, interval_s: float = 0.2):
+        self.proc = psutil.Process(pid)
+        self.interval_s = interval_s
+        self.samples: list[tuple[float, int]] = []
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+
+    def start(self) -> RssSampler:
+        self._thread.start()
+        return self
+
+    def _run(self) -> None:
+        while not self._stop.is_set():
+            try:
+                self.samples.append((time.perf_counter(), self.proc.memory_info().rss))
+            except psutil.Error:
+                return
+            time.sleep(self.interval_s)
+
+    def stop(self) -> None:
+        self._stop.set()
+        self._thread.join(timeout=5)
+
+    def peak_between(self, t0: float, t1: float) -> int | None:
+        vals = [v for t, v in self.samples if t0 <= t <= t1]
+        return max(vals) if vals else None
+
+
+@dataclass
+class ServerConfig:
+    executable: Path
+    model: Path
+    mmproj: Path | None = None
+    ctx_size: int = 16384
+    gpu_layers: int = 99
+    extra_args: list[str] = field(default_factory=list)
+    load_timeout_s: float = 300.0
+
+    def args(self, port: int) -> list[str]:
+        a = [str(self.executable), "-m", str(self.model), "--host", "127.0.0.1", "--port", str(port),
+             "-c", str(self.ctx_size), "-ngl", str(self.gpu_layers), "-np", "1"]
+        if self.mmproj:
+            a += ["--mmproj", str(self.mmproj)]
+        return a + list(self.extra_args)
+
+
+class LlamaServer:
+    def __init__(self, cfg: ServerConfig, log_path: Path, gpu: GpuSampler | None = None):
+        self.cfg = cfg
+        self.log_path = log_path
+        self.port = free_port()
+        self.proc: subprocess.Popen | None = None
+        self.gpu = gpu
+        self.rss: RssSampler | None = None
+        self.load_time_s: float | None = None
+        self.t_start: float | None = None
+
+    @property
+    def base_url(self) -> str:
+        return f"http://127.0.0.1:{self.port}"
+
+    def start(self) -> LlamaServer:
+        self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        log = self.log_path.open("w", encoding="utf-8", errors="replace")
+        self.t_start = time.perf_counter()
+        self.proc = subprocess.Popen(self.cfg.args(self.port), stdout=log, stderr=subprocess.STDOUT,
+                                     cwd=str(self.cfg.executable.parent))
+        self.rss = RssSampler(self.proc.pid).start()
+        deadline = self.t_start + self.cfg.load_timeout_s
+        while time.perf_counter() < deadline:
+            if self.proc.poll() is not None:
+                raise RuntimeError(f"llama-server exited with code {self.proc.returncode}; "
+                                   f"see {self.log_path}")
+            try:
+                with urllib.request.urlopen(self.base_url + "/health", timeout=2) as r:
+                    if r.status == 200:
+                        self.load_time_s = time.perf_counter() - self.t_start
+                        return self
+            except (urllib.error.URLError, ConnectionError, TimeoutError):
+                pass
+            time.sleep(0.1)
+        self.stop()
+        raise TimeoutError("llama-server did not become healthy in time")
+
+    def stop(self) -> None:
+        if self.rss:
+            self.rss.stop()
+        if self.proc and self.proc.poll() is None:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+
+    def __enter__(self) -> LlamaServer:
+        return self.start()
+
+    def __exit__(self, *exc) -> None:
+        self.stop()
+
+    def props(self) -> dict:
+        with urllib.request.urlopen(self.base_url + "/props", timeout=10) as r:
+            return json.loads(r.read())
+
+    def chat(self, messages: list[dict], *, json_schema: dict | None, max_tokens: int,
+             seed: int = 42, timeout_s: float = 600.0) -> dict:
+        """Non-streaming chat completion. Returns raw content, server timings and wall time."""
+        body = {"messages": messages, "temperature": 0.0, "top_k": 1, "top_p": 1.0, "min_p": 0.0,
+                "seed": seed, "max_tokens": max_tokens, "stream": False, "cache_prompt": False}
+        if json_schema is not None:
+            body["response_format"] = {"type": "json_schema",
+                                       "json_schema": {"name": "extraction", "schema": json_schema,
+                                                       "strict": True}}
+        req = urllib.request.Request(self.base_url + "/v1/chat/completions",
+                                     data=json.dumps(body).encode(), method="POST",
+                                     headers={"Content-Type": "application/json"})
+        t0 = time.perf_counter()
+        status, err, data = "ok", None, None
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s) as r:
+                data = json.loads(r.read())
+        except TimeoutError as e:
+            status, err = "timeout", repr(e)
+        except urllib.error.HTTPError as e:
+            status, err = "http_error", f"{e.code}: {e.read()[:2000]!r}"
+        except (urllib.error.URLError, ConnectionError) as e:
+            status, err = "error", repr(e)
+        t1 = time.perf_counter()
+        content = finish = None
+        if data:
+            choice = data["choices"][0]
+            content, finish = choice["message"].get("content"), choice.get("finish_reason")
+        return {"status": status, "error": err, "raw_output": content, "finish_reason": finish,
+                "wall_s": t1 - t0, "t0": t0, "t1": t1,
+                "usage": (data or {}).get("usage"), "timings": (data or {}).get("timings")}
+
+
+def image_part(path: Path) -> dict:
+    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    b64 = base64.b64encode(path.read_bytes()).decode()
+    return {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}}

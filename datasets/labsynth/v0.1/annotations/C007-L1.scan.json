@@ -1,0 +1,15 @@
+{
+  "doc_id": "C007-L1",
+  "seed": 3354010138,
+  "pages": [
+    {
+      "page": 1,
+      "rotation_deg": 0.69,
+      "blur_radius": 0.485,
+      "noise_sigma": 5.342,
+      "contrast": 0.973,
+      "brightness": -0.506,
+      "jpeg_quality": 68
+    }
+  ]
+}

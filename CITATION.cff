@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "ondevice-med-ai: Open Science for On-Device Medical AI"
+message: "If you use this software or data, please cite it as below."
+type: software
+authors:
+  - name: "ondevice-med-ai contributors"
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-11-25"
+keywords: [on-device AI, medical documents, laboratory reports, OCR, vision-language models, benchmark, synthetic data]

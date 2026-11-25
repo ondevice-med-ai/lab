@@ -1,0 +1,6 @@
+# LF everywhere so that sha256 hashes in dataset manifests hold on every OS.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary

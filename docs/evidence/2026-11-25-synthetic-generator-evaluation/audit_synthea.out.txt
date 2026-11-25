@@ -1,0 +1,5 @@
+{'rbc_indices': '71/89', 'ldl_friedewald': '29/112', 'egfr_vs_creatinine': '4/185', 'glycosuria_with_normal_serum_glucose': '192/192', 'globulin': '45/54', 'diff_sum': '2/2', 'anc': '2/2', 'transferrin_saturation': '5/5'}
+5778-6 [('Brown color (qualifier value)', 192)]
+32167-9 [('Translucent (qualifier value)', 192)]
+25428-4 [('Urine glucose test = ++ (finding)', 192), ('1.0', 1)]
+5794-3 [('Blood not detected in urine (finding)', 192), ('Urine blood test = + (finding)', 1), ('0.0', 1)]

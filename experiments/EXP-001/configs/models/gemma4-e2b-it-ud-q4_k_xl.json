@@ -1,0 +1,15 @@
+{
+  "id": "gemma4-e2b-it-ud-q4_k_xl",
+  "family": "Gemma 4 E2B-it",
+  "license": "Apache-2.0",
+  "source": {"repo": "unsloth/gemma-4-E2B-it-GGUF", "revision": "0314792d7f1f7e229411f620751375812bb9faf2"},
+  "weights": {"file": "gemma-4-E2B-it-UD-Q4_K_XL.gguf", "sha256": "b52f438017efaec5debf1c0d8be690571e212a07c312f1102bbce927258cfc32", "bytes": 3184496736},
+  "mmproj": {"file": "mmproj-F16.gguf", "sha256": "140be8d7849741f88c50757d529b84373ee8e27052cc2236855b537f4a8215fa", "bytes": 985654080},
+  "quantization": "UD-Q4_K_XL (weights), F16 (vision projector)",
+  "server": {
+    "ctx_size": 16384,
+    "gpu_layers": 99,
+    "extra_args": ["-fa", "on", "--reasoning", "off", "--image-max-tokens", "1120", "--fit", "off"]
+  },
+  "notes": "Image token budget 1120 = highest budget recommended by the model card for OCR/document parsing."
+}

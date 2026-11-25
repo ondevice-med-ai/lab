@@ -1,0 +1,145 @@
+{
+  "run_id": "20261125T013119Z_smoke-A_gemma4-e2b-it-ud-q4_k_xl_ec0ba7",
+  "kind": "feasibility_smoke",
+  "official": false,
+  "pipeline": "A",
+  "model_config": {
+    "id": "gemma4-e2b-it-ud-q4_k_xl",
+    "family": "Gemma 4 E2B-it",
+    "license": "Apache-2.0",
+    "source": {
+      "repo": "unsloth/gemma-4-E2B-it-GGUF",
+      "revision": "0314792d7f1f7e229411f620751375812bb9faf2"
+    },
+    "weights": {
+      "file": "gemma-4-E2B-it-UD-Q4_K_XL.gguf",
+      "sha256": "b52f438017efaec5debf1c0d8be690571e212a07c312f1102bbce927258cfc32",
+      "bytes": 3184496736
+    },
+    "mmproj": {
+      "file": "mmproj-F16.gguf",
+      "sha256": "140be8d7849741f88c50757d529b84373ee8e27052cc2236855b537f4a8215fa",
+      "bytes": 985654080
+    },
+    "quantization": "UD-Q4_K_XL (weights), F16 (vision projector)",
+    "server": {
+      "ctx_size": 16384,
+      "gpu_layers": 99,
+      "extra_args": [
+        "-fa",
+        "on",
+        "--reasoning",
+        "off",
+        "--image-max-tokens",
+        "1120",
+        "--fit",
+        "off"
+      ]
+    },
+    "notes": "Image token budget 1120 = highest budget recommended by the model card for OCR/document parsing."
+  },
+  "runtime_dir": "llama.cpp-b12686-win-cuda-12.4-x64",
+  "server_args": [
+    "-m",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--gemma-4-E2B-it-GGUF\\snapshots\\0314792d7f1f7e229411f620751375812bb9faf2\\gemma-4-E2B-it-UD-Q4_K_XL.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "-c",
+    "16384",
+    "-ngl",
+    "99",
+    "-np",
+    "1",
+    "--mmproj",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--gemma-4-E2B-it-GGUF\\snapshots\\0314792d7f1f7e229411f620751375812bb9faf2\\mmproj-F16.gguf",
+    "-fa",
+    "on",
+    "--reasoning",
+    "off",
+    "--image-max-tokens",
+    "1120",
+    "--fit",
+    "off"
+  ],
+  "prompt_file": "experiments/EXP-001/prompts/extract-v0.1.md",
+  "prompt_sha256": "45f5ca4ba2148f93e549ef00f619f78c39ae571e501336eb8fbf5ab023586196",
+  "dataset_manifest_sha256": "75f2958e947116eb51ae24ef8c74746583b64b27a7bfc8a5855cf8dfa1b010d3",
+  "decoding": {
+    "temperature": 0,
+    "top_k": 1,
+    "seed": 42,
+    "max_tokens": 4096,
+    "json_schema_constrained": true
+  },
+  "measurements": {
+    "idle_vram_mib_before_load": 0,
+    "load_time_s": 8.632115400017938,
+    "vram_peak_mib_during_load": 2861,
+    "vram_peak_mib_overall": 3273,
+    "server_rss_peak_bytes": 2635034624
+  },
+  "server_props_excerpt": {
+    "build_info": "b12686-82dd97047",
+    "model_path": "~\\.cache\\huggingface\\hub\\models--unsloth--gemma-4-E2B-it-GGUF\\snapshots\\0314792d7f1f7e229411f620751375812bb9faf2\\gemma-4-E2B-it-UD-Q4_K_XL.gguf",
+    "modalities": {
+      "vision": true,
+      "video": true,
+      "audio": true
+    }
+  },
+  "environment": {
+    "captured_at_utc": "2026-11-25T01:33:30+00:00",
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200",
+      "machine": "AMD64"
+    },
+    "cpu": {
+      "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "physical_cores": 10,
+      "logical_cores": 16
+    },
+    "ram": {
+      "total_bytes": 16870060032,
+      "available_bytes_at_capture": 3202240512
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.78",
+        "memory_total_mib": 6141,
+        "pstate": "P3",
+        "power_limit_w": "[N/A]"
+      }
+    ],
+    "gpu_error": null,
+    "python": {
+      "version": "3.12.8",
+      "implementation": "CPython",
+      "executable": "<repo>\\.venv\\Scripts\\python.exe"
+    },
+    "packages": {
+      "omai": "0.1.0",
+      "reportlab": "4.5.1",
+      "pypdfium2": "5.15.2",
+      "pillow": "12.3.0",
+      "numpy": "2.5.5",
+      "jsonschema": "4.26.0",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2",
+      "docling": null,
+      "paddleocr": null,
+      "paddlepaddle": null,
+      "rapidocr": null,
+      "torch": null
+    },
+    "git": {
+      "commit": null,
+      "dirty": null,
+      "error": "fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'"
+    }
+  }
+}

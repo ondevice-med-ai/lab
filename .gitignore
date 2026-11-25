@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.tmp/
+*.egg-info/
+dist/
+build/
+# model weights and runtimes are never committed (see ADR-0001)
+*.gguf
+*.safetensors

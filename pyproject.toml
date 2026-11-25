@@ -1,0 +1,49 @@
+[project]
+name = "omai"
+version = "0.1.0"
+description = "ondevice-med-ai: open, reproducible benchmarks for on-device medical document AI"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "ondevice-med-ai contributors" }]
+# Core = everything needed to (re)generate the dataset, score predictions and
+# build reports. Pipeline-specific engines live in optional extras so that a
+# reviewer can reproduce scoring without installing OCR/ML stacks.
+dependencies = [
+  "reportlab>=4.2,<5",     # deterministic PDF rendering (BSD)
+  "pypdfium2>=4.30,<6",    # PDF rasterisation + text-layer extraction (Apache-2.0/BSD)
+  "pillow>=11,<13",        # image degradations (MIT-CMU)
+  "numpy>=2,<3",
+  "jsonschema>=4.23,<5",   # output-contract validation (MIT)
+  "psutil>=6,<8",          # RAM / process measurements (BSD)
+  "matplotlib>=3.9,<4",    # PNG figures for reports (PSF-compatible)
+]
+
+[project.optional-dependencies]
+# Added per pipeline when the pipeline is implemented (see docs/decisions/ADR-0004).
+# docling = ["docling==<pinned>"]
+# paddle  = ["paddleocr==<pinned>", "paddlepaddle==<pinned>"]
+
+[project.scripts]
+omai = "omai.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/omai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --basetemp=.pytest_tmp"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

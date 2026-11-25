@@ -1,0 +1,15 @@
+{
+  "doc_id": "C005-L2",
+  "seed": 63346645,
+  "pages": [
+    {
+      "page": 1,
+      "rotation_deg": -1.368,
+      "blur_radius": 0.901,
+      "noise_sigma": 9.459,
+      "contrast": 0.908,
+      "brightness": 1.593,
+      "jpeg_quality": 62
+    }
+  ]
+}

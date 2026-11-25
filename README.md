@@ -1,0 +1,78 @@
+# ondevice-med-ai
+
+**Open Science for On-Device Medical AI.**
+
+How accurately and efficiently can we extract, organise and understand health data
+using *only* local compute on consumer devices?
+
+This repository is an open, incremental and reproducible research lab. It is **not**
+a health application and **not** a medical device. All data used so far is synthetic.
+
+## Current focus: EXP-001
+
+**Benchmarking local AI pipelines for clinical laboratory report extraction.**
+Four pipeline families are compared on identical synthetic documents:
+
+| Family | Path |
+|---|---|
+| A - Multimodal | page image -> vision-language model -> structured JSON |
+| B - OCR + LLM | document -> OCR / layout parser -> text -> language model -> JSON |
+| C - Specialised parser | document -> parser / OCR -> deterministic rules -> JSON |
+| D - Hybrid | rules first, selective LLM calls only where rules fail validation |
+
+Protocol: [`experiments/EXP-001/PROTOCOL.md`](experiments/EXP-001/PROTOCOL.md) -
+Status: scorer validated, pipeline-A feasibility smoke done on an internal pilot dataset;
+the public dataset design is under revision (clinical coherence, reuse of third-party generators);
+official runs not started. See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
+
+## Repository map
+
+```
+src/omai/              Python package (CLI: `uv run omai ...`)
+  synth/               labsynth generator: content -> ground truth -> PDF/PNG/scan -> QA
+  scoring/             output contract validation, normalisation, alignment, error taxonomy
+  runtime/             llama.cpp server lifecycle + resource sampling
+  report.py            scores -> results.json/csv, figure.png, report.md, report.html
+  schemas/             output contract (JSON Schema) shared by all pipelines
+datasets/labsynth/     versioned synthetic datasets (config, GT, documents, manifest, QA)
+experiments/EXP-001/   protocol, configs, prompts, runs (raw outputs), reports
+docs/                  decisions (ADRs), roadmap, environment, prior work, lab notebook
+tests/                 generator tests + scorer tests with known injected errors
+```
+
+## Reproduce
+
+Requirements: Windows/Linux/macOS, [uv](https://docs.astral.sh/uv/), Python 3.12 (uv installs it).
+Model runtimes are only needed for inference (see `experiments/EXP-001/configs/`).
+
+```bash
+uv sync                                   # core dependencies only
+uv run pytest                             # generator + scorer validation
+uv run omai synth-verify --config datasets/labsynth/v0.1/config.json   # dataset rebuilds bit-identically
+uv run omai score <run_dir> --dataset datasets/labsynth/v0.1           # (re)score raw predictions
+uv run omai report <run_dir>... --out <new_dir> --title "..."          # derive md/png/html/csv
+uv run omai env                           # environment snapshot (stored in every run)
+```
+
+## Principles
+
+- Local inference only. Downloads of weights/runtimes are allowed; remote inference is not.
+- Ground truth is generated *before* rendering and never shown to a system under test.
+- Raw outputs are stored unmodified and scored separately; nothing is repaired silently.
+- Transcription, normalisation and clinical interpretation are kept distinct.
+- Critical errors (wrong value, unit, reference range, analyte attribution) are always
+  reported as counts, never hidden inside an aggregate score.
+- Negative results are results.
+- Every published number, table and figure is generated from versioned data
+  (`omai report`); a human reviews before publication.
+
+## Licensing
+
+Code: Apache-2.0 ([LICENSE](LICENSE)). Original datasets, ground truth, reports, figures and
+documentation: CC BY 4.0 ([LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)). Third-party
+models, code and data keep their own licenses. Details: [LICENSING.md](LICENSING.md).
+
+## Disclaimer
+
+Research software on synthetic data. Not a medical device, not validated for clinical use,
+not a source of medical advice. Reference intervals in the synthetic data are illustrative.

@@ -1,0 +1,848 @@
+{
+  "doc_id": "C011-L4",
+  "layout_id": "L4",
+  "page_size_pt": [
+    595.2755905511812,
+    841.8897637795277
+  ],
+  "n_pages": 1,
+  "coordinate_system": "PDF points, origin top-left",
+  "fields": [
+    {
+      "path": "document/lab_name",
+      "text": "Riverbend Diagnostics",
+      "page": 1,
+      "bbox_pt": [
+        40,
+        48,
+        166.0,
+        58.5
+      ]
+    },
+    {
+      "path": "document/lab_address/0",
+      "text": "48 Mill Street, Suite 3",
+      "page": 1,
+      "bbox_pt": [
+        40,
+        61,
+        157.3,
+        69.92
+      ]
+    },
+    {
+      "path": "document/lab_address/1",
+      "text": "Eastbrook, WL 77310",
+      "page": 1,
+      "bbox_pt": [
+        40,
+        72,
+        136.9,
+        80.92
+      ]
+    },
+    {
+      "path": "patient/name",
+      "text": "JUNIPER, ROWAN",
+      "page": 1,
+      "bbox_pt": [
+        100,
+        100,
+        171.4,
+        108.92
+      ]
+    },
+    {
+      "path": "document/accession",
+      "text": "J91338389",
+      "page": 1,
+      "bbox_pt": [
+        370,
+        100,
+        415.9,
+        108.92
+      ]
+    },
+    {
+      "path": "patient/date_of_birth",
+      "text": "05-FEB-1972",
+      "page": 1,
+      "bbox_pt": [
+        100,
+        112,
+        156.1,
+        120.92
+      ]
+    },
+    {
+      "path": "document/physician",
+      "text": "Dr. Dakota Delacroix",
+      "page": 1,
+      "bbox_pt": [
+        370,
+        112,
+        472.0,
+        120.92
+      ]
+    },
+    {
+      "path": "patient/sex",
+      "text": "M",
+      "page": 1,
+      "bbox_pt": [
+        100,
+        124,
+        105.1,
+        132.93
+      ]
+    },
+    {
+      "path": "patient/mrn",
+      "text": "SYN9790874",
+      "page": 1,
+      "bbox_pt": [
+        370,
+        124,
+        421.0,
+        132.93
+      ]
+    },
+    {
+      "path": "document/collection_date",
+      "text": "12-SEP-2025",
+      "page": 1,
+      "bbox_pt": [
+        100,
+        136,
+        156.1,
+        144.93
+      ]
+    },
+    {
+      "path": "document/collection_time",
+      "text": "11:47",
+      "page": 1,
+      "bbox_pt": [
+        162.1,
+        136,
+        187.6,
+        144.93
+      ]
+    },
+    {
+      "path": "document/report_date",
+      "text": "14-SEP-2025",
+      "page": 1,
+      "bbox_pt": [
+        370,
+        136,
+        426.1,
+        144.93
+      ]
+    },
+    {
+      "path": "document/report_time",
+      "text": "09:47",
+      "page": 1,
+      "bbox_pt": [
+        432.1,
+        136,
+        457.6,
+        144.93
+      ]
+    },
+    {
+      "path": "panels/0",
+      "text": "COMPLETE BLOOD COUNT",
+      "page": 1,
+      "bbox_pt": [
+        60.3,
+        178.5,
+        162.3,
+        187.43
+      ]
+    },
+    {
+      "path": "results/r01/analyte",
+      "text": "WBC",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        194.0,
+        57.3,
+        202.93
+      ]
+    },
+    {
+      "path": "results/r01/value",
+      "text": "5.6",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        194.0,
+        245.3,
+        202.93
+      ]
+    },
+    {
+      "path": "results/r01/unit",
+      "text": "10*3/uL",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        194.0,
+        359.7,
+        202.93
+      ]
+    },
+    {
+      "path": "results/r01/reference_range",
+      "text": "4.0-11.0",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        194.0,
+        454.8,
+        202.93
+      ]
+    },
+    {
+      "path": "results/r02/analyte",
+      "text": "RBC",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        206.5,
+        57.3,
+        215.43
+      ]
+    },
+    {
+      "path": "results/r02/value",
+      "text": "4.47",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        206.5,
+        250.4,
+        215.43
+      ]
+    },
+    {
+      "path": "results/r02/unit",
+      "text": "10*6/uL",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        206.5,
+        359.7,
+        215.43
+      ]
+    },
+    {
+      "path": "results/r02/reference_range",
+      "text": "4.20-5.90",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        206.5,
+        459.9,
+        215.43
+      ]
+    },
+    {
+      "path": "results/r03/analyte",
+      "text": "HEMOGLOBIN",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        219.0,
+        93.0,
+        227.93
+      ]
+    },
+    {
+      "path": "results/r03/value",
+      "text": "17.0",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        219.0,
+        250.4,
+        227.93
+      ]
+    },
+    {
+      "path": "results/r03/unit",
+      "text": "G/DL",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        219.0,
+        344.4,
+        227.93
+      ]
+    },
+    {
+      "path": "results/r03/reference_range",
+      "text": "12.0-17.5",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        219.0,
+        459.9,
+        227.93
+      ]
+    },
+    {
+      "path": "results/r04/analyte",
+      "text": "HEMATOCRIT",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        231.5,
+        93.0,
+        240.43
+      ]
+    },
+    {
+      "path": "results/r04/value",
+      "text": "39.5",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        231.5,
+        250.4,
+        240.43
+      ]
+    },
+    {
+      "path": "results/r04/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        231.5,
+        329.1,
+        240.43
+      ]
+    },
+    {
+      "path": "results/r04/reference_range",
+      "text": "36.0-52.0",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        231.5,
+        459.9,
+        240.43
+      ]
+    },
+    {
+      "path": "results/r05/analyte",
+      "text": "MCV",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        244.0,
+        57.3,
+        252.93
+      ]
+    },
+    {
+      "path": "results/r05/value",
+      "text": "87.7",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        244.0,
+        250.4,
+        252.93
+      ]
+    },
+    {
+      "path": "results/r05/unit",
+      "text": "FL",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        244.0,
+        334.2,
+        252.93
+      ]
+    },
+    {
+      "path": "results/r05/reference_range",
+      "text": "80.0-100.0",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        244.0,
+        465.0,
+        252.93
+      ]
+    },
+    {
+      "path": "results/r06/analyte",
+      "text": "MCH",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        256.5,
+        57.3,
+        265.43
+      ]
+    },
+    {
+      "path": "results/r06/value",
+      "text": "28.6",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        256.5,
+        250.4,
+        265.43
+      ]
+    },
+    {
+      "path": "results/r06/unit",
+      "text": "PG",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        256.5,
+        334.2,
+        265.43
+      ]
+    },
+    {
+      "path": "results/r06/reference_range",
+      "text": "27.0-33.0",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        256.5,
+        459.9,
+        265.43
+      ]
+    },
+    {
+      "path": "results/r07/analyte",
+      "text": "MCHC",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        269.0,
+        62.4,
+        277.93
+      ]
+    },
+    {
+      "path": "results/r07/value",
+      "text": "33.2",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        269.0,
+        250.4,
+        277.93
+      ]
+    },
+    {
+      "path": "results/r07/unit",
+      "text": "G/DL",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        269.0,
+        344.4,
+        277.93
+      ]
+    },
+    {
+      "path": "results/r07/reference_range",
+      "text": "32.0-36.0",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        269.0,
+        459.9,
+        277.93
+      ]
+    },
+    {
+      "path": "results/r08/analyte",
+      "text": "RDW",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        281.5,
+        57.3,
+        290.43
+      ]
+    },
+    {
+      "path": "results/r08/value",
+      "text": "11.8",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        281.5,
+        250.4,
+        290.43
+      ]
+    },
+    {
+      "path": "results/r08/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        281.5,
+        329.1,
+        290.43
+      ]
+    },
+    {
+      "path": "results/r08/reference_range",
+      "text": "11.5-14.5",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        281.5,
+        459.9,
+        290.43
+      ]
+    },
+    {
+      "path": "results/r09/analyte",
+      "text": "PLATELETS",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        294.0,
+        87.9,
+        302.93
+      ]
+    },
+    {
+      "path": "results/r09/value",
+      "text": "260",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        294.0,
+        245.3,
+        302.93
+      ]
+    },
+    {
+      "path": "results/r09/unit",
+      "text": "10*3/uL",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        294.0,
+        359.7,
+        302.93
+      ]
+    },
+    {
+      "path": "results/r09/reference_range",
+      "text": "150-400",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        294.0,
+        449.7,
+        302.93
+      ]
+    },
+    {
+      "path": "results/r10/analyte",
+      "text": "MPV",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        306.5,
+        57.3,
+        315.43
+      ]
+    },
+    {
+      "path": "results/r10/value",
+      "text": "8.0",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        306.5,
+        245.3,
+        315.43
+      ]
+    },
+    {
+      "path": "results/r10/unit",
+      "text": "FL",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        306.5,
+        334.2,
+        315.43
+      ]
+    },
+    {
+      "path": "results/r10/reference_range",
+      "text": "7.5-11.5",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        306.5,
+        454.8,
+        315.43
+      ]
+    },
+    {
+      "path": "panels/1",
+      "text": "INFLAMMATION MARKERS",
+      "page": 1,
+      "bbox_pt": [
+        60.3,
+        320.0,
+        162.3,
+        328.93
+      ]
+    },
+    {
+      "path": "results/r11/analyte",
+      "text": "C-REACTIVE PROTEIN",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        335.5,
+        133.8,
+        344.43
+      ]
+    },
+    {
+      "path": "results/r11/value",
+      "text": "5.3",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        335.5,
+        245.3,
+        344.43
+      ]
+    },
+    {
+      "path": "results/r11/flag",
+      "text": "H",
+      "page": 1,
+      "bbox_pt": [
+        292,
+        335.5,
+        297.1,
+        344.43
+      ]
+    },
+    {
+      "path": "results/r11/unit",
+      "text": "MG/L",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        335.5,
+        344.4,
+        344.43
+      ]
+    },
+    {
+      "path": "results/r11/reference_range",
+      "text": "<5.0",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        335.5,
+        434.4,
+        344.43
+      ]
+    },
+    {
+      "path": "results/r12/analyte",
+      "text": "SEDIMENTATION RATE",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        348.0,
+        133.8,
+        356.93
+      ]
+    },
+    {
+      "path": "results/r12/value",
+      "text": "4",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        348.0,
+        235.1,
+        356.93
+      ]
+    },
+    {
+      "path": "results/r12/unit",
+      "text": "MM/HR",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        348.0,
+        349.5,
+        356.93
+      ]
+    },
+    {
+      "path": "results/r12/reference_range",
+      "text": "0-20",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        348.0,
+        434.4,
+        356.93
+      ]
+    },
+    {
+      "path": "panels/2",
+      "text": "VITAMINS",
+      "page": 1,
+      "bbox_pt": [
+        60.3,
+        361.5,
+        101.1,
+        370.43
+      ]
+    },
+    {
+      "path": "results/r13/analyte",
+      "text": "VITAMIN D, 25-HYDROXY",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        377.0,
+        149.1,
+        385.93
+      ]
+    },
+    {
+      "path": "results/r13/value",
+      "text": "59",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        377.0,
+        240.2,
+        385.93
+      ]
+    },
+    {
+      "path": "results/r13/unit",
+      "text": "NG/ML",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        377.0,
+        349.5,
+        385.93
+      ]
+    },
+    {
+      "path": "results/r13/reference_range",
+      "text": "30-100",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        377.0,
+        444.6,
+        385.93
+      ]
+    },
+    {
+      "path": "results/r13/comment",
+      "text": "Total 25-OH vitamin D (D2 + D3).",
+      "page": 1,
+      "bbox_pt": [
+        71.0,
+        387.5,
+        215.0,
+        395.38
+      ]
+    },
+    {
+      "path": "results/r14/analyte",
+      "text": "VITAMIN B12",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        400.0,
+        98.1,
+        408.93
+      ]
+    },
+    {
+      "path": "results/r14/value",
+      "text": "345",
+      "page": 1,
+      "bbox_pt": [
+        230,
+        400.0,
+        245.3,
+        408.93
+      ]
+    },
+    {
+      "path": "results/r14/unit",
+      "text": "PG/ML",
+      "page": 1,
+      "bbox_pt": [
+        324,
+        400.0,
+        349.5,
+        408.93
+      ]
+    },
+    {
+      "path": "results/r14/reference_range",
+      "text": "200-900",
+      "page": 1,
+      "bbox_pt": [
+        414,
+        400.0,
+        449.7,
+        408.93
+      ]
+    },
+    {
+      "path": "notes/0",
+      "text": "This report supersedes any previously issued preliminary report.",
+      "page": 1,
+      "bbox_pt": [
+        46,
+        433.5,
+        353.2,
+        441.9
+      ]
+    },
+    {
+      "path": "notes/1",
+      "text": "Specimen received at ambient temperature.",
+      "page": 1,
+      "bbox_pt": [
+        46,
+        445.5,
+        242.8,
+        453.9
+      ]
+    }
+  ]
+}

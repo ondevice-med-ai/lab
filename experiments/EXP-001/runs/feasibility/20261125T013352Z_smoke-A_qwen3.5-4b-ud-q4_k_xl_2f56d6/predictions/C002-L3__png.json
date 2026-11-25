@@ -1,0 +1,136 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"St. Aurelia General Hospital - Laboratory Medicine\",\n    \"collection_date\": \"2025-06-12\",\n    \"report_date\": \"2025-06-13\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"13.3\",\n      \"unit\": \"x10E9/L\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": \"H\",\"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"5.57\",\n      \"unit\": \"x10E12/L\",\n      \"reference_range\": \"4.20-5.90\",\n      \"flag\": null,\"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"128\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"120-175\",\n      \"flag\": null,\"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"0.46\",\n      \"unit\": \"L/L\",\n      \"reference_range\": \"0.36-0.52\",\n      \"flag\": null,\"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"108.6\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0-100.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"27.6\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0-33.0\",\n      \"flag\": null,\"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCHC\",\n      \"value\": \"351\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"320-360\",\n      \"flag\": null,\"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RDW\",\n      \"value\": \"12.1\",\n      \"unit\": \"%\",\n      \"reference_range\": \"11.5-14.5\",\n      \"flag\": null,\"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"310\",\n      \"unit\": \"x10E9/L\",\n      \"reference_range\": \"150-400\",\n      \"flag\": null,\"comment\": \"Comment: Platelet clumps seen; count may be underestimated.\"\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MPV\",\n      \"value\": \"10.2\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"7.5-11.5\",\n      \"flag\": null,\"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\"\n  ]\n}",
+  "finish_reason": "stop",
+  "wall_s": 20.48908480000682,
+  "t0": 155190.7851832,
+  "t1": 155211.274268,
+  "usage": {
+    "completion_tokens": 851,
+    "prompt_tokens": 1379,
+    "total_tokens": 2230,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1379,
+    "prompt_ms": 1148.4,
+    "prompt_per_token_ms": 0.8327773749093547,
+    "prompt_per_second": 1200.801114594218,
+    "predicted_n": 851,
+    "predicted_ms": 19048.416,
+    "predicted_per_token_ms": 22.40990117647059,
+    "predicted_per_second": 44.623132968116614
+  },
+  "doc_id": "C002-L3",
+  "rendition": "png",
+  "input_file": "datasets/labsynth/v0.1/docs/png/C002-L3_p1.png",
+  "phase": "subsequent",
+  "output": {
+    "document": {
+      "lab_name": "St. Aurelia General Hospital - Laboratory Medicine",
+      "collection_date": "2025-06-12",
+      "report_date": "2025-06-13"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "WBC",
+        "value": "13.3",
+        "unit": "x10E9/L",
+        "reference_range": "4.0-11.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "RBC",
+        "value": "5.57",
+        "unit": "x10E12/L",
+        "reference_range": "4.20-5.90",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hemoglobin",
+        "value": "128",
+        "unit": "g/L",
+        "reference_range": "120-175",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hematocrit",
+        "value": "0.46",
+        "unit": "L/L",
+        "reference_range": "0.36-0.52",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCV",
+        "value": "108.6",
+        "unit": "fL",
+        "reference_range": "80.0-100.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCH",
+        "value": "27.6",
+        "unit": "pg",
+        "reference_range": "27.0-33.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCHC",
+        "value": "351",
+        "unit": "g/L",
+        "reference_range": "320-360",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "RDW",
+        "value": "12.1",
+        "unit": "%",
+        "reference_range": "11.5-14.5",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelets",
+        "value": "310",
+        "unit": "x10E9/L",
+        "reference_range": "150-400",
+        "flag": null,
+        "comment": "Comment: Platelet clumps seen; count may be underestimated."
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MPV",
+        "value": "10.2",
+        "unit": "fL",
+        "reference_range": "7.5-11.5",
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Reference intervals are method-specific and apply to adults."
+    ]
+  },
+  "vram_peak_mib": 4355,
+  "rss_peak_bytes": 3205984256
+}

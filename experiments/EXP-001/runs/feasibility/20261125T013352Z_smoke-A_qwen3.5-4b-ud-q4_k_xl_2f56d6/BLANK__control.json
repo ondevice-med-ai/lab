@@ -1,0 +1,43 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\n\"document\": {\n\"lab_name\": null,\n\"collection_date\": null,\n\"report_date\": null\n},\n\"results\": [],\"notes\": []}",
+  "finish_reason": "stop",
+  "wall_s": 2.448880799987819,
+  "t0": 155302.7705837,
+  "t1": 155305.2194645,
+  "usage": {
+    "completion_tokens": 39,
+    "prompt_tokens": 1369,
+    "total_tokens": 1408,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1369,
+    "prompt_ms": 1133.489,
+    "prompt_per_token_ms": 0.8279685902118334,
+    "prompt_per_second": 1207.7752849829155,
+    "predicted_n": 39,
+    "predicted_ms": 1189.232,
+    "predicted_per_token_ms": 31.29557894736842,
+    "predicted_per_second": 31.95339513232069
+  },
+  "doc_id": "BLANK",
+  "rendition": "control",
+  "input_file": "experiments/EXP-001/runs/feasibility/20261125T013352Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_2f56d6/blank_control.png",
+  "phase": "subsequent",
+  "output": {
+    "document": {
+      "lab_name": null,
+      "collection_date": null,
+      "report_date": null
+    },
+    "results": [],
+    "notes": []
+  },
+  "vram_peak_mib": 4355,
+  "rss_peak_bytes": 3694444544
+}

@@ -1,0 +1,264 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Cedar Hollow Community Lab\",\n    \"collection_date\": \"2025-08-06\",\n    \"report_date\": \"2025-08-08\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"WBC\",\n      \"value\": \"5.5\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"4.0-11.0\",\"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"RBC\",\n      \"value\": \"5.65\",\n      \"unit\": \"10*6/uL\",\n      \"reference_range\": \"4.20-5.90\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HEMOGLOBIN\",\n      \"value\": \"13.1\",\n      \"unit\": \"G/DL\",\n      \"reference_range\": \"12.0-17.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HEMATOCRIT\",\n      \"value\": \"46.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"36.0-52.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MCV\",\n      \"value\": \"111.2\",\n      \"unit\": \"FL\",\n      \"reference_range\": \"80.0-100.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MCH\",\n      \"value\": \"22.7\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-33.0\",\n      \"flag\": \"LL\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MCHC\",\n      \"value\": \"33.3\",\n      \"unit\": \"G/DL\",\n      \"reference_range\": \"32.0-36.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"RDW\",\n      \"value\": \"13.2\",\n      \"unit\": \"%\",\n      \"reference_range\": \"11.5-14.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"PLATELETS\",\n      \"value\": \"223\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"150-400\",\n      \"flag\": null,\n      \"comment\": \">> Platelet clumps seen; count may be underestimated.\"\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MPV\",\n      \"value\": \"9.4\",\n      \"unit\": \"FL\",\n      \"reference_range\": \"7.5-11.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS %\",\n      \"value\": \"43.9\",\n      \"unit\": \"%\",\n      \"reference_range\": \"40.0-75.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES %\",\n      \"value\": \"43.3\",\n      \"unit\": \"%\",\n      \"reference_range\": \"20.0-45.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"MONOCYTES %\",\n      \"value\": \"5.3\",\n      \"unit\": \"%\",\n      \"reference_range\": \"2.0-10.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"EOSINOPHILS %\",\n      \"value\": \"8.9\",\n      \"unit\": \"%\",\n      \"reference_range\": \"0.0-6.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"NEUTROPHILS, ABSOLUTE\",\n      \"value\": \"7.31\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"1.80-7.70\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC DIFFERENTIAL\",\n      \"analyte\": \"LYMPHOCYTES, ABSOLUTE\",\n      \"value\": \"4.39\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"1.00-4.80\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"SPECIFIC GRAVITY\",\n      \"value\": \"1.012\",\n      \"unit\": null,\n      \"reference_range\": \"1.005-1.030\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"PH\",\n      \"value\": \"7.0\",\n      \"unit\": null,\n      \"reference_range\": \"5.0-8.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"KETONES\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"BLOOD\",\n      \"value\": \"1+\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": \"A\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"NITRITE\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"LEUKOCYTE ESTERASE\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"WBC\",\n      \"value\": \"3\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": \"0-5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"URINALYSIS\",\n      \"analyte\": \"RBC\",\n      \"value\": \"1\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": \"0-2\",\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"Specimen received at ambient temperature.\",\n    \"Critical values were communicated to the requesting clinician.\"\n  ]\n}",
+  "finish_reason": "stop",
+  "wall_s": 44.13278920002631,
+  "t0": 155211.2913504,
+  "t1": 155255.4241396,
+  "usage": {
+    "completion_tokens": 1947,
+    "prompt_tokens": 1369,
+    "total_tokens": 3316,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1369,
+    "prompt_ms": 1111.884,
+    "prompt_per_token_ms": 0.8121869978086195,
+    "prompt_per_second": 1231.2435469887146,
+    "predicted_n": 1947,
+    "predicted_ms": 42816.382,
+    "predicted_per_token_ms": 22.00225179856115,
+    "predicted_per_second": 45.4498934543325
+  },
+  "doc_id": "C003-L4",
+  "rendition": "png",
+  "input_file": "datasets/labsynth/v0.1/docs/png/C003-L4_p1.png",
+  "phase": "subsequent",
+  "output": {
+    "document": {
+      "lab_name": "Cedar Hollow Community Lab",
+      "collection_date": "2025-08-06",
+      "report_date": "2025-08-08"
+    },
+    "results": [
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "WBC",
+        "value": "5.5",
+        "unit": "10*3/uL",
+        "reference_range": "4.0-11.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "RBC",
+        "value": "5.65",
+        "unit": "10*6/uL",
+        "reference_range": "4.20-5.90",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "HEMOGLOBIN",
+        "value": "13.1",
+        "unit": "G/DL",
+        "reference_range": "12.0-17.5",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "HEMATOCRIT",
+        "value": "46.5",
+        "unit": "%",
+        "reference_range": "36.0-52.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MCV",
+        "value": "111.2",
+        "unit": "FL",
+        "reference_range": "80.0-100.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MCH",
+        "value": "22.7",
+        "unit": "PG",
+        "reference_range": "27.0-33.0",
+        "flag": "LL",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MCHC",
+        "value": "33.3",
+        "unit": "G/DL",
+        "reference_range": "32.0-36.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "RDW",
+        "value": "13.2",
+        "unit": "%",
+        "reference_range": "11.5-14.5",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "PLATELETS",
+        "value": "223",
+        "unit": "10*3/uL",
+        "reference_range": "150-400",
+        "flag": null,
+        "comment": ">> Platelet clumps seen; count may be underestimated."
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MPV",
+        "value": "9.4",
+        "unit": "FL",
+        "reference_range": "7.5-11.5",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "NEUTROPHILS %",
+        "value": "43.9",
+        "unit": "%",
+        "reference_range": "40.0-75.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "LYMPHOCYTES %",
+        "value": "43.3",
+        "unit": "%",
+        "reference_range": "20.0-45.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "MONOCYTES %",
+        "value": "5.3",
+        "unit": "%",
+        "reference_range": "2.0-10.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "EOSINOPHILS %",
+        "value": "8.9",
+        "unit": "%",
+        "reference_range": "0.0-6.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "NEUTROPHILS, ABSOLUTE",
+        "value": "7.31",
+        "unit": "10*3/uL",
+        "reference_range": "1.80-7.70",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC DIFFERENTIAL",
+        "analyte": "LYMPHOCYTES, ABSOLUTE",
+        "value": "4.39",
+        "unit": "10*3/uL",
+        "reference_range": "1.00-4.80",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "SPECIFIC GRAVITY",
+        "value": "1.012",
+        "unit": null,
+        "reference_range": "1.005-1.030",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "PH",
+        "value": "7.0",
+        "unit": null,
+        "reference_range": "5.0-8.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "KETONES",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "BLOOD",
+        "value": "1+",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": "A",
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "NITRITE",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "LEUKOCYTE ESTERASE",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "WBC",
+        "value": "3",
+        "unit": "/HPF",
+        "reference_range": "0-5",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "URINALYSIS",
+        "analyte": "RBC",
+        "value": "1",
+        "unit": "/HPF",
+        "reference_range": "0-2",
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Reference intervals are method-specific and apply to adults.",
+      "Specimen received at ambient temperature.",
+      "Critical values were communicated to the requesting clinician."
+    ]
+  },
+  "vram_peak_mib": 4355,
+  "rss_peak_bytes": 3331522560
+}
