@@ -42,9 +42,9 @@ run directories dated 20261125T14*Z).
 3. Latency repetitions are manual (see runbook); true cold-disk load time is not measured.
 4. labsynth v0.1 (internal pilot) is still in the repository for the first smoke's reproducibility
    (~39 MB); decide whether to keep it in the public repository.
-5. Git history: the first commit contains references to an unrelated private project that were later
-   removed from the files; commits are authored with an institutional e-mail address. Decide before
-   publishing (rewrite history, publish a fresh squashed history, or keep).
+5. Git history was rebuilt locally (2026-11-25) into two clean commits before any publication.
+   Still open: commits are authored with the owner's git identity (institutional e-mail); decide the
+   public author identity before publishing.
 6. The pinned runtime config is Windows-only; Linux users must add their asset (runbook step 0).
 7. Prompt v0.2 asks for "inconsistencies" but does not say that merely abnormal values are not
    inconsistencies; Qwen produced many such items (false alarms). Decide during dev iteration
