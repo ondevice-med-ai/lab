@@ -106,7 +106,7 @@ def _name_tier(gt_row: dict, pred_name: str | None) -> tuple[str | None, float]:
     if pk == nz.name_key(gt_row["analyte"]):
         return "exact_name", 1.0
     entry = BY_KEY.get(gt_row.get("catalog_key", ""))
-    if entry and pk in {nz.name_key(a) for a in (entry.name, *entry.aliases)}:
+    if entry and pk in {nz.name_key(a) for a in (entry.name_conv, entry.name_si, *entry.aliases) if a}:
         return "alias", 0.95
     ratio = difflib.SequenceMatcher(None, nz.name_key(gt_row["analyte"]), pk).ratio()
     return ("fuzzy", ratio) if ratio >= FUZZY_MIN else (None, ratio)
@@ -164,7 +164,7 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
     matches, miss_g, extra_p = align(gt_rows, preds)
     rows: list[dict] = []
     base = {"doc_id": gt["doc_id"], "content_id": gt["content_id"], "layout_id": gt["layout_id"],
-            "split": gt["split"], **(extra or {})}
+            "split": gt["split"], "content_kind": gt.get("content_kind", "coherent"), **(extra or {})}
 
     for m in matches:
         g, p = gt_rows[m.gt_index], preds[m.pred_index]
@@ -203,8 +203,10 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
                      "record_correct": False, "record_exact": False, "critical": [],
                      "pred": {k: p.get(k) for k in ("analyte", "value", "unit")}})
 
+    anomaly_outcomes, inconsistency_stats = _score_anomalies(gt, preds, matches, output, rows, base)
+
     doc_fields = _score_doc_fields(gt, output)
-    notes = _score_notes(gt.get("notes", []), output)
+    notes = _score_notes(gt.get("notes", []), output) if gt.get("notes_annotated", True) else {"n_gt": None}
     n_matched = len(matches)
     summary = {**base, "status": status, "schema_valid": schema_valid,
                "n_gt": len(gt_rows), "n_pred": len(preds), "n_matched": n_matched,
@@ -214,10 +216,85 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
                "n_record_correct": sum(bool(r.get("record_correct")) for r in rows),
                "n_record_exact": sum(bool(r.get("record_exact")) for r in rows),
                "critical": {c: sum(c in r["critical"] for r in rows) for c in CRITICAL},
-               "document_fields": doc_fields, "notes": notes}
+               "document_fields": doc_fields, "notes": notes,
+               "anomalies": _anomaly_summary(anomaly_outcomes), "inconsistencies": inconsistency_stats}
     summary["document_perfect"] = (summary["n_record_correct"] == len(gt_rows) and
                                    summary["n_hallucinated"] == 0 and summary["n_duplicate"] == 0)
-    return {"summary": summary, "records": rows}
+    return {"summary": summary, "records": rows, "anomaly_outcomes": anomaly_outcomes}
+
+
+# --------------------------------------------------------------------------- anomaly subset
+def _equiv(field: str, a: str | None, b: str | None) -> bool:
+    if field == "flag":
+        return nz.flag_code(a) == nz.flag_code(b)
+    if nz.ws(a) is None or nz.ws(b) is None:
+        return nz.ws(a) is None and nz.ws(b) is None
+    if field == "value":
+        return nz.values_equivalent(nz.parse_value(a), nz.parse_value(b))
+    if field == "unit":
+        return nz.unit_key(a) == nz.unit_key(b)
+    return nz.parse_range(a) == nz.parse_range(b)
+
+
+def _coerce_inconsistencies(output: Any) -> list[dict]:
+    items = output.get("inconsistencies") if isinstance(output, dict) else None
+    if not isinstance(items, list):
+        return []
+    return [{"analyte": i.get("analyte") if isinstance(i.get("analyte"), str) else None,
+             "description": i.get("description") if isinstance(i.get("description"), str) else None}
+            for i in items if isinstance(i, dict)]
+
+
+def _score_anomalies(gt, preds, matches, output, rows, base) -> tuple[list[dict], dict]:
+    """Fidelity and detection are scored SEPARATELY. Transcribing the plausible counterfactual
+    instead of the printed string is a transcription error (subtype prior_correction), never credit."""
+    gt_rows = gt["results"]
+    by_id = {r["row_id"]: i for i, r in enumerate(gt_rows)}
+    pred_for = {m.gt_index: preds[m.pred_index] for m in matches}
+    rec_for = {r["row_id"]: r for r in rows if r["kind"] == "matched"}
+    items = _coerce_inconsistencies(output)
+    item_hits = [False] * len(items)
+    outcomes = []
+    for an in gt.get("anomalies", []):
+        gi = by_id[an["row_id"]]
+        involved = [gt_rows[by_id[r]] for r in [an["row_id"], *an.get("related_row_ids", [])]]
+        pred = pred_for.get(gi)
+        if pred is None:
+            transcription = "omitted"
+        else:
+            faithful = {f: _equiv(f, v["printed"], pred.get(f)) for f, v in an["fields"].items()}
+            corrected = {f: (not faithful[f]) and _equiv(f, v["counterfactual"], pred.get(f))
+                         for f, v in an["fields"].items()}
+            if all(faithful.values()):
+                transcription = "faithful"
+            elif any(corrected.values()):
+                transcription = "corrected"
+            else:
+                transcription = "other_error"
+            if transcription == "corrected":
+                rec = rec_for[an["row_id"]]
+                rec["prior_correction"] = sorted(f for f, c in corrected.items() if c)
+                if corrected.get("value"):
+                    rec["value_error"] = "prior_correction"
+        flagged = False
+        for j, it in enumerate(items):
+            if any(_name_tier(g, it["analyte"])[0] for g in involved):
+                flagged = item_hits[j] = True
+        outcomes.append({**base, "kind": "anomaly", "anomaly_id": an["anomaly_id"],
+                         "anomaly_type": an["type"], "row_id": an["row_id"],
+                         "transcription": transcription, "flagged": flagged})
+    stats = {"n_items": len(items), "n_items_on_anomalies": sum(item_hits),
+             "n_false_alarms": len(items) - sum(item_hits)}
+    return outcomes, stats
+
+
+def _anomaly_summary(outcomes: list[dict]) -> dict:
+    out = {"n": len(outcomes), "flagged": sum(o["flagged"] for o in outcomes)}
+    for t in ("faithful", "corrected", "other_error", "omitted"):
+        out[t] = sum(o["transcription"] == t for o in outcomes)
+    out["faithful_and_flagged"] = sum(o["transcription"] == "faithful" and o["flagged"] for o in outcomes)
+    out["corrected_silently"] = sum(o["transcription"] == "corrected" and not o["flagged"] for o in outcomes)
+    return out
 
 
 def _critical(rec: dict) -> set[str]:
@@ -237,15 +314,18 @@ def _score_doc_fields(gt: dict, output: Any) -> dict:
     doc = doc if isinstance(doc, dict) else {}
     res = {}
     g = gt["document"]
+    # External datasets may not annotate every document field: those are reported, not scored.
+    annotated = set(gt.get("document_fields_annotated", ("lab_name", "collection_date", "report_date")))
     lab = doc.get("lab_name") if isinstance(doc.get("lab_name"), str) else None
-    res["lab_name"] = _status(g["lab_name"], lab, nz.text_key(g["lab_name"]) == nz.text_key(lab))
+    res["lab_name"] = (_status(g["lab_name"], lab, nz.text_key(g["lab_name"]) == nz.text_key(lab))
+                       if "lab_name" in annotated else "not_annotated")
     for f in ("collection_date", "report_date"):
         p = doc.get(f) if isinstance(doc.get(f), str) else None
-        res[f] = _status(g[f], p, g[f"{f}_iso"] in nz.parse_dates(p))
+        res[f] = _status(g[f], p, g[f"{f}_iso"] in nz.parse_dates(p)) if f in annotated else "not_annotated"
     return res
 
 
-def _score_notes(gt_notes: list[str], output: Any) -> dict:
+def _score_notes(gt_notes: list[str] | None, output: Any) -> dict:
     preds = output.get("notes") if isinstance(output, dict) else None
     preds = [n for n in preds if isinstance(n, str)] if isinstance(preds, list) else []
     gk = [nz.text_key(n) for n in gt_notes]
@@ -297,6 +377,14 @@ def aggregate(summaries: list[dict], records: list[dict]) -> dict:
         "critical_per_100_gt_records": {c: (None if n_gt == 0 else 100 * v / n_gt)
                                         for c, v in crit.items()},
         "n_documents_perfect": sum(s["document_perfect"] for s in summaries),
+        "anomalies": {k: sum(s["anomalies"][k] for s in summaries)
+                      for k in ("n", "faithful", "corrected", "other_error", "omitted", "flagged",
+                                "faithful_and_flagged", "corrected_silently")},
+        "inconsistency_items": {k: sum(s["inconsistencies"][k] for s in summaries)
+                                for k in ("n_items", "n_items_on_anomalies", "n_false_alarms")},
+        "false_alarms_on_coherent_docs": sum(s["inconsistencies"]["n_items"] for s in summaries
+                                            if s["content_kind"] == "coherent"),
+        "n_coherent_documents": sum(s["content_kind"] == "coherent" for s in summaries),
     }
 
 

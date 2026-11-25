@@ -1,0 +1,18 @@
+{
+  "id": "B-textlayer-gemma4-e2b",
+  "pipeline": "B-textlayer",
+  "description": "Native PDF text layer (pypdfium2, column-preserving layout text) -> language model (no vision projector) -> JSON (contract v0.2). 'Perfect OCR' control for digital PDFs.",
+  "model_config": "experiments/EXP-001/configs/models/gemma4-e2b-it-ud-q4_k_xl.json",
+  "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+  "prompt": "experiments/EXP-001/prompts/extract-v0.2.md",
+  "output_schema": "extraction-0.2",
+  "renditions": [
+    "pdf"
+  ],
+  "decoding": {
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 900
+  },
+  "text_mode": "layout"
+}

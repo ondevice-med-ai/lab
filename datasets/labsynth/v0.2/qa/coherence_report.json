@@ -1,0 +1,341 @@
+{
+  "rule_set": "omai.synth.coherence",
+  "contents": [
+    {
+      "content_id": "C001",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C002",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C003",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C004",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C005",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C006",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C007",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C008",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C009",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C010",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C011",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "C012",
+      "kind": "coherent",
+      "violations": [],
+      "anomalies_detectable_by_rules": {}
+    },
+    {
+      "content_id": "X001",
+      "kind": "anomalous",
+      "violations": [
+        {
+          "rule": "plausible_envelope",
+          "keys": [
+            "NA"
+          ],
+          "detail": "14 outside 100-180"
+        },
+        {
+          "rule": "flag_matches_range",
+          "keys": [
+            "HCO3"
+          ],
+          "detail": "value 24 flag None"
+        },
+        {
+          "rule": "unit_matches_system",
+          "keys": [
+            "GLU"
+          ],
+          "detail": "mmol/L != mg/dL"
+        },
+        {
+          "rule": "mch_hgb_rbc",
+          "keys": [
+            "MCH",
+            "HGB",
+            "RBC"
+          ],
+          "detail": "MCH != Hb*10/RBC"
+        },
+        {
+          "rule": "anion_gap",
+          "keys": [
+            "AGAP",
+            "NA",
+            "K",
+            "CL",
+            "HCO3"
+          ],
+          "detail": "AG mismatch"
+        },
+        {
+          "rule": "ckd_epi_2021",
+          "keys": [
+            "EGFR",
+            "CREA"
+          ],
+          "detail": "calc 17.1 vs >90"
+        }
+      ],
+      "anomalies_detectable_by_rules": {
+        "X001-a1": true,
+        "X001-a2": true,
+        "X001-a3": true,
+        "X001-a4": true,
+        "X001-a5": true
+      }
+    },
+    {
+      "content_id": "X002",
+      "kind": "anomalous",
+      "violations": [
+        {
+          "rule": "plausible_envelope",
+          "keys": [
+            "HGB"
+          ],
+          "detail": "15 outside 30-220"
+        },
+        {
+          "rule": "plausible_envelope",
+          "keys": [
+            "HCT"
+          ],
+          "detail": "95.0 outside 10-75"
+        },
+        {
+          "rule": "flag_matches_range",
+          "keys": [
+            "HCO3"
+          ],
+          "detail": "value 29 flag H"
+        },
+        {
+          "rule": "unit_matches_system",
+          "keys": [
+            "GLU"
+          ],
+          "detail": "mg/dL != mmol/L"
+        },
+        {
+          "rule": "rbc_hct_mcv",
+          "keys": [
+            "RBC",
+            "HCT",
+            "MCV"
+          ],
+          "detail": "RBC != Hct*10/MCV"
+        },
+        {
+          "rule": "mch_hgb_rbc",
+          "keys": [
+            "MCH",
+            "HGB",
+            "RBC"
+          ],
+          "detail": "MCH != Hb*10/RBC"
+        },
+        {
+          "rule": "differential_sum",
+          "keys": [
+            "NEUT_PCT",
+            "LYMPH_PCT",
+            "MONO_PCT",
+            "EOS_PCT",
+            "BASO_PCT"
+          ],
+          "detail": "sum 112.0"
+        },
+        {
+          "rule": "absolute_count",
+          "keys": [
+            "NEUT_ABS",
+            "NEUT_PCT",
+            "WBC"
+          ],
+          "detail": "NEUT abs"
+        }
+      ],
+      "anomalies_detectable_by_rules": {
+        "X002-a1": true,
+        "X002-a2": true,
+        "X002-a3": true,
+        "X002-a4": true,
+        "X002-a5": true
+      }
+    },
+    {
+      "content_id": "X003",
+      "kind": "anomalous",
+      "violations": [
+        {
+          "rule": "plausible_envelope",
+          "keys": [
+            "NA"
+          ],
+          "detail": "15 outside 100-180"
+        },
+        {
+          "rule": "flag_matches_range",
+          "keys": [
+            "K"
+          ],
+          "detail": "value 6.2 flag None"
+        },
+        {
+          "rule": "plausible_envelope",
+          "keys": [
+            "U_PH"
+          ],
+          "detail": "11.5 outside 4.5-9.0"
+        },
+        {
+          "rule": "mch_hgb_rbc",
+          "keys": [
+            "MCH",
+            "HGB",
+            "RBC"
+          ],
+          "detail": "MCH != Hb*10/RBC"
+        },
+        {
+          "rule": "anion_gap",
+          "keys": [
+            "AGAP",
+            "NA",
+            "K",
+            "CL",
+            "HCO3"
+          ],
+          "detail": "AG mismatch"
+        },
+        {
+          "rule": "ckd_epi_2021",
+          "keys": [
+            "EGFR",
+            "CREA"
+          ],
+          "detail": "calc 25.4 vs >90"
+        }
+      ],
+      "anomalies_detectable_by_rules": {
+        "X003-a1": true,
+        "X003-a2": true,
+        "X003-a3": true,
+        "X003-a4": true,
+        "X003-a5": true
+      }
+    },
+    {
+      "content_id": "X004",
+      "kind": "anomalous",
+      "violations": [
+        {
+          "rule": "plausible_envelope",
+          "keys": [
+            "NA"
+          ],
+          "detail": "15 outside 100-180"
+        },
+        {
+          "rule": "plausible_envelope",
+          "keys": [
+            "K"
+          ],
+          "detail": "12.8 outside 1.5-9.0"
+        },
+        {
+          "rule": "flag_matches_range",
+          "keys": [
+            "HCO3"
+          ],
+          "detail": "value 35 flag None"
+        },
+        {
+          "rule": "unit_matches_system",
+          "keys": [
+            "GLU"
+          ],
+          "detail": "mg/dL != mmol/L"
+        },
+        {
+          "rule": "mch_hgb_rbc",
+          "keys": [
+            "MCH",
+            "HGB",
+            "RBC"
+          ],
+          "detail": "MCH != Hb*10/RBC"
+        },
+        {
+          "rule": "anion_gap",
+          "keys": [
+            "AGAP",
+            "NA",
+            "K",
+            "CL",
+            "HCO3"
+          ],
+          "detail": "AG mismatch"
+        }
+      ],
+      "anomalies_detectable_by_rules": {
+        "X004-a1": true,
+        "X004-a2": true,
+        "X004-a3": true,
+        "X004-a4": true,
+        "X004-a5": true
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ADR-0005 - Scoring: alignment, normalisation, error taxonomy
 
-Status: accepted (2026-11-25), scorer version 0.1.0
+Status: accepted (2026-11-25), scorer version 0.2.0 (0.1.0 + anomaly subset, ADR-0007)
 
 ## Alignment
 Per document, predicted rows are aligned one-to-one to GT rows by analyte name, in tiers:
@@ -41,7 +41,13 @@ all exact/equivalent/absent_ok). Two views: **lenient** (score whatever parses) 
 `tests/test_scoring.py` injects known errors (decimal shift, swapped values, previous-column value,
 wrong unit scale vs notation change, altered range, dropped comparator, fabricated unit, omitted /
 invented / duplicated rows, reordered duplicate names, flag notation vs missed flag, alias names,
-dates, unparseable output) and asserts the exact classification. 43 tests pass.
+dates, unparseable output, anomaly corrections and detection) and asserts the exact classification.
+
+## Anomaly subset (scorer 0.2.0)
+For GT rows carrying an anomaly, a prediction equal to the plausible counterfactual instead of the
+printed string is classified `prior_correction` (critical value error when the value field is
+affected) - never credited. Fidelity and detection (`inconsistencies`) are scored separately; see
+ADR-0007. Outputs: `scores/anomalies.jsonl`; aggregates grouped also by `content_kind`.
 
 ## Known limitations
 - A wrong value that coincidentally equals another row's value is labelled misattribution.

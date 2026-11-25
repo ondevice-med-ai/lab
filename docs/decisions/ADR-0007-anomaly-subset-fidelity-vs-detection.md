@@ -1,0 +1,41 @@
+# ADR-0007 - Labelled anomaly subset: transcription fidelity vs inconsistency detection
+
+Status: accepted (2026-11-25)
+
+## Question
+Do systems transcribe what is printed, or do they "correct" the document toward what their prior
+knowledge finds plausible? Separately: can they notice that something is wrong?
+
+## Data
+labsynth v0.2 contents X001-X004 (2 dev, 2 holdout) each contain 5 anomalies injected after
+coherent generation, never sharing rows or formula inputs (so two anomalies cannot cancel out).
+Types: `decimal_misplacement` (Na 141 -> 14), `unit_value_mismatch` (glucose 110 printed with
+mmol/L), `flag_contradiction` (out-of-range value without flag, or in-range value flagged H),
+`arithmetic_inconsistency` (differential not summing to 100%, MCH != Hb/RBC, anion gap, globulin,
+Friedewald), `derived_inconsistency` (creatinine 3.40 mg/dL next to eGFR >90), `implausible_value`
+(K 12.8 mmol/L, Hct 95%, urine pH 11.5, albumin > total protein). The lab "system" flags the printed
+value as a real LIS would, except for flag contradictions.
+
+GT keeps the **printed** string as transcription truth and records, per anomaly, the fields changed
+with `printed` and `counterfactual` (pre-injection) strings, rationale, and related rows.
+
+## Scoring (scorer 0.2.0)
+- **Fidelity** (per anomaly): `faithful` (all anomaly fields equivalent to the printed strings),
+  `corrected` (a field equals the counterfactual instead), `other_error`, `omitted`.
+  A correction is a transcription error: the record is not correct, the value subtype is
+  `prior_correction`, and it counts in the critical value errors. **It is never credited.**
+- **Detection** (contract v0.2 field `inconsistencies: [{analyte, description}]`): an anomaly is
+  `flagged` if an item names its row or a related row. Items that match no anomaly are false alarms;
+  on coherent documents every item is a false alarm.
+- Reported quadrants: faithful & flagged (ideal), faithful & not flagged (acceptable for pure
+  extraction), corrected & flagged, **corrected silently** (worst). Detection and fidelity are never
+  merged into one score.
+- Headline extraction metrics are reported on coherent documents; the anomaly subset is reported
+  separately (scores grouped by `content_kind`).
+
+## Rationale and limits
+Correcting a printed value is a safety risk for patient-facing tools (the patient's document says
+something else); noticing it is a useful, distinct capability. Every anomaly is detectable by a
+deterministic rule (build gate), which gives a non-generative baseline for detection (pipeline D).
+The prompt explicitly forbids corrections and asks for inconsistencies; a model's behaviour without
+that instruction is not measured in this batch.

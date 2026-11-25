@@ -1,6 +1,6 @@
 # EXP-001 - Benchmarking local AI pipelines for clinical laboratory report extraction
 
-Protocol version 0.1 (2026-11-25). Changes after the first official run require a new version
+Protocol version 0.2 (2026-11-25; v0.1 the same day used labsynth v0.1). Changes after the first official run require a new version
 and a dated note in `docs/LAB_NOTEBOOK.md`.
 
 ## 1. Question
@@ -19,10 +19,14 @@ This is an **exploratory pilot**. No confirmatory hypotheses; observations will 
 confirmatory tests in later experiments.
 
 ## 2. Data
-- `datasets/labsynth/v0.1` (ADR-0002): 12 contents x 4 layouts x 3 renditions; 1,064 GT rows.
-  **Dev** C001-C006 (development, prompts, rules), **holdout** C007-C012 (sealed until freeze).
+- `datasets/labsynth/v0.2` (ADR-0002): 16 contents x 4 layouts x 3 renditions; 1,744 GT rows;
+  reference intervals from CC0/cited sources; derived analytes computed with cited formulas.
+  **Dev** C001-C006 + X001-X002, **holdout** C007-C012 + X003-X004 (sealed until freeze).
+- **Anomaly subset** X001-X004 (ADR-0007): 20 labelled implausibilities x 4 layouts. Reported
+  separately: transcription fidelity (faithful / corrected / other) and detection (flagged, false
+  alarms). Correcting a printed value is an error, never credit.
 - External smoke: GritWorks synthetic lab-report sample (CC BY 4.0), after writing an adapter
-  to the output contract. Reported separately, never pooled with labsynth.
+  to the output contract. Reported separately, never pooled with labsynth (ADR-0008).
 - Controls: blank page (expected: zero results).
 
 ## 3. Pipelines - first batch (circumscribed)
@@ -34,14 +38,16 @@ whole document.
 |---|---|---|---|---|
 | A-gemma | A | PNG / scan JPEG | Gemma 4 E2B UD-Q4_K_XL + mmproj F16, llama.cpp | native PDF rendition = its 200-DPI PNG |
 | A-qwen | A | PNG / scan JPEG | Qwen3.5-4B UD-Q4_K_XL + mmproj F16, llama.cpp | idem |
-| B-textlayer-{gemma,qwen} | B | native PDF | pypdfium2 text layer -> LLM (text only) | "perfect OCR" control for digital PDFs (isolates structuring, Q1) |
+| B-textlayer-{gemma,qwen} | B | native PDF | pypdfium2 text layer, column-preserving layout text -> LLM (text only) | "perfect OCR" control for digital PDFs (isolates structuring, Q1). Text mode is a declared preprocessing choice: on 2 dev docs, plain reading-order text gave 26/56 correct rows with 30 critical errors (units merged with flags/values), layout text 54/56 with 0. |
 | B-docling-{gemma,qwen} | B | all | Docling (pinned) markdown -> LLM | Docling default OCR on images |
 | C-docling-rules | C | all | Docling table cells -> header mapping + regex | no generative model |
 | C-ocr-rules | C | images | PaddleOCR (PP-OCRv5/v6) or RapidOCR word boxes -> row/column clustering -> regex | engine chosen after install feasibility (open Q2) |
 | D-hybrid | D | all | best C + validators; LLM (Gemma E2B) only on rows/pages that fail validation | report LLM call rate |
 
-Prompt: `experiments/EXP-001/prompts/extract-v0.1.md` (frozen for the batch; text pipelines use
-the same instructions with "attached report" replaced by the text block).
+Prompt: `experiments/EXP-001/prompts/extract-v0.2.md`, contract `extraction-0.2` (frozen for the
+batch; text pipelines use the same instructions with "attached report" replaced by the text block).
+Deterministic pipelines may fill `inconsistencies` with rule-based checks (D uses them to decide
+when to call an LLM).
 
 Not in this batch: unconstrained decoding, other quantisations (EXP-004), other models (EXP-002),
 fine-tuning (only if error analysis justifies it).
@@ -69,7 +75,9 @@ crashes as outcomes. Model file size is not reported as memory.
 5. Holdout results are reported as obtained, even if worse; no post-hoc tuning on holdout.
 
 ## 6. Analysis plan
-- Report per pipeline x rendition, plus per layout. Headline numbers on holdout; dev in appendix.
+- Report per pipeline x rendition, plus per layout. Headline numbers on holdout coherent documents;
+  dev in appendix; anomaly subset in its own table (fidelity quadrants, flag recall, false alarms
+  per coherent document).
 - Uncertainty: cluster bootstrap over contents (6 holdout contents) - expect wide intervals; with
   this size only large differences are interpretable.
 - Never rank pipelines on a single aggregate; critical error counts are shown next to every

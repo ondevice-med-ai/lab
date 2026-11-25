@@ -20,10 +20,18 @@ Suggested attribution for CC BY material: "ondevice-med-ai contributors, <title>
 | reportlab, pypdfium2, Pillow, numpy, jsonschema, psutil, matplotlib | core Python deps | BSD / Apache-2.0 / MIT-CMU / BSD / MIT / BSD / PSF-compatible | PyPI |
 | Docling (planned) | pipeline B/C | MIT | github.com/docling-project/docling |
 | PaddleOCR (planned) | pipeline B/C | Apache-2.0 | github.com/PaddlePaddle/PaddleOCR |
-| GritWorks synthetic lab report sample (planned external smoke test) | evaluation only | CC BY 4.0, attribution "GritWorks (gritworks.ai)"; logos excluded | huggingface.co/datasets/Gritworks/synthetic-lab-report-ocr-sample |
+| GritWorks synthetic lab report sample (external smoke test; downloaded by script, not redistributed) | evaluation only | CC BY 4.0, attribution "GritWorks (gritworks.ai)"; logos excluded | huggingface.co/datasets/Gritworks/synthetic-lab-report-ocr-sample |
 
 Model outputs stored under `experiments/**/runs` are generated text; check the model
 license terms before reusing them outside this project.
+
+## Sources of facts used by the generator
+
+Reference intervals: HL7 FHIR R4 example resources `diagnosticreport-example-ghp`,
+`diagnosticreport-example-lipids`, `diagnosticreport-examples-general` (HL7 FHIR specification,
+CC0 1.0; FHIR is a registered trademark of HL7). Decision limits: ADA Standards of Care (HbA1c),
+KDIGO CKD guideline (eGFR), cited as facts. Formulas: see `src/omai/synth/formulas.py` (Wintrobe,
+Friedewald 1972, Inker 2021, Hoelzel 2004, Nathan 2008).
 
 ## Generated documents
 

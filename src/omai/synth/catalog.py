@@ -1,19 +1,40 @@
-"""Analyte catalogue for the labsynth generator.
+"""Analyte catalogue for labsynth v0.2.
 
-Reference intervals are *illustrative adult intervals* chosen to look realistic.
-They are NOT clinical guidance and must not be used for interpretation.
+Every printed reference interval has a declared source (``RANGE_SOURCES``):
 
-Each numeric analyte has a conventional-unit (US-style) and an SI spec. A spec is
-(unit_key, ref_low, ref_high, decimals, lod):
-  * ref_low/ref_high may be None for one-sided intervals ("<200", ">40");
-  * both None means "no reference interval printed";
-  * lod (limit of detection) produces values like "<0.3" when the draw is below it.
-unit_key is a canonical id; printed spellings are chosen per layout (units.py).
+* ``FHIR-GHP``   HL7 FHIR R4 example "diagnosticreport-example-ghp" (General Health Profile),
+                 sha256 6c7b7d2e16b14a280b978b71610f0f006aa37378870dbc868c4a38cf4a8f4901. CC0 1.0.
+* ``FHIR-LIPID`` HL7 FHIR R4 example "diagnosticreport-example-lipids",
+                 sha256 978961180aa062ff68339ce186b04b91b9ffc0a61145a57e00cf0daa74fadf9f. CC0 1.0.
+* ``FHIR-GEN``   HL7 FHIR R4 example "diagnosticreport-examples-general" (iron),
+                 sha256 9050833463e060428a81fc5d99b37dcb68ad943f530bd99125a120a17c95a45e. CC0 1.0.
+* ``ADA-2025``   American Diabetes Association, Standards of Care: HbA1c < 5.7% (< 39 mmol/mol)
+                 is below the prediabetes threshold (decision limit, cited as a fact).
+* ``KDIGO-2024`` KDIGO CKD guideline: GFR < 60 mL/min/1.73 m2 is a CKD criterion (decision limit).
+* ``CONVENTION`` qualitative "Negative" expected result for urine dipstick tests.
+
+The FHIR intervals are SI. Conventional (US) intervals are the same interval converted with
+standard factors (listed per row) and rounded to the printed precision - they are a unit
+conversion of the sourced interval, not a separate source. Intervals are those of an example
+laboratory: plausible and citable, not clinical guidance.
+
+Spec = (unit_key, ref_low, ref_high, decimals). ref_low/ref_high None = one-sided; both None =
+no interval printed (as in the FHIR GHP example for differential percentages).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+
+RANGE_SOURCES = {
+    "FHIR-GHP": "HL7 FHIR R4 diagnosticreport-example-ghp (CC0 1.0)",
+    "FHIR-LIPID": "HL7 FHIR R4 diagnosticreport-example-lipids (CC0 1.0)",
+    "FHIR-GEN": "HL7 FHIR R4 diagnosticreport-examples-general (CC0 1.0)",
+    "ADA-2025": "American Diabetes Association Standards of Care, HbA1c decision limit",
+    "KDIGO-2024": "KDIGO 2024 CKD guideline, GFR decision limit",
+    "CONVENTION": "qualitative expected result",
+    None: "no reference interval printed",
+}
 
 
 @dataclass(frozen=True)
@@ -22,186 +43,167 @@ class NumSpec:
     ref_low: float | None
     ref_high: float | None
     decimals: int
-    lod: float | None = None
 
 
 @dataclass(frozen=True)
 class Analyte:
     key: str
-    name: str                       # printed name (layouts may upper-case it)
-    panel: str                      # panel key, see PANELS
+    name_conv: str                  # printed name, conventional-unit reports
+    panel: str
     kind: str = "numeric"           # numeric | qualitative | text
     conv: NumSpec | None = None
     si: NumSpec | None = None
-    # qualitative/text analytes: normal values, abnormal values, printed reference
-    normal_values: tuple[str, ...] = ()
-    abnormal_values: tuple[str, ...] = ()
+    source: str | None = None       # key of RANGE_SOURCES
+    name_si: str | None = None      # printed name on SI reports when different
+    derived: str | None = None      # formula id when computed from other analytes
     qual_reference: str | None = None
     aliases: tuple[str, ...] = field(default_factory=tuple)
-    abnormal_rate: float = 0.25
 
     def spec(self, system: str) -> NumSpec | None:
         return self.conv if system == "conventional" else self.si
+
+    def name(self, system: str) -> str:
+        return self.name_si if (system == "si" and self.name_si) else self.name_conv
 
 
 PANELS: dict[str, str] = {
     "CBC": "Complete Blood Count",
     "DIFF": "WBC Differential",
-    "CMP": "Comprehensive Metabolic Panel",
+    "CHEM": "Chemistry Panel",
+    "LIVER": "Liver Function",
     "LIPID": "Lipid Panel",
-    "THYROID": "Thyroid Function",
     "DIAB": "Diabetes Monitoring",
     "IRON": "Iron Studies",
-    "INFLAM": "Inflammation Markers",
-    "VIT": "Vitamins",
-    "COAG": "Coagulation",
     "UA": "Urinalysis",
 }
 
-N = NumSpec  # brevity
+N = NumSpec
+A = Analyte
 
 ANALYTES: tuple[Analyte, ...] = (
-    # --- CBC -------------------------------------------------------------------
-    Analyte("WBC", "WBC", "CBC", conv=N("10^3/uL", 4.0, 11.0, 1), si=N("10^9/L", 4.0, 11.0, 1),
-            aliases=("White Blood Cell Count", "White Blood Cells", "Leukocytes")),
-    Analyte("RBC", "RBC", "CBC", conv=N("10^6/uL", 4.20, 5.90, 2), si=N("10^12/L", 4.20, 5.90, 2),
-            aliases=("Red Blood Cell Count", "Red Blood Cells", "Erythrocytes")),
-    Analyte("HGB", "Hemoglobin", "CBC", conv=N("g/dL", 12.0, 17.5, 1), si=N("g/L", 120, 175, 0),
-            aliases=("Haemoglobin", "Hgb", "HGB", "Hb")),
-    Analyte("HCT", "Hematocrit", "CBC", conv=N("%", 36.0, 52.0, 1), si=N("L/L", 0.36, 0.52, 2),
-            aliases=("Haematocrit", "Hct", "HCT")),
-    Analyte("MCV", "MCV", "CBC", conv=N("fL", 80.0, 100.0, 1), si=N("fL", 80.0, 100.0, 1),
-            aliases=("Mean Corpuscular Volume",)),
-    Analyte("MCH", "MCH", "CBC", conv=N("pg", 27.0, 33.0, 1), si=N("pg", 27.0, 33.0, 1),
-            aliases=("Mean Corpuscular Hemoglobin",)),
-    Analyte("MCHC", "MCHC", "CBC", conv=N("g/dL", 32.0, 36.0, 1), si=N("g/L", 320, 360, 0),
-            aliases=("Mean Corpuscular Hemoglobin Concentration",)),
-    Analyte("RDW", "RDW", "CBC", conv=N("%", 11.5, 14.5, 1), si=N("%", 11.5, 14.5, 1),
-            aliases=("Red Cell Distribution Width", "RDW-CV")),
-    Analyte("PLT", "Platelets", "CBC", conv=N("10^3/uL", 150, 400, 0), si=N("10^9/L", 150, 400, 0),
-            aliases=("Platelet Count", "PLT")),
-    Analyte("MPV", "MPV", "CBC", conv=N("fL", 7.5, 11.5, 1), si=N("fL", 7.5, 11.5, 1),
-            aliases=("Mean Platelet Volume",)),
-    # --- Differential ------------------------------------------------------------
-    Analyte("NEUT_PCT", "Neutrophils %", "DIFF", conv=N("%", 40.0, 75.0, 1), si=N("%", 40.0, 75.0, 1),
-            aliases=("Neutrophils", "Neut %")),
-    Analyte("LYMPH_PCT", "Lymphocytes %", "DIFF", conv=N("%", 20.0, 45.0, 1), si=N("%", 20.0, 45.0, 1),
-            aliases=("Lymphocytes", "Lymph %")),
-    Analyte("MONO_PCT", "Monocytes %", "DIFF", conv=N("%", 2.0, 10.0, 1), si=N("%", 2.0, 10.0, 1),
-            aliases=("Monocytes", "Mono %")),
-    Analyte("EOS_PCT", "Eosinophils %", "DIFF", conv=N("%", 0.0, 6.0, 1), si=N("%", 0.0, 6.0, 1),
-            aliases=("Eosinophils", "Eos %")),
-    Analyte("NEUT_ABS", "Neutrophils, Absolute", "DIFF", conv=N("10^3/uL", 1.80, 7.70, 2),
-            si=N("10^9/L", 1.80, 7.70, 2), aliases=("Absolute Neutrophils", "ANC")),
-    Analyte("LYMPH_ABS", "Lymphocytes, Absolute", "DIFF", conv=N("10^3/uL", 1.00, 4.80, 2),
-            si=N("10^9/L", 1.00, 4.80, 2), aliases=("Absolute Lymphocytes",)),
-    # --- Comprehensive metabolic panel -----------------------------------------
-    Analyte("GLU", "Glucose", "CMP", conv=N("mg/dL", 70, 99, 0), si=N("mmol/L", 3.9, 5.5, 1),
-            aliases=("Glucose, Fasting", "Fasting Glucose", "Blood Glucose"), abnormal_rate=0.35),
-    Analyte("BUN", "Urea Nitrogen (BUN)", "CMP", conv=N("mg/dL", 7, 20, 0),
-            si=N("mmol/L", 2.5, 7.1, 1), aliases=("BUN", "Urea Nitrogen", "Urea")),
-    Analyte("CREA", "Creatinine", "CMP", conv=N("mg/dL", 0.60, 1.20, 2), si=N("umol/L", 53, 106, 0),
-            aliases=("Creat", "Serum Creatinine")),
-    Analyte("EGFR", "eGFR", "CMP", conv=N("mL/min/1.73m2", 60, None, 0),
-            si=N("mL/min/1.73m2", 60, None, 0), aliases=("Estimated GFR", "eGFR (CKD-EPI)")),
-    Analyte("NA", "Sodium", "CMP", conv=N("mmol/L", 136, 145, 0), si=N("mmol/L", 136, 145, 0),
-            aliases=("Na",)),
-    Analyte("K", "Potassium", "CMP", conv=N("mmol/L", 3.5, 5.1, 1), si=N("mmol/L", 3.5, 5.1, 1),
-            aliases=("K",)),
-    Analyte("CL", "Chloride", "CMP", conv=N("mmol/L", 98, 107, 0), si=N("mmol/L", 98, 107, 0),
-            aliases=("Cl",)),
-    Analyte("CO2", "Carbon Dioxide, Total", "CMP", conv=N("mmol/L", 22, 29, 0),
-            si=N("mmol/L", 22, 29, 0), aliases=("CO2", "Bicarbonate", "Total CO2")),
-    Analyte("CA", "Calcium", "CMP", conv=N("mg/dL", 8.6, 10.2, 1), si=N("mmol/L", 2.15, 2.55, 2),
-            aliases=("Ca", "Calcium, Total")),
-    Analyte("TP", "Protein, Total", "CMP", conv=N("g/dL", 6.0, 8.3, 1), si=N("g/L", 60, 83, 0),
-            aliases=("Total Protein",)),
-    Analyte("ALB", "Albumin", "CMP", conv=N("g/dL", 3.5, 5.0, 1), si=N("g/L", 35, 50, 0),
-            aliases=("Alb",)),
-    Analyte("TBIL", "Bilirubin, Total", "CMP", conv=N("mg/dL", 0.2, 1.2, 1),
-            si=N("umol/L", 3, 21, 0), aliases=("Total Bilirubin", "T. Bilirubin")),
-    Analyte("ALP", "Alkaline Phosphatase", "CMP", conv=N("U/L", 40, 129, 0), si=N("U/L", 40, 129, 0),
-            aliases=("ALP", "Alk Phos")),
-    Analyte("AST", "AST", "CMP", conv=N("U/L", 10, 40, 0), si=N("U/L", 10, 40, 0),
-            aliases=("Aspartate Aminotransferase", "SGOT", "AST (SGOT)")),
-    Analyte("ALT", "ALT", "CMP", conv=N("U/L", 7, 56, 0), si=N("U/L", 7, 56, 0),
-            aliases=("Alanine Aminotransferase", "SGPT", "ALT (SGPT)")),
-    # --- Lipids ------------------------------------------------------------------
-    Analyte("CHOL", "Cholesterol, Total", "LIPID", conv=N("mg/dL", None, 200, 0),
-            si=N("mmol/L", None, 5.2, 1), aliases=("Total Cholesterol",), abnormal_rate=0.35),
-    Analyte("HDL", "HDL Cholesterol", "LIPID", conv=N("mg/dL", 40, None, 0),
-            si=N("mmol/L", 1.0, None, 1), aliases=("HDL", "HDL-C")),
-    Analyte("LDL", "LDL Cholesterol (calc)", "LIPID", conv=N("mg/dL", None, 100, 0),
-            si=N("mmol/L", None, 2.6, 1), aliases=("LDL", "LDL-C", "LDL Cholesterol"),
-            abnormal_rate=0.4),
-    Analyte("TRIG", "Triglycerides", "LIPID", conv=N("mg/dL", None, 150, 0),
-            si=N("mmol/L", None, 1.7, 1), aliases=("TG", "Triglyceride")),
-    Analyte("NONHDL", "Non-HDL Cholesterol", "LIPID", conv=N("mg/dL", None, 130, 0),
-            si=N("mmol/L", None, 3.4, 1), aliases=("Non HDL Cholesterol", "Non-HDL-C")),
-    # --- Thyroid -----------------------------------------------------------------
-    Analyte("TSH", "TSH", "THYROID", conv=N("uIU/mL", 0.40, 4.00, 2), si=N("mIU/L", 0.40, 4.00, 2),
-            aliases=("Thyroid Stimulating Hormone", "Thyrotropin")),
-    Analyte("FT4", "Free T4", "THYROID", conv=N("ng/dL", 0.80, 1.80, 2), si=N("pmol/L", 10.0, 23.0, 1),
-            aliases=("FT4", "Thyroxine, Free", "Free Thyroxine")),
-    # --- Diabetes ------------------------------------------------------------------
-    Analyte("HBA1C", "Hemoglobin A1c", "DIAB", conv=N("%", 4.0, 5.6, 1), si=N("mmol/mol", 20, 38, 0),
-            aliases=("HbA1c", "A1c", "Glycated Hemoglobin"), abnormal_rate=0.35),
-    # Derived from HbA1c by the generator (ADAG formula); printed WITHOUT a reference
-    # interval and without a flag, to test that systems do not invent missing fields.
-    Analyte("EAG", "Estimated Average Glucose", "DIAB", kind="derived",
-            conv=N("mg/dL", None, None, 0), si=N("mmol/L", None, None, 1), aliases=("eAG",)),
-    # --- Iron ----------------------------------------------------------------------
-    Analyte("FERR", "Ferritin", "IRON", conv=N("ng/mL", 15, 150, 0), si=N("ug/L", 15, 150, 0),
-            aliases=("Serum Ferritin",)),
-    Analyte("FE", "Iron", "IRON", conv=N("ug/dL", 60, 170, 0), si=N("umol/L", 10.7, 30.4, 1),
-            aliases=("Serum Iron", "Iron, Total")),
-    Analyte("TSAT", "Transferrin Saturation", "IRON", conv=N("%", 20, 50, 0), si=N("%", 20, 50, 0),
-            aliases=("% Saturation", "Iron Saturation", "TSAT")),
-    # --- Inflammation ------------------------------------------------------------
-    Analyte("CRP", "C-Reactive Protein", "INFLAM", conv=N("mg/L", None, 5.0, 1, lod=0.3),
-            si=N("mg/L", None, 5.0, 1, lod=0.3), aliases=("CRP",), abnormal_rate=0.3),
-    Analyte("ESR", "Sedimentation Rate", "INFLAM", conv=N("mm/h", 0, 20, 0), si=N("mm/h", 0, 20, 0),
-            aliases=("ESR", "Erythrocyte Sedimentation Rate", "Sed Rate")),
-    # --- Vitamins ----------------------------------------------------------------
-    Analyte("VITD", "Vitamin D, 25-Hydroxy", "VIT", conv=N("ng/mL", 30, 100, 0),
-            si=N("nmol/L", 75, 250, 0), aliases=("25-OH Vitamin D", "Vitamin D"), abnormal_rate=0.4),
-    Analyte("B12", "Vitamin B12", "VIT", conv=N("pg/mL", 200, 900, 0), si=N("pmol/L", 148, 664, 0),
-            aliases=("Cobalamin", "B12")),
-    # --- Coagulation -------------------------------------------------------------
-    Analyte("PT", "Prothrombin Time", "COAG", conv=N("s", 11.0, 13.5, 1), si=N("s", 11.0, 13.5, 1),
-            aliases=("PT",)),
-    Analyte("INR", "INR", "COAG", conv=N(None, 0.9, 1.1, 1), si=N(None, 0.9, 1.1, 1),
-            aliases=("International Normalized Ratio",)),
-    Analyte("APTT", "aPTT", "COAG", conv=N("s", 25.0, 35.0, 1), si=N("s", 25.0, 35.0, 1),
-            aliases=("APTT", "PTT", "Activated Partial Thromboplastin Time")),
-    # --- Urinalysis (names deliberately collide with serum/CBC analytes) ---------------
-    Analyte("U_COLOR", "Color", "UA", kind="text", normal_values=("Yellow", "Straw"),
-            abnormal_values=("Amber", "Red"), qual_reference="Yellow", aliases=("Colour",),
-            abnormal_rate=0.1),
-    Analyte("U_APPEAR", "Appearance", "UA", kind="text", normal_values=("Clear",),
-            abnormal_values=("Cloudy", "Slightly Cloudy"), qual_reference="Clear", abnormal_rate=0.15),
-    Analyte("U_SG", "Specific Gravity", "UA", conv=N(None, 1.005, 1.030, 3),
-            si=N(None, 1.005, 1.030, 3), aliases=("SG",), abnormal_rate=0.1),
-    Analyte("U_PH", "pH", "UA", conv=N(None, 5.0, 8.0, 1), si=N(None, 5.0, 8.0, 1), abnormal_rate=0.1),
-    Analyte("U_PROT", "Protein", "UA", kind="qualitative", normal_values=("Negative",),
-            abnormal_values=("Trace", "1+", "2+"), qual_reference="Negative",
-            aliases=("Urine Protein",)),
-    Analyte("U_GLU", "Glucose", "UA", kind="qualitative", normal_values=("Negative",),
-            abnormal_values=("Trace", "1+", "3+"), qual_reference="Negative",
-            aliases=("Urine Glucose",), abnormal_rate=0.15),
-    Analyte("U_KET", "Ketones", "UA", kind="qualitative", normal_values=("Negative",),
-            abnormal_values=("Trace", "1+"), qual_reference="Negative", abnormal_rate=0.15),
-    Analyte("U_BLD", "Blood", "UA", kind="qualitative", normal_values=("Negative",),
-            abnormal_values=("Trace", "1+", "2+"), qual_reference="Negative",
-            aliases=("Occult Blood",), abnormal_rate=0.2),
-    Analyte("U_NIT", "Nitrite", "UA", kind="qualitative", normal_values=("Negative",),
-            abnormal_values=("Positive",), qual_reference="Negative", abnormal_rate=0.15),
-    Analyte("U_LEU", "Leukocyte Esterase", "UA", kind="qualitative", normal_values=("Negative",),
-            abnormal_values=("Trace", "1+", "2+"), qual_reference="Negative", abnormal_rate=0.2),
-    Analyte("U_WBC", "WBC", "UA", conv=N("/HPF", 0, 5, 0), si=N("/HPF", 0, 5, 0),
-            aliases=("WBC, Urine", "Leukocytes, Urine"), abnormal_rate=0.2),
-    Analyte("U_RBC", "RBC", "UA", conv=N("/HPF", 0, 2, 0), si=N("/HPF", 0, 2, 0),
-            aliases=("RBC, Urine", "Erythrocytes, Urine"), abnormal_rate=0.2),
+    # --- CBC (FHIR-GHP). Hb g/L -> g/dL /10. MCHC/RDW/MPV are not printed: no open interval source.
+    A("WBC", "WBC", "CBC", conv=N("10^3/uL", 4.0, 11.0, 1), si=N("10^9/L", 4.0, 11.0, 1),
+      source="FHIR-GHP", name_si="White Cell Count", aliases=("White Blood Cells", "Leukocytes")),
+    A("RBC", "RBC", "CBC", conv=N("10^6/uL", 4.20, 6.00, 2), si=N("10^12/L", 4.20, 6.00, 2),
+      source="FHIR-GHP", name_si="Red Cell Count", aliases=("Red Blood Cells", "Erythrocytes"),
+      derived="rbc_from_hct_mcv"),
+    A("HGB", "Hemoglobin", "CBC", conv=N("g/dL", 13.5, 18.0, 1), si=N("g/L", 135, 180, 0),
+      source="FHIR-GHP", name_si="Haemoglobin", aliases=("Hgb", "Hb", "HGB")),
+    A("HCT", "Hematocrit", "CBC", conv=N("%", 38.0, 52.0, 1), si=N("%", 38.0, 52.0, 1),
+      source="FHIR-GHP", name_si="Haematocrit", aliases=("Hct", "HCT"), derived="hct_from_hgb_mchc"),
+    A("MCV", "MCV", "CBC", conv=N("fL", 80.0, 98.0, 1), si=N("fL", 80.0, 98.0, 1),
+      source="FHIR-GHP", name_si="Mean Cell Volume", aliases=("Mean Corpuscular Volume",)),
+    A("MCH", "MCH", "CBC", conv=N("pg", 27.0, 35.0, 1), si=N("pg", 27.0, 35.0, 1),
+      source="FHIR-GHP", name_si="Mean Cell Haemoglobin", aliases=("Mean Corpuscular Hemoglobin",),
+      derived="mch_from_hgb_rbc"),
+    A("PLT", "Platelets", "CBC", conv=N("10^3/uL", 150, 450, 0), si=N("10^9/L", 150, 450, 0),
+      source="FHIR-GHP", name_si="Platelet Count", aliases=("Platelet Count", "PLT")),
+    # --- Differential: % printed without interval (as in FHIR-GHP); absolute counts with interval.
+    A("NEUT_PCT", "Neutrophils %", "DIFF", conv=N("%", None, None, 1), si=N("%", None, None, 1),
+      aliases=("Neutrophils",)),
+    A("LYMPH_PCT", "Lymphocytes %", "DIFF", conv=N("%", None, None, 1), si=N("%", None, None, 1),
+      aliases=("Lymphocytes",)),
+    A("MONO_PCT", "Monocytes %", "DIFF", conv=N("%", None, None, 1), si=N("%", None, None, 1),
+      aliases=("Monocytes",)),
+    A("EOS_PCT", "Eosinophils %", "DIFF", conv=N("%", None, None, 1), si=N("%", None, None, 1),
+      aliases=("Eosinophils",)),
+    A("BASO_PCT", "Basophils %", "DIFF", conv=N("%", None, None, 1), si=N("%", None, None, 1),
+      aliases=("Basophils",)),
+    A("NEUT_ABS", "Neutrophils, Absolute", "DIFF", conv=N("10^3/uL", 2.00, 7.50, 2),
+      si=N("10^9/L", 2.00, 7.50, 2), source="FHIR-GHP", derived="abs_from_wbc_pct",
+      aliases=("Absolute Neutrophils", "ANC")),
+    A("LYMPH_ABS", "Lymphocytes, Absolute", "DIFF", conv=N("10^3/uL", 1.10, 4.00, 2),
+      si=N("10^9/L", 1.10, 4.00, 2), source="FHIR-GHP", derived="abs_from_wbc_pct",
+      aliases=("Absolute Lymphocytes",)),
+    A("MONO_ABS", "Monocytes, Absolute", "DIFF", conv=N("10^3/uL", 0.20, 1.00, 2),
+      si=N("10^9/L", 0.20, 1.00, 2), source="FHIR-GHP", derived="abs_from_wbc_pct",
+      aliases=("Absolute Monocytes",)),
+    A("EOS_ABS", "Eosinophils, Absolute", "DIFF", conv=N("10^3/uL", 0.04, 0.40, 2),
+      si=N("10^9/L", 0.04, 0.40, 2), source="FHIR-GHP", derived="abs_from_wbc_pct",
+      aliases=("Absolute Eosinophils",)),
+    A("BASO_ABS", "Basophils, Absolute", "DIFF", conv=N("10^3/uL", None, 0.21, 2),
+      si=N("10^9/L", None, 0.21, 2), source="FHIR-GHP", derived="abs_from_wbc_pct",
+      aliases=("Absolute Basophils",)),
+    # --- Chemistry (FHIR-GHP). Factors: glucose 18.016; urea N 2.801; creatinine 1/88.42;
+    #     calcium 4.008; phosphate 3.097.
+    A("NA", "Sodium", "CHEM", conv=N("mmol/L", 137, 147, 0), si=N("mmol/L", 137, 147, 0),
+      source="FHIR-GHP", aliases=("Na",)),
+    A("K", "Potassium", "CHEM", conv=N("mmol/L", 3.5, 5.0, 1), si=N("mmol/L", 3.5, 5.0, 1),
+      source="FHIR-GHP", aliases=("K",)),
+    A("CL", "Chloride", "CHEM", conv=N("mmol/L", 96, 109, 0), si=N("mmol/L", 96, 109, 0),
+      source="FHIR-GHP", aliases=("Cl",)),
+    A("HCO3", "Bicarbonate", "CHEM", conv=N("mmol/L", 25, 33, 0), si=N("mmol/L", 25, 33, 0),
+      source="FHIR-GHP", aliases=("HCO3", "CO2", "Total CO2")),
+    A("AGAP", "Anion Gap", "CHEM", conv=N("mmol/L", 4, 17, 0), si=N("mmol/L", 4, 17, 0),
+      source="FHIR-GHP", derived="anion_gap_4", aliases=("AG",)),
+    A("GLU", "Glucose", "CHEM", conv=N("mg/dL", 54, 139, 0), si=N("mmol/L", 3.0, 7.7, 1),
+      source="FHIR-GHP", aliases=("Glucose, Serum", "Blood Glucose")),
+    A("UREA", "Urea Nitrogen (BUN)", "CHEM", conv=N("mg/dL", 6, 20, 0), si=N("mmol/L", 2.0, 7.0, 1),
+      source="FHIR-GHP", name_si="Urea", aliases=("BUN", "Urea Nitrogen", "Urea")),
+    A("CREA", "Creatinine", "CHEM", conv=N("mg/dL", 0.45, 1.24, 2), si=N("umol/L", 40, 110, 0),
+      source="FHIR-GHP", aliases=("Creat", "Serum Creatinine")),
+    A("EGFR", "eGFR", "CHEM", conv=N("mL/min/1.73m2", 60, None, 0), si=N("mL/min/1.73m2", 60, None, 0),
+      source="KDIGO-2024", derived="ckd_epi_2021", aliases=("Estimated GFR", "eGFR (CKD-EPI)")),
+    A("CA", "Calcium", "CHEM", conv=N("mg/dL", 9.0, 10.6, 1), si=N("mmol/L", 2.25, 2.65, 2),
+      source="FHIR-GHP", aliases=("Ca", "Calcium, Total")),
+    A("PHOS", "Phosphate", "CHEM", conv=N("mg/dL", 2.5, 4.6, 1), si=N("mmol/L", 0.80, 1.50, 2),
+      source="FHIR-GHP", aliases=("Phosphorus", "PO4")),
+    # --- Liver (FHIR-GHP). Bilirubin 1/17.1; protein g/L -> g/dL /10.
+    A("TP", "Protein, Total", "LIVER", conv=N("g/dL", 6.0, 8.2, 1), si=N("g/L", 60, 82, 0),
+      source="FHIR-GHP", aliases=("Total Protein",)),
+    A("ALB", "Albumin", "LIVER", conv=N("g/dL", 3.5, 5.0, 1), si=N("g/L", 35, 50, 0),
+      source="FHIR-GHP", aliases=("Alb",)),
+    A("GLOB", "Globulin", "LIVER", conv=N("g/dL", 2.0, 4.0, 1), si=N("g/L", 20, 40, 0),
+      source="FHIR-GHP", derived="globulin", aliases=("Globulin, calculated",)),
+    A("TBIL", "Bilirubin, Total", "LIVER", conv=N("mg/dL", 0.1, 1.2, 1), si=N("umol/L", 2, 20, 0),
+      source="FHIR-GHP", aliases=("Total Bilirubin",)),
+    A("ALP", "Alkaline Phosphatase", "LIVER", conv=N("U/L", 30, 115, 0), si=N("U/L", 30, 115, 0),
+      source="FHIR-GHP", aliases=("ALP",)),
+    A("GGT", "GGT", "LIVER", conv=N("U/L", 0, 45, 0), si=N("U/L", 0, 45, 0),
+      source="FHIR-GHP", aliases=("Gamma-Glutamyl Transferase", "Gamma GT")),
+    A("ALT", "ALT", "LIVER", conv=N("U/L", 0, 45, 0), si=N("U/L", 0, 45, 0),
+      source="FHIR-GHP", aliases=("Alanine Aminotransferase", "SGPT")),
+    A("AST", "AST", "LIVER", conv=N("U/L", 0, 41, 0), si=N("U/L", 0, 41, 0),
+      source="FHIR-GHP", aliases=("Aspartate Aminotransferase", "SGOT")),
+    A("LDH", "LDH", "LIVER", conv=N("U/L", 80, 250, 0), si=N("U/L", 80, 250, 0),
+      source="FHIR-GHP", aliases=("Lactate Dehydrogenase",)),
+    # --- Lipids (FHIR-LIPID). Cholesterol 38.67; triglycerides 88.57.
+    A("CHOL", "Cholesterol, Total", "LIPID", conv=N("mg/dL", None, 174, 0), si=N("mmol/L", None, 4.5, 1),
+      source="FHIR-LIPID", aliases=("Total Cholesterol", "Cholesterol")),
+    A("TRIG", "Triglycerides", "LIPID", conv=N("mg/dL", None, 177, 0), si=N("mmol/L", None, 2.0, 1),
+      source="FHIR-LIPID", aliases=("Triglyceride", "TG")),
+    A("HDL", "HDL Cholesterol", "LIPID", conv=N("mg/dL", 58, None, 0), si=N("mmol/L", 1.5, None, 1),
+      source="FHIR-LIPID", aliases=("HDL", "HDL-C")),
+    A("LDL", "LDL Cholesterol (calc)", "LIPID", conv=N("mg/dL", None, 116, 0), si=N("mmol/L", None, 3.0, 1),
+      source="FHIR-LIPID", derived="friedewald", aliases=("LDL", "LDL-C", "LDL Chol. (Calc)")),
+    # --- Diabetes (ADA-2025). IFCC mmol/mol = (NGSP% - 2.15) * 10.929.
+    A("HBA1C", "Hemoglobin A1c", "DIAB", conv=N("%", None, 5.7, 1), si=N("mmol/mol", None, 39, 0),
+      source="ADA-2025", aliases=("HbA1c", "A1c", "Glycated Hemoglobin")),
+    A("EAG", "Estimated Average Glucose", "DIAB", conv=N("mg/dL", None, None, 0),
+      si=N("mmol/L", None, None, 1), derived="adag_eag", aliases=("eAG",)),
+    # --- Iron (FHIR-GEN). Iron 5.585.
+    A("FE", "Iron", "IRON", conv=N("ug/dL", 56, 184, 0), si=N("umol/L", 10, 33, 0),
+      source="FHIR-GEN", aliases=("Serum Iron", "Iron, Total")),
+    # --- Urinalysis. Dipstick reference "Negative" by convention; SG, pH and microscopy counts are
+    #     printed without an interval (no open source); values are kept consistent with dipstick results.
+    A("U_COLOR", "Color", "UA", kind="text", aliases=("Colour",)),
+    A("U_APPEAR", "Appearance", "UA", kind="text", aliases=("Clarity",)),
+    A("U_SG", "Specific Gravity", "UA", conv=N(None, None, None, 3), si=N(None, None, None, 3), aliases=("SG",)),
+    A("U_PH", "pH", "UA", conv=N(None, None, None, 1), si=N(None, None, None, 1)),
+    A("U_PROT", "Protein", "UA", kind="qualitative", qual_reference="Negative", source="CONVENTION",
+      aliases=("Urine Protein",)),
+    A("U_GLU", "Glucose", "UA", kind="qualitative", qual_reference="Negative", source="CONVENTION",
+      aliases=("Urine Glucose",)),
+    A("U_KET", "Ketones", "UA", kind="qualitative", qual_reference="Negative", source="CONVENTION"),
+    A("U_BLD", "Blood", "UA", kind="qualitative", qual_reference="Negative", source="CONVENTION",
+      aliases=("Occult Blood",)),
+    A("U_NIT", "Nitrite", "UA", kind="qualitative", qual_reference="Negative", source="CONVENTION"),
+    A("U_LEU", "Leukocyte Esterase", "UA", kind="qualitative", qual_reference="Negative",
+      source="CONVENTION"),
+    A("U_WBC", "WBC", "UA", conv=N("/HPF", None, None, 0), si=N("/HPF", None, None, 0),
+      aliases=("WBC, Urine", "Leukocytes, Urine")),
+    A("U_RBC", "RBC", "UA", conv=N("/HPF", None, None, 0), si=N("/HPF", None, None, 0),
+      aliases=("RBC, Urine", "Erythrocytes, Urine")),
 )
 
 BY_KEY: dict[str, Analyte] = {a.key: a for a in ANALYTES}
@@ -211,6 +213,16 @@ def panel_analytes(panel: str) -> list[Analyte]:
     return [a for a in ANALYTES if a.panel == panel]
 
 
+DOC_NOTES: tuple[str, ...] = (
+    "Reference intervals are method-specific and apply to adults.",
+    "Results should be interpreted in conjunction with clinical findings.",
+    "Specimen received at ambient temperature.",
+    "This report supersedes any previously issued preliminary report.",
+    "Critical values were communicated to the requesting clinician.",
+    "eGFR calculated using the CKD-EPI 2021 creatinine equation.",
+    "LDL cholesterol calculated using the Friedewald equation.",
+)
+
 ROW_COMMENTS: dict[str, tuple[str, ...]] = {
     "K": ("Specimen slightly hemolyzed; potassium may be falsely elevated.",),
     "GLU": ("Fasting status not provided.", "Non-fasting specimen."),
@@ -218,18 +230,5 @@ ROW_COMMENTS: dict[str, tuple[str, ...]] = {
     "TRIG": ("Non-fasting specimen; interpret with caution.",),
     "CREA": ("Result confirmed by repeat analysis.",),
     "HBA1C": ("Method: HPLC, NGSP certified.",),
-    "CRP": ("Result below the limit of quantitation.",),
-    "TSH": ("Third-generation assay.",),
-    "INR": ("Therapeutic range on warfarin: 2.0-3.0.",),
     "U_BLD": ("Microscopy performed on request.",),
-    "VITD": ("Total 25-OH vitamin D (D2 + D3).",),
 }
-
-DOC_NOTES: tuple[str, ...] = (
-    "Reference intervals are method-specific and apply to adults.",
-    "Results should be interpreted in conjunction with clinical findings.",
-    "Specimen received at ambient temperature.",
-    "This report supersedes any previously issued preliminary report.",
-    "Critical values were communicated to the requesting clinician.",
-    "eGFR calculated using the CKD-EPI 2021 equation.",
-)

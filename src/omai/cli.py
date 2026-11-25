@@ -13,7 +13,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="omai", description="ondevice-med-ai research tooling")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    from . import envinfo, report
+    from . import envinfo, fetch, report, runner
+    from .external import gritworks
     from .scoring import cli as scoring_cli
     from .synth import cli as synth_cli
 
@@ -21,6 +22,9 @@ def main(argv: list[str] | None = None) -> int:
     synth_cli.register(sub)
     scoring_cli.register(sub)
     report.register(sub)
+    fetch.register(sub)
+    runner.register(sub)
+    gritworks.register(sub)
 
     args = parser.parse_args(argv)
     return int(args.func(args) or 0)

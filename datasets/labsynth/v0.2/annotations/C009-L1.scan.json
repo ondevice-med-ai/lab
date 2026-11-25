@@ -1,0 +1,24 @@
+{
+  "doc_id": "C009-L1",
+  "seed": 3505564864,
+  "pages": [
+    {
+      "page": 1,
+      "rotation_deg": 0.701,
+      "blur_radius": 0.937,
+      "noise_sigma": 7.666,
+      "contrast": 0.928,
+      "brightness": -7.025,
+      "jpeg_quality": 64
+    },
+    {
+      "page": 2,
+      "rotation_deg": 0.96,
+      "blur_radius": 0.451,
+      "noise_sigma": 9.893,
+      "contrast": 0.885,
+      "brightness": -0.829,
+      "jpeg_quality": 58
+    }
+  ]
+}

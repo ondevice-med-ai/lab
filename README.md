@@ -20,18 +20,20 @@ Four pipeline families are compared on identical synthetic documents:
 | C - Specialised parser | document -> parser / OCR -> deterministic rules -> JSON |
 | D - Hybrid | rules first, selective LLM calls only where rules fail validation |
 
-Protocol: [`experiments/EXP-001/PROTOCOL.md`](experiments/EXP-001/PROTOCOL.md) -
-Status: scorer validated, pipeline-A feasibility smoke done on an internal pilot dataset;
-the public dataset design is under revision (clinical coherence, reuse of third-party generators);
+Protocol: [`experiments/EXP-001/PROTOCOL.md`](experiments/EXP-001/PROTOCOL.md) - Runbook: [`experiments/EXP-001/RUNBOOK.md`](experiments/EXP-001/RUNBOOK.md) - Review guide: [`docs/REVIEW_GUIDE.md`](docs/REVIEW_GUIDE.md) -
+Status: labsynth v0.2 built (cited reference intervals, formula-coherent derived analytes,
+labelled anomaly subset), scorer 0.2 validated with injected errors, pipeline-A feasibility smokes done;
 official runs not started. See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
 
 ## Repository map
 
 ```
 src/omai/              Python package (CLI: `uv run omai ...`)
-  synth/               labsynth generator: content -> ground truth -> PDF/PNG/scan -> QA
+  synth/               labsynth generator: content (+ formulas, anomalies) -> ground truth -> PDF/PNG/scan -> QA
   scoring/             output contract validation, normalisation, alignment, error taxonomy
   runtime/             llama.cpp server lifecycle + resource sampling
+  runner.py, fetch.py  `omai run` (pipelines A, B-textlayer), pinned downloads with sha256
+  external/            adapters for external datasets (GritWorks)
   report.py            scores -> results.json/csv, figure.png, report.md, report.html
   schemas/             output contract (JSON Schema) shared by all pipelines
 datasets/labsynth/     versioned synthetic datasets (config, GT, documents, manifest, QA)
@@ -48,8 +50,8 @@ Model runtimes are only needed for inference (see `experiments/EXP-001/configs/`
 ```bash
 uv sync                                   # core dependencies only
 uv run pytest                             # generator + scorer validation
-uv run omai synth-verify --config datasets/labsynth/v0.1/config.json   # dataset rebuilds bit-identically
-uv run omai score <run_dir> --dataset datasets/labsynth/v0.1           # (re)score raw predictions
+uv run omai synth-verify --config datasets/labsynth/v0.2/config.json   # dataset rebuilds bit-identically
+uv run omai score <run_dir> --dataset datasets/labsynth/v0.2           # (re)score raw predictions
 uv run omai report <run_dir>... --out <new_dir> --title "..."          # derive md/png/html/csv
 uv run omai env                           # environment snapshot (stored in every run)
 ```

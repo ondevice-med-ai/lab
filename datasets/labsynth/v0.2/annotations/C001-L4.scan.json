@@ -1,0 +1,15 @@
+{
+  "doc_id": "C001-L4",
+  "seed": 3487022121,
+  "pages": [
+    {
+      "page": 1,
+      "rotation_deg": -0.231,
+      "blur_radius": 0.856,
+      "noise_sigma": 6.978,
+      "contrast": 0.927,
+      "brightness": -8.989,
+      "jpeg_quality": 64
+    }
+  ]
+}

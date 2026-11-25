@@ -1,0 +1,1420 @@
+{
+  "doc_id": "X003-L1",
+  "layout_id": "L1",
+  "page_size_pt": [
+    595.2755905511812,
+    841.8897637795277
+  ],
+  "n_pages": 1,
+  "coordinate_system": "PDF points, origin top-left",
+  "fields": [
+    {
+      "path": "document/lab_name",
+      "text": "Harbor Point Medical Laboratory",
+      "page": 1,
+      "bbox_pt": [
+        40,
+        40,
+        241.54,
+        53.65
+      ]
+    },
+    {
+      "path": "document/lab_address/0",
+      "text": "310 Quay Lane",
+      "page": 1,
+      "bbox_pt": [
+        40,
+        58,
+        98.12,
+        66.92
+      ]
+    },
+    {
+      "path": "document/lab_address/1",
+      "text": "Saltmarsh, OR 55102",
+      "page": 1,
+      "bbox_pt": [
+        40,
+        69,
+        121.73,
+        77.92
+      ]
+    },
+    {
+      "path": "patient/name",
+      "text": "NORTHCOTT, Quinn",
+      "page": 1,
+      "bbox_pt": [
+        120,
+        92,
+        200.76,
+        100.92
+      ]
+    },
+    {
+      "path": "patient/date_of_birth",
+      "text": "2005-04-14",
+      "page": 1,
+      "bbox_pt": [
+        120,
+        105,
+        163.47,
+        113.92
+      ]
+    },
+    {
+      "path": "patient/sex",
+      "text": "M",
+      "page": 1,
+      "bbox_pt": [
+        120,
+        118,
+        127.08,
+        126.92
+      ]
+    },
+    {
+      "path": "patient/mrn",
+      "text": "SYN6205656",
+      "page": 1,
+      "bbox_pt": [
+        120,
+        131,
+        170.56,
+        139.93
+      ]
+    },
+    {
+      "path": "document/accession",
+      "text": "R49036570",
+      "page": 1,
+      "bbox_pt": [
+        400,
+        92,
+        443.94,
+        100.92
+      ]
+    },
+    {
+      "path": "document/physician",
+      "text": "Dr. Riley Thistlewood",
+      "page": 1,
+      "bbox_pt": [
+        400,
+        105,
+        480.29,
+        113.92
+      ]
+    },
+    {
+      "path": "document/collection_date",
+      "text": "2025-09-20",
+      "page": 1,
+      "bbox_pt": [
+        400,
+        118,
+        443.47,
+        126.92
+      ]
+    },
+    {
+      "path": "document/collection_time",
+      "text": "07:30",
+      "page": 1,
+      "bbox_pt": [
+        449.47,
+        118,
+        470.74,
+        126.92
+      ]
+    },
+    {
+      "path": "document/report_date",
+      "text": "2025-09-20",
+      "page": 1,
+      "bbox_pt": [
+        400,
+        131,
+        443.47,
+        139.93
+      ]
+    },
+    {
+      "path": "document/report_time",
+      "text": "12:30",
+      "page": 1,
+      "bbox_pt": [
+        449.47,
+        131,
+        470.74,
+        139.93
+      ]
+    },
+    {
+      "path": "panels/0",
+      "text": "Complete Blood Count",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        181,
+        150.33,
+        191.5
+      ]
+    },
+    {
+      "path": "results/r01/analyte",
+      "text": "WBC",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        199,
+        63.0,
+        208.45
+      ]
+    },
+    {
+      "path": "results/r01/value",
+      "text": "8.8",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        199,
+        230.51,
+        208.45
+      ]
+    },
+    {
+      "path": "results/r01/unit",
+      "text": "10^3/uL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        199,
+        363.74,
+        208.45
+      ]
+    },
+    {
+      "path": "results/r01/reference_range",
+      "text": "4.0 - 11.0",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        199,
+        456.02,
+        208.45
+      ]
+    },
+    {
+      "path": "results/r02/analyte",
+      "text": "RBC",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        214,
+        61.0,
+        223.45
+      ]
+    },
+    {
+      "path": "results/r02/value",
+      "text": "5.80",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        214,
+        235.51,
+        223.45
+      ]
+    },
+    {
+      "path": "results/r02/unit",
+      "text": "10^6/uL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        214,
+        363.74,
+        223.45
+      ]
+    },
+    {
+      "path": "results/r02/reference_range",
+      "text": "4.20 - 6.00",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        214,
+        461.03,
+        223.45
+      ]
+    },
+    {
+      "path": "results/r03/analyte",
+      "text": "Hemoglobin",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        229,
+        90.02,
+        238.45
+      ]
+    },
+    {
+      "path": "results/r03/value",
+      "text": "17.0",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        229,
+        235.51,
+        238.45
+      ]
+    },
+    {
+      "path": "results/r03/unit",
+      "text": "g/dL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        229,
+        349.51,
+        238.45
+      ]
+    },
+    {
+      "path": "results/r03/reference_range",
+      "text": "13.5 - 18.0",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        229,
+        461.03,
+        238.45
+      ]
+    },
+    {
+      "path": "results/r04/analyte",
+      "text": "Hematocrit",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        244,
+        85.51,
+        253.45
+      ]
+    },
+    {
+      "path": "results/r04/value",
+      "text": "52.8",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        244,
+        235.51,
+        253.45
+      ]
+    },
+    {
+      "path": "results/r04/flag",
+      "text": "H",
+      "page": 1,
+      "bbox_pt": [
+        292,
+        244,
+        298.5,
+        253.45
+      ]
+    },
+    {
+      "path": "results/r04/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        244,
+        340.0,
+        253.45
+      ]
+    },
+    {
+      "path": "results/r04/reference_range",
+      "text": "38.0 - 52.0",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        244,
+        461.03,
+        253.45
+      ]
+    },
+    {
+      "path": "results/r05/analyte",
+      "text": "MCV",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        259,
+        62.0,
+        268.45
+      ]
+    },
+    {
+      "path": "results/r05/value",
+      "text": "91.1",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        259,
+        235.51,
+        268.45
+      ]
+    },
+    {
+      "path": "results/r05/unit",
+      "text": "fL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        259,
+        339.51,
+        268.45
+      ]
+    },
+    {
+      "path": "results/r05/reference_range",
+      "text": "80.0 - 98.0",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        259,
+        461.03,
+        268.45
+      ]
+    },
+    {
+      "path": "results/r06/analyte",
+      "text": "MCH",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        274,
+        62.49,
+        283.45
+      ]
+    },
+    {
+      "path": "results/r06/value",
+      "text": "35.3",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        274,
+        235.51,
+        283.45
+      ]
+    },
+    {
+      "path": "results/r06/flag",
+      "text": "H",
+      "page": 1,
+      "bbox_pt": [
+        292,
+        274,
+        298.5,
+        283.45
+      ]
+    },
+    {
+      "path": "results/r06/unit",
+      "text": "pg",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        274,
+        342.01,
+        283.45
+      ]
+    },
+    {
+      "path": "results/r06/reference_range",
+      "text": "27.0 - 35.0",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        274,
+        461.03,
+        283.45
+      ]
+    },
+    {
+      "path": "results/r07/analyte",
+      "text": "Platelets",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        289,
+        76.52,
+        298.45
+      ]
+    },
+    {
+      "path": "results/r07/value",
+      "text": "298",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        289,
+        233.01,
+        298.45
+      ]
+    },
+    {
+      "path": "results/r07/unit",
+      "text": "10^3/uL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        289,
+        363.74,
+        298.45
+      ]
+    },
+    {
+      "path": "results/r07/reference_range",
+      "text": "150 - 450",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        289,
+        456.02,
+        298.45
+      ]
+    },
+    {
+      "path": "panels/1",
+      "text": "Chemistry Panel",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        305,
+        120.36,
+        315.5
+      ]
+    },
+    {
+      "path": "results/r08/analyte",
+      "text": "Sodium",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        323,
+        72.51,
+        332.45
+      ]
+    },
+    {
+      "path": "results/r08/value",
+      "text": "15",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        323,
+        228.01,
+        332.45
+      ]
+    },
+    {
+      "path": "results/r08/flag",
+      "text": "L",
+      "page": 1,
+      "bbox_pt": [
+        292,
+        323,
+        297.0,
+        332.45
+      ]
+    },
+    {
+      "path": "results/r08/unit",
+      "text": "mmol/L",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        323,
+        361.5,
+        332.45
+      ]
+    },
+    {
+      "path": "results/r08/reference_range",
+      "text": "137 - 147",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        323,
+        456.02,
+        332.45
+      ]
+    },
+    {
+      "path": "results/r09/analyte",
+      "text": "Potassium",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        338,
+        84.01,
+        347.45
+      ]
+    },
+    {
+      "path": "results/r09/value",
+      "text": "6.2",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        338,
+        230.51,
+        347.45
+      ]
+    },
+    {
+      "path": "results/r09/unit",
+      "text": "mmol/L",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        338,
+        361.5,
+        347.45
+      ]
+    },
+    {
+      "path": "results/r09/reference_range",
+      "text": "3.5 - 5.0",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        338,
+        451.02,
+        347.45
+      ]
+    },
+    {
+      "path": "results/r09/comment",
+      "text": "Specimen slightly hemolyzed; potassium may be falsely elevated.",
+      "page": 1,
+      "bbox_pt": [
+        90.9,
+        351,
+        322.98,
+        359.4
+      ]
+    },
+    {
+      "path": "results/r10/analyte",
+      "text": "Chloride",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        366,
+        75.51,
+        375.45
+      ]
+    },
+    {
+      "path": "results/r10/value",
+      "text": "97",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        366,
+        228.01,
+        375.45
+      ]
+    },
+    {
+      "path": "results/r10/unit",
+      "text": "mmol/L",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        366,
+        361.5,
+        375.45
+      ]
+    },
+    {
+      "path": "results/r10/reference_range",
+      "text": "96 - 109",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        366,
+        451.02,
+        375.45
+      ]
+    },
+    {
+      "path": "results/r11/analyte",
+      "text": "Bicarbonate",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        381,
+        90.02,
+        390.45
+      ]
+    },
+    {
+      "path": "results/r11/value",
+      "text": "31",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        381,
+        228.01,
+        390.45
+      ]
+    },
+    {
+      "path": "results/r11/unit",
+      "text": "mmol/L",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        381,
+        361.5,
+        390.45
+      ]
+    },
+    {
+      "path": "results/r11/reference_range",
+      "text": "25 - 33",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        381,
+        446.02,
+        390.45
+      ]
+    },
+    {
+      "path": "results/r12/analyte",
+      "text": "Anion Gap",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        396,
+        84.53,
+        405.45
+      ]
+    },
+    {
+      "path": "results/r12/value",
+      "text": "24",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        396,
+        228.01,
+        405.45
+      ]
+    },
+    {
+      "path": "results/r12/flag",
+      "text": "H",
+      "page": 1,
+      "bbox_pt": [
+        292,
+        396,
+        298.5,
+        405.45
+      ]
+    },
+    {
+      "path": "results/r12/unit",
+      "text": "mmol/L",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        396,
+        361.5,
+        405.45
+      ]
+    },
+    {
+      "path": "results/r12/reference_range",
+      "text": "4 - 17",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        396,
+        441.01,
+        405.45
+      ]
+    },
+    {
+      "path": "results/r13/analyte",
+      "text": "Glucose",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        411,
+        75.01,
+        420.45
+      ]
+    },
+    {
+      "path": "results/r13/value",
+      "text": "94",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        411,
+        228.01,
+        420.45
+      ]
+    },
+    {
+      "path": "results/r13/unit",
+      "text": "mg/dL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        411,
+        357.01,
+        420.45
+      ]
+    },
+    {
+      "path": "results/r13/reference_range",
+      "text": "54 - 139",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        411,
+        451.02,
+        420.45
+      ]
+    },
+    {
+      "path": "results/r14/analyte",
+      "text": "Urea Nitrogen (BUN)",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        426,
+        125.51,
+        435.45
+      ]
+    },
+    {
+      "path": "results/r14/value",
+      "text": "10",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        426,
+        228.01,
+        435.45
+      ]
+    },
+    {
+      "path": "results/r14/unit",
+      "text": "mg/dL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        426,
+        357.01,
+        435.45
+      ]
+    },
+    {
+      "path": "results/r14/reference_range",
+      "text": "6 - 20",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        426,
+        441.01,
+        435.45
+      ]
+    },
+    {
+      "path": "results/r15/analyte",
+      "text": "Creatinine",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        441,
+        83.01,
+        450.45
+      ]
+    },
+    {
+      "path": "results/r15/value",
+      "text": "3.40",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        441,
+        235.51,
+        450.45
+      ]
+    },
+    {
+      "path": "results/r15/flag",
+      "text": "H",
+      "page": 1,
+      "bbox_pt": [
+        292,
+        441,
+        298.5,
+        450.45
+      ]
+    },
+    {
+      "path": "results/r15/unit",
+      "text": "mg/dL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        441,
+        357.01,
+        450.45
+      ]
+    },
+    {
+      "path": "results/r15/reference_range",
+      "text": "0.45 - 1.24",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        441,
+        461.03,
+        450.45
+      ]
+    },
+    {
+      "path": "results/r16/analyte",
+      "text": "eGFR",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        456,
+        66.0,
+        465.45
+      ]
+    },
+    {
+      "path": "results/r16/value",
+      "text": ">90",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        456,
+        233.26,
+        465.45
+      ]
+    },
+    {
+      "path": "results/r16/unit",
+      "text": "mL/min/1.73m2",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        456,
+        394.02,
+        465.45
+      ]
+    },
+    {
+      "path": "results/r16/reference_range",
+      "text": "> 60",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        456,
+        435.77,
+        465.45
+      ]
+    },
+    {
+      "path": "results/r17/analyte",
+      "text": "Calcium",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        471,
+        74.5,
+        480.45
+      ]
+    },
+    {
+      "path": "results/r17/value",
+      "text": "9.6",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        471,
+        230.51,
+        480.45
+      ]
+    },
+    {
+      "path": "results/r17/unit",
+      "text": "mg/dL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        471,
+        357.01,
+        480.45
+      ]
+    },
+    {
+      "path": "results/r17/reference_range",
+      "text": "9.0 - 10.6",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        471,
+        456.02,
+        480.45
+      ]
+    },
+    {
+      "path": "results/r18/analyte",
+      "text": "Phosphate",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        486,
+        85.03,
+        495.45
+      ]
+    },
+    {
+      "path": "results/r18/value",
+      "text": "4.1",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        486,
+        230.51,
+        495.45
+      ]
+    },
+    {
+      "path": "results/r18/unit",
+      "text": "mg/dL",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        486,
+        357.01,
+        495.45
+      ]
+    },
+    {
+      "path": "results/r18/reference_range",
+      "text": "2.5 - 4.6",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        486,
+        451.02,
+        495.45
+      ]
+    },
+    {
+      "path": "panels/2",
+      "text": "Urinalysis",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        502,
+        89.8,
+        512.5
+      ]
+    },
+    {
+      "path": "results/r19/analyte",
+      "text": "Color",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        520,
+        63.5,
+        529.45
+      ]
+    },
+    {
+      "path": "results/r19/value",
+      "text": "Dark Yellow",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        520,
+        266.01,
+        529.45
+      ]
+    },
+    {
+      "path": "results/r20/analyte",
+      "text": "Appearance",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        535,
+        90.53,
+        544.45
+      ]
+    },
+    {
+      "path": "results/r20/value",
+      "text": "Clear",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        535,
+        239.5,
+        544.45
+      ]
+    },
+    {
+      "path": "results/r21/analyte",
+      "text": "Specific Gravity",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        550,
+        104.51,
+        559.45
+      ]
+    },
+    {
+      "path": "results/r21/value",
+      "text": "1.017",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        550,
+        240.52,
+        559.45
+      ]
+    },
+    {
+      "path": "results/r22/analyte",
+      "text": "pH",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        565,
+        53.5,
+        574.45
+      ]
+    },
+    {
+      "path": "results/r22/value",
+      "text": "11.5",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        565,
+        235.51,
+        574.45
+      ]
+    },
+    {
+      "path": "results/r23/analyte",
+      "text": "Protein",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        580,
+        70.51,
+        589.45
+      ]
+    },
+    {
+      "path": "results/r23/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        580,
+        253.51,
+        589.45
+      ]
+    },
+    {
+      "path": "results/r23/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        580,
+        453.51,
+        589.45
+      ]
+    },
+    {
+      "path": "results/r24/analyte",
+      "text": "Glucose",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        595,
+        75.01,
+        604.45
+      ]
+    },
+    {
+      "path": "results/r24/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        595,
+        253.51,
+        604.45
+      ]
+    },
+    {
+      "path": "results/r24/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        595,
+        453.51,
+        604.45
+      ]
+    },
+    {
+      "path": "results/r25/analyte",
+      "text": "Ketones",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        610,
+        75.02,
+        619.45
+      ]
+    },
+    {
+      "path": "results/r25/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        610,
+        253.51,
+        619.45
+      ]
+    },
+    {
+      "path": "results/r25/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        610,
+        453.51,
+        619.45
+      ]
+    },
+    {
+      "path": "results/r26/analyte",
+      "text": "Blood",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        625,
+        65.01,
+        634.45
+      ]
+    },
+    {
+      "path": "results/r26/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        625,
+        253.51,
+        634.45
+      ]
+    },
+    {
+      "path": "results/r26/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        625,
+        453.51,
+        634.45
+      ]
+    },
+    {
+      "path": "results/r27/analyte",
+      "text": "Nitrite",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        640,
+        65.5,
+        649.45
+      ]
+    },
+    {
+      "path": "results/r27/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        640,
+        253.51,
+        649.45
+      ]
+    },
+    {
+      "path": "results/r27/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        640,
+        453.51,
+        649.45
+      ]
+    },
+    {
+      "path": "results/r28/analyte",
+      "text": "Leukocyte Esterase",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        655,
+        121.04,
+        664.45
+      ]
+    },
+    {
+      "path": "results/r28/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        655,
+        253.51,
+        664.45
+      ]
+    },
+    {
+      "path": "results/r28/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        418,
+        655,
+        453.51,
+        664.45
+      ]
+    },
+    {
+      "path": "results/r29/analyte",
+      "text": "WBC",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        670,
+        63.0,
+        679.45
+      ]
+    },
+    {
+      "path": "results/r29/value",
+      "text": "3",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        670,
+        223.0,
+        679.45
+      ]
+    },
+    {
+      "path": "results/r29/unit",
+      "text": "/HPF",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        670,
+        352.5,
+        679.45
+      ]
+    },
+    {
+      "path": "results/r30/analyte",
+      "text": "RBC",
+      "page": 1,
+      "bbox_pt": [
+        42,
+        685,
+        61.0,
+        694.45
+      ]
+    },
+    {
+      "path": "results/r30/value",
+      "text": "1",
+      "page": 1,
+      "bbox_pt": [
+        218,
+        685,
+        223.0,
+        694.45
+      ]
+    },
+    {
+      "path": "results/r30/unit",
+      "text": "/HPF",
+      "page": 1,
+      "bbox_pt": [
+        332,
+        685,
+        352.5,
+        694.45
+      ]
+    },
+    {
+      "path": "notes/0",
+      "text": "Results should be interpreted in conjunction with clinical findings.",
+      "page": 1,
+      "bbox_pt": [
+        46,
+        721,
+        290.24,
+        729.92
+      ]
+    },
+    {
+      "path": "notes/1",
+      "text": "eGFR calculated using the CKD-EPI 2021 creatinine equation.",
+      "page": 1,
+      "bbox_pt": [
+        46,
+        733,
+        280.8,
+        741.92
+      ]
+    }
+  ]
+}

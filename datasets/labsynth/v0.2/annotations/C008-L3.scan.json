@@ -1,0 +1,15 @@
+{
+  "doc_id": "C008-L3",
+  "seed": 3917458684,
+  "pages": [
+    {
+      "page": 1,
+      "rotation_deg": 1.009,
+      "blur_radius": 0.897,
+      "noise_sigma": 8.196,
+      "contrast": 0.933,
+      "brightness": -6.839,
+      "jpeg_quality": 71
+    }
+  ]
+}

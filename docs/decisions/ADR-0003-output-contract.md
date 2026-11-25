@@ -20,6 +20,12 @@ reference_range, flag, comment}]`, `notes[]`. **Every field is a string exactly 
   short; deterministic pipelines may write a provenance sidecar. Traceability metrics are deferred
   to a later contract version (open question Q4 in the protocol).
 
+## v0.2 (2026-11-25)
+`extraction-0.2.schema.json` adds a required `inconsistencies` array (`analyte`, `description`;
+empty when nothing looks wrong). It supports the anomaly subset (ADR-0007): reporting an
+inconsistency never authorises changing a printed value. Each run records `output_schema` in
+`run.json`; the scorer validates against that version (runs without the field used v0.1).
+
 ## Observed cost (feasibility smoke)
 The verbose JSON (keys + nulls) is 900-2,100 output tokens per page; decoding dominates latency
 (~70% of wall time). A compact output format is a cheap, testable efficiency lever for later.

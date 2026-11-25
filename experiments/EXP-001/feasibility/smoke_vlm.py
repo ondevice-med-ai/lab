@@ -4,8 +4,11 @@ NOT an official EXP-001 run. Purpose: verify on the reference laptop that a mode
 configuration loads within 6 GB VRAM, accepts page images, honours the JSON schema,
 and that the run -> predictions -> scorer chain works end to end.
 
-Documents: four single-page DEV documents (never holdout) + a blank-page control
-(a blank page must yield zero results; anything else is hallucination from priors).
+Documents: single-page DEV documents only (never holdout) + a blank-page control (a blank
+page must yield zero results; anything else is hallucination from priors). Defaults target
+labsynth v0.2 with prompt/contract v0.2, including two documents of the labelled anomaly subset.
+The 2026-11-25 smoke on v0.1 used --dataset v0.1 --prompt extract-v0.1 --schema extraction-0.1
+--docs C001-L1:png,C002-L3:png,C003-L4:png,C005-L2:scan.
 
 Usage:
     uv run python experiments/EXP-001/feasibility/smoke_vlm.py \
@@ -31,7 +34,7 @@ from omai.scoring.cli import load_schema, score_run
 
 REPO = Path(__file__).resolve().parents[3]
 EXP = REPO / "experiments" / "EXP-001"
-DATASET = REPO / "datasets" / "labsynth" / "v0.1"
+DATASET = REPO / "datasets" / "labsynth" / "v0.2"
 HF_CACHE = Path(os.environ.get("HF_HUB_CACHE", Path.home() / ".cache" / "huggingface" / "hub"))
 RUNTIME_DIR = Path(
     os.environ.get(
@@ -39,8 +42,8 @@ RUNTIME_DIR = Path(
         Path.home() / ".cache" / "ondevice-med-ai" / "runtimes" / "llama.cpp-b12686-win-cuda-12.4-x64",
     )
 )
-DOCS = [("C001-L1", "png"), ("C002-L3", "png"), ("C003-L4", "png"), ("C005-L2", "scan")]
-PROMPT = EXP / "prompts" / "extract-v0.1.md"
+DEFAULT_DOCS = "C003-L1:png,C004-L3:png,C006-L2:scan,C001-L4:png,X001-L1:png,X002-L3:scan"
+PROMPT = EXP / "prompts" / "extract-v0.2.md"
 
 
 def sha256(p: Path) -> str:
@@ -60,15 +63,29 @@ def model_file(cfg: dict, key: str) -> Path:
 
 
 def page_image(doc_id: str, rendition: str) -> Path:
-    ext = "png" if rendition == "png" else "jpg"
-    return DATASET / "docs" / rendition / f"{doc_id}_p1.{ext}"
+    found = sorted((DATASET / "docs" / rendition).glob(f"{doc_id}_p1.*"))
+    if len(found) != 1:
+        raise FileNotFoundError(f"{doc_id} {rendition}")
+    return found[0]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument("--max-tokens", type=int, default=6144)
+    ap.add_argument("--dataset", default="v0.2", help="labsynth version directory name")
+    ap.add_argument("--prompt", default="extract-v0.2", help="prompt file stem in prompts/")
+    ap.add_argument("--schema", default="extraction-0.2", help="output contract (src/omai/schemas)")
+    ap.add_argument("--docs", default=DEFAULT_DOCS, help="comma-separated doc_id:rendition (dev only)")
     args = ap.parse_args()
+    global DATASET, PROMPT
+    DATASET = Path(args.dataset).expanduser() if "/" in args.dataset or "\\" in args.dataset \
+        else REPO / "datasets" / "labsynth" / args.dataset
+    PROMPT = EXP / "prompts" / f"{args.prompt}.md"
+    DOCS = [tuple(x.split(":")) for x in args.docs.split(",")]
+    split_of = {d["doc_id"]: d["split"] for d in json.loads((DATASET / "manifest.json").read_text())["documents"]}
+    if any(split_of[d] not in ("dev", "external") for d, _ in DOCS):
+        raise SystemExit("feasibility smokes may only use DEV (or external) documents")
     mcfg = json.loads(Path(args.model).read_text(encoding="utf-8"))
     weights, mmproj = model_file(mcfg, "weights"), model_file(mcfg, "mmproj")
     for p, key in ((weights, "weights"), (mmproj, "mmproj")):
@@ -82,7 +99,7 @@ def main() -> int:
     blank = run_dir / "blank_control.png"
     Image.new("RGB", (1654, 2339), "white").save(blank)
 
-    schema = load_schema()
+    schema = load_schema(args.schema)
     prompt = PROMPT.read_text(encoding="utf-8")
     scfg = ServerConfig(
         executable=RUNTIME_DIR / "llama-server.exe",
@@ -123,9 +140,7 @@ def main() -> int:
                     {
                         "doc_id": doc_id,
                         "rendition": rendition,
-                        "input_file": img.relative_to(REPO).as_posix()
-                        if img.is_relative_to(REPO)
-                        else img.name,
+                        "input_file": img.relative_to(REPO).as_posix() if img.is_relative_to(REPO) else img.name,
                         "phase": "first_request_after_load" if i == 0 else "subsequent",
                         "output": output,
                         "vram_peak_mib": gpu.peak_between(res["t0"], res["t1"]),
@@ -136,12 +151,10 @@ def main() -> int:
                 name = f"{doc_id}__{rendition.replace('#', '_')}.json"
                 if doc_id != "BLANK" and "#" not in rendition:
                     (run_dir / "predictions" / name).write_text(
-                        json.dumps(res, indent=2) + "\n", encoding="utf-8"
-                    )
-                else:
-                    (run_dir / name).write_text(
                         json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n"
                     )
+                else:
+                    (run_dir / name).write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
                 print(
                     f"{doc_id:8s} {rendition:10s} {res['status']:12s} wall={res['wall_s']:.1f}s "
                     f"vram_peak={res['vram_peak_mib']}MiB results="
@@ -159,6 +172,8 @@ def main() -> int:
     run = {
         "run_id": run_id,
         "kind": "feasibility_smoke",
+        "output_schema": args.schema,
+        "dataset": f"labsynth/{args.dataset}",
         "official": False,
         "pipeline": "A",
         "model_config": mcfg,
@@ -184,14 +199,10 @@ def main() -> int:
         "environment": snapshot(REPO),
     }
     # Absolute paths contain the account name: redact the home directory in run artefacts.
-    (run_dir / "run.json").write_text(
-        redact_home(json.dumps(run, indent=2)) + "\n", encoding="utf-8", newline="\n"
-    )
+    (run_dir / "run.json").write_text(redact_home(json.dumps(run, indent=2)) + "\n", encoding="utf-8", newline="\n")
     log = run_dir / "llama-server.log"
     if log.exists():
-        log.write_text(
-            redact_home(log.read_text(encoding="utf-8", errors="replace")), encoding="utf-8", newline="\n"
-        )
+        log.write_text(redact_home(log.read_text(encoding="utf-8", errors="replace")), encoding="utf-8", newline="\n")
     if any(a["doc_id"] != "BLANK" for a in attempts):
         agg = score_run(run_dir, DATASET)["lenient"]["overall"]
         print(

@@ -1,0 +1,1552 @@
+{
+  "doc_id": "C009-L3",
+  "layout_id": "L3",
+  "page_size_pt": [
+    612.0,
+    792.0
+  ],
+  "n_pages": 2,
+  "coordinate_system": "PDF points, origin top-left",
+  "fields": [
+    {
+      "path": "document/lab_name",
+      "text": "Meridian Pathology Services",
+      "page": 1,
+      "bbox_pt": [
+        36,
+        18,
+        213.01,
+        31.65
+      ]
+    },
+    {
+      "path": "document/lab_address/0",
+      "text": "77 Observatory Drive",
+      "page": 1,
+      "bbox_pt": [
+        36,
+        36,
+        111.58,
+        44.4
+      ]
+    },
+    {
+      "path": "document/lab_address/1",
+      "text": "Greywell, TN 30817",
+      "page": 1,
+      "bbox_pt": [
+        36,
+        47,
+        106.69,
+        55.4
+      ]
+    },
+    {
+      "path": "patient/name",
+      "text": "EVERHART, Lennox",
+      "page": 1,
+      "bbox_pt": [
+        36,
+        85,
+        122.51,
+        94.45
+      ]
+    },
+    {
+      "path": "patient/date_of_birth",
+      "text": "05/20/1982",
+      "page": 1,
+      "bbox_pt": [
+        236,
+        85,
+        281.04,
+        94.45
+      ]
+    },
+    {
+      "path": "patient/sex",
+      "text": "F",
+      "page": 1,
+      "bbox_pt": [
+        336,
+        85,
+        341.5,
+        94.45
+      ]
+    },
+    {
+      "path": "patient/mrn",
+      "text": "SYN3928871",
+      "page": 1,
+      "bbox_pt": [
+        396,
+        85,
+        449.53,
+        94.45
+      ]
+    },
+    {
+      "path": "document/accession",
+      "text": "B28457960",
+      "page": 1,
+      "bbox_pt": [
+        36,
+        111,
+        82.03,
+        120.45
+      ]
+    },
+    {
+      "path": "document/physician",
+      "text": "Dr. Avery Northcott",
+      "page": 1,
+      "bbox_pt": [
+        236,
+        111,
+        312.52,
+        120.45
+      ]
+    },
+    {
+      "path": "document/collection_date",
+      "text": "06/30/2026",
+      "page": 1,
+      "bbox_pt": [
+        396,
+        111,
+        441.04,
+        120.45
+      ]
+    },
+    {
+      "path": "document/collection_time",
+      "text": "06:26",
+      "page": 1,
+      "bbox_pt": [
+        445.04,
+        111,
+        467.55,
+        120.45
+      ]
+    },
+    {
+      "path": "document/report_date",
+      "text": "07/01/2026",
+      "page": 1,
+      "bbox_pt": [
+        496,
+        111,
+        541.04,
+        120.45
+      ]
+    },
+    {
+      "path": "document/report_time",
+      "text": "09:26",
+      "page": 1,
+      "bbox_pt": [
+        545.04,
+        111,
+        567.55,
+        120.45
+      ]
+    },
+    {
+      "path": "document/previous_date",
+      "text": "12/09/2025",
+      "page": 1,
+      "bbox_pt": [
+        294,
+        146,
+        329.03,
+        153.35
+      ]
+    },
+    {
+      "path": "panels/0",
+      "text": "Complete Blood Count",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        162,
+        140.91,
+        171.97
+      ]
+    },
+    {
+      "path": "results/r01/analyte",
+      "text": "WBC",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        179,
+        57.83,
+        187.93
+      ]
+    },
+    {
+      "path": "results/r01/value",
+      "text": "6.4",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        179,
+        213.81,
+        187.93
+      ]
+    },
+    {
+      "path": "results/r01/unit",
+      "text": "K/uL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        179,
+        377.48,
+        187.93
+      ]
+    },
+    {
+      "path": "results/r01/reference_range",
+      "text": "4.0-11.0",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        179,
+        465.19,
+        187.93
+      ]
+    },
+    {
+      "path": "results/r02/analyte",
+      "text": "RBC",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        193,
+        55.94,
+        201.93
+      ]
+    },
+    {
+      "path": "results/r02/value",
+      "text": "6.31",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        193,
+        218.54,
+        201.93
+      ]
+    },
+    {
+      "path": "results/r02/flag",
+      "text": "H",
+      "page": 1,
+      "bbox_pt": [
+        260,
+        193,
+        266.14,
+        201.93
+      ]
+    },
+    {
+      "path": "results/r02/unit",
+      "text": "M/uL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        193,
+        378.9,
+        201.93
+      ]
+    },
+    {
+      "path": "results/r02/reference_range",
+      "text": "4.20-6.00",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        193,
+        469.91,
+        201.93
+      ]
+    },
+    {
+      "path": "results/r03/analyte",
+      "text": "Hemoglobin",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        207,
+        83.35,
+        215.93
+      ]
+    },
+    {
+      "path": "results/r03/value",
+      "text": "20.0",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        207,
+        218.54,
+        215.93
+      ]
+    },
+    {
+      "path": "results/r03/flag",
+      "text": "H",
+      "page": 1,
+      "bbox_pt": [
+        260,
+        207,
+        266.14,
+        215.93
+      ]
+    },
+    {
+      "path": "results/r03/previous_value",
+      "text": "19.2",
+      "page": 1,
+      "bbox_pt": [
+        294,
+        207,
+        310.54,
+        215.93
+      ]
+    },
+    {
+      "path": "results/r03/unit",
+      "text": "g/dL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        207,
+        376.54,
+        215.93
+      ]
+    },
+    {
+      "path": "results/r03/reference_range",
+      "text": "13.5-18.0",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        207,
+        469.91,
+        215.93
+      ]
+    },
+    {
+      "path": "results/r04/analyte",
+      "text": "Hematocrit",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        221,
+        79.09,
+        229.93
+      ]
+    },
+    {
+      "path": "results/r04/value",
+      "text": "57.1",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        221,
+        218.54,
+        229.93
+      ]
+    },
+    {
+      "path": "results/r04/flag",
+      "text": "H",
+      "page": 1,
+      "bbox_pt": [
+        260,
+        221,
+        266.14,
+        229.93
+      ]
+    },
+    {
+      "path": "results/r04/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        221,
+        367.56,
+        229.93
+      ]
+    },
+    {
+      "path": "results/r04/reference_range",
+      "text": "38.0-52.0",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        221,
+        469.91,
+        229.93
+      ]
+    },
+    {
+      "path": "results/r05/analyte",
+      "text": "MCV",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        235,
+        56.89,
+        243.93
+      ]
+    },
+    {
+      "path": "results/r05/value",
+      "text": "90.5",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        235,
+        218.54,
+        243.93
+      ]
+    },
+    {
+      "path": "results/r05/previous_value",
+      "text": "90.0",
+      "page": 1,
+      "bbox_pt": [
+        294,
+        235,
+        310.54,
+        243.93
+      ]
+    },
+    {
+      "path": "results/r05/unit",
+      "text": "fL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        235,
+        367.09,
+        243.93
+      ]
+    },
+    {
+      "path": "results/r05/reference_range",
+      "text": "80.0-98.0",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        235,
+        469.91,
+        243.93
+      ]
+    },
+    {
+      "path": "results/r06/analyte",
+      "text": "MCH",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        249,
+        57.35,
+        257.93
+      ]
+    },
+    {
+      "path": "results/r06/value",
+      "text": "31.7",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        249,
+        218.54,
+        257.93
+      ]
+    },
+    {
+      "path": "results/r06/unit",
+      "text": "pg",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        249,
+        369.45,
+        257.93
+      ]
+    },
+    {
+      "path": "results/r06/reference_range",
+      "text": "27.0-35.0",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        249,
+        469.91,
+        257.93
+      ]
+    },
+    {
+      "path": "results/r07/analyte",
+      "text": "Platelets",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        263,
+        70.6,
+        271.93
+      ]
+    },
+    {
+      "path": "results/r07/value",
+      "text": "176",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        263,
+        216.18,
+        271.93
+      ]
+    },
+    {
+      "path": "results/r07/unit",
+      "text": "K/uL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        263,
+        377.48,
+        271.93
+      ]
+    },
+    {
+      "path": "results/r07/reference_range",
+      "text": "150-450",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        263,
+        465.19,
+        271.93
+      ]
+    },
+    {
+      "path": "panels/1",
+      "text": "WBC Differential",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        278,
+        112.95,
+        287.98
+      ]
+    },
+    {
+      "path": "results/r08/analyte",
+      "text": "Neutrophils %",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        295,
+        90.9,
+        303.93
+      ]
+    },
+    {
+      "path": "results/r08/value",
+      "text": "57.4",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        295,
+        218.54,
+        303.93
+      ]
+    },
+    {
+      "path": "results/r08/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        295,
+        367.56,
+        303.93
+      ]
+    },
+    {
+      "path": "results/r09/analyte",
+      "text": "Lymphocytes %",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        309,
+        97.99,
+        317.93
+      ]
+    },
+    {
+      "path": "results/r09/value",
+      "text": "34.1",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        309,
+        218.54,
+        317.93
+      ]
+    },
+    {
+      "path": "results/r09/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        309,
+        367.56,
+        317.93
+      ]
+    },
+    {
+      "path": "results/r10/analyte",
+      "text": "Monocytes %",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        323,
+        89.02,
+        331.93
+      ]
+    },
+    {
+      "path": "results/r10/value",
+      "text": "4.5",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        323,
+        213.81,
+        331.93
+      ]
+    },
+    {
+      "path": "results/r10/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        323,
+        367.56,
+        331.93
+      ]
+    },
+    {
+      "path": "results/r11/analyte",
+      "text": "Eosinophils %",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        337,
+        91.38,
+        345.93
+      ]
+    },
+    {
+      "path": "results/r11/value",
+      "text": "3.6",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        337,
+        213.81,
+        345.93
+      ]
+    },
+    {
+      "path": "results/r11/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        337,
+        367.56,
+        345.93
+      ]
+    },
+    {
+      "path": "results/r12/analyte",
+      "text": "Basophils %",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        351,
+        84.77,
+        359.93
+      ]
+    },
+    {
+      "path": "results/r12/value",
+      "text": "0.4",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        351,
+        213.81,
+        359.93
+      ]
+    },
+    {
+      "path": "results/r12/unit",
+      "text": "%",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        351,
+        367.56,
+        359.93
+      ]
+    },
+    {
+      "path": "results/r13/analyte",
+      "text": "Neutrophils, Absolute",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        365,
+        118.78,
+        373.93
+      ]
+    },
+    {
+      "path": "results/r13/value",
+      "text": "3.67",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        365,
+        218.54,
+        373.93
+      ]
+    },
+    {
+      "path": "results/r13/unit",
+      "text": "K/uL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        365,
+        377.48,
+        373.93
+      ]
+    },
+    {
+      "path": "results/r13/reference_range",
+      "text": "2.00-7.50",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        365,
+        469.91,
+        373.93
+      ]
+    },
+    {
+      "path": "results/r14/analyte",
+      "text": "Lymphocytes, Absolute",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        379,
+        125.87,
+        387.93
+      ]
+    },
+    {
+      "path": "results/r14/value",
+      "text": "2.18",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        379,
+        218.54,
+        387.93
+      ]
+    },
+    {
+      "path": "results/r14/unit",
+      "text": "K/uL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        379,
+        377.48,
+        387.93
+      ]
+    },
+    {
+      "path": "results/r14/reference_range",
+      "text": "1.10-4.00",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        379,
+        469.91,
+        387.93
+      ]
+    },
+    {
+      "path": "results/r15/analyte",
+      "text": "Monocytes, Absolute",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        393,
+        116.9,
+        401.93
+      ]
+    },
+    {
+      "path": "results/r15/value",
+      "text": "0.29",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        393,
+        218.54,
+        401.93
+      ]
+    },
+    {
+      "path": "results/r15/unit",
+      "text": "K/uL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        393,
+        377.48,
+        401.93
+      ]
+    },
+    {
+      "path": "results/r15/reference_range",
+      "text": "0.20-1.00",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        393,
+        469.91,
+        401.93
+      ]
+    },
+    {
+      "path": "results/r16/analyte",
+      "text": "Eosinophils, Absolute",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        407,
+        119.26,
+        415.93
+      ]
+    },
+    {
+      "path": "results/r16/value",
+      "text": "0.23",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        407,
+        218.54,
+        415.93
+      ]
+    },
+    {
+      "path": "results/r16/unit",
+      "text": "K/uL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        407,
+        377.48,
+        415.93
+      ]
+    },
+    {
+      "path": "results/r16/reference_range",
+      "text": "0.04-0.40",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        407,
+        469.91,
+        415.93
+      ]
+    },
+    {
+      "path": "results/r17/analyte",
+      "text": "Basophils, Absolute",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        421,
+        112.65,
+        429.93
+      ]
+    },
+    {
+      "path": "results/r17/value",
+      "text": "0.03",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        421,
+        218.54,
+        429.93
+      ]
+    },
+    {
+      "path": "results/r17/unit",
+      "text": "K/uL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        421,
+        377.48,
+        429.93
+      ]
+    },
+    {
+      "path": "results/r17/reference_range",
+      "text": "<0.21",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        421,
+        455.5,
+        429.93
+      ]
+    },
+    {
+      "path": "panels/2",
+      "text": "Lipid Panel",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        436,
+        88.68,
+        445.98
+      ]
+    },
+    {
+      "path": "results/r18/analyte",
+      "text": "Cholesterol, Total",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        453,
+        104.61,
+        461.93
+      ]
+    },
+    {
+      "path": "results/r18/value",
+      "text": "159",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        453,
+        216.18,
+        461.93
+      ]
+    },
+    {
+      "path": "results/r18/previous_value",
+      "text": "169",
+      "page": 1,
+      "bbox_pt": [
+        294,
+        453,
+        308.18,
+        461.93
+      ]
+    },
+    {
+      "path": "results/r18/unit",
+      "text": "mg/dL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        453,
+        383.62,
+        461.93
+      ]
+    },
+    {
+      "path": "results/r18/reference_range",
+      "text": "<174",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        453,
+        453.14,
+        461.93
+      ]
+    },
+    {
+      "path": "results/r19/analyte",
+      "text": "Triglycerides",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        467,
+        86.17,
+        475.93
+      ]
+    },
+    {
+      "path": "results/r19/value",
+      "text": "148",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        467,
+        216.18,
+        475.93
+      ]
+    },
+    {
+      "path": "results/r19/unit",
+      "text": "mg/dL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        467,
+        383.62,
+        475.93
+      ]
+    },
+    {
+      "path": "results/r19/reference_range",
+      "text": "<177",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        467,
+        453.14,
+        475.93
+      ]
+    },
+    {
+      "path": "results/r20/analyte",
+      "text": "HDL Cholesterol",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        481,
+        100.35,
+        489.93
+      ]
+    },
+    {
+      "path": "results/r20/value",
+      "text": "56",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        481,
+        211.45,
+        489.93
+      ]
+    },
+    {
+      "path": "results/r20/flag",
+      "text": "L",
+      "page": 1,
+      "bbox_pt": [
+        260,
+        481,
+        265.19,
+        489.93
+      ]
+    },
+    {
+      "path": "results/r20/unit",
+      "text": "mg/dL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        481,
+        383.62,
+        489.93
+      ]
+    },
+    {
+      "path": "results/r20/reference_range",
+      "text": ">58",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        481,
+        448.42,
+        489.93
+      ]
+    },
+    {
+      "path": "results/r21/analyte",
+      "text": "LDL Cholesterol (calc)",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        495,
+        122.07,
+        503.93
+      ]
+    },
+    {
+      "path": "results/r21/value",
+      "text": "73",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        495,
+        211.45,
+        503.93
+      ]
+    },
+    {
+      "path": "results/r21/unit",
+      "text": "mg/dL",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        495,
+        383.62,
+        503.93
+      ]
+    },
+    {
+      "path": "results/r21/reference_range",
+      "text": "<116",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        495,
+        453.14,
+        503.93
+      ]
+    },
+    {
+      "path": "panels/3",
+      "text": "Urinalysis",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        510,
+        83.41,
+        519.98
+      ]
+    },
+    {
+      "path": "results/r22/analyte",
+      "text": "Color",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        527,
+        58.31,
+        535.92
+      ]
+    },
+    {
+      "path": "results/r22/value",
+      "text": "Yellow",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        527,
+        227.03,
+        535.92
+      ]
+    },
+    {
+      "path": "results/r23/analyte",
+      "text": "Appearance",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        541,
+        83.83,
+        549.92
+      ]
+    },
+    {
+      "path": "results/r23/value",
+      "text": "Clear",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        541,
+        222.31,
+        549.92
+      ]
+    },
+    {
+      "path": "results/r24/analyte",
+      "text": "Specific Gravity",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        555,
+        97.04,
+        563.92
+      ]
+    },
+    {
+      "path": "results/r24/value",
+      "text": "1.020",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        555,
+        223.27,
+        563.92
+      ]
+    },
+    {
+      "path": "results/r25/analyte",
+      "text": "pH",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        569,
+        48.86,
+        577.92
+      ]
+    },
+    {
+      "path": "results/r25/value",
+      "text": "7.0",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        569,
+        213.81,
+        577.92
+      ]
+    },
+    {
+      "path": "results/r26/analyte",
+      "text": "Protein",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        583,
+        64.93,
+        591.92
+      ]
+    },
+    {
+      "path": "results/r26/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        583,
+        235.54,
+        591.92
+      ]
+    },
+    {
+      "path": "results/r26/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        583,
+        467.54,
+        591.92
+      ]
+    },
+    {
+      "path": "results/r27/analyte",
+      "text": "Glucose",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        597,
+        69.18,
+        605.92
+      ]
+    },
+    {
+      "path": "results/r27/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        597,
+        235.54,
+        605.92
+      ]
+    },
+    {
+      "path": "results/r27/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        597,
+        467.54,
+        605.92
+      ]
+    },
+    {
+      "path": "results/r28/analyte",
+      "text": "Ketones",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        611,
+        69.19,
+        619.92
+      ]
+    },
+    {
+      "path": "results/r28/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        611,
+        235.54,
+        619.92
+      ]
+    },
+    {
+      "path": "results/r28/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        611,
+        467.54,
+        619.92
+      ]
+    },
+    {
+      "path": "results/r29/analyte",
+      "text": "Blood",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        625,
+        59.73,
+        633.92
+      ]
+    },
+    {
+      "path": "results/r29/value",
+      "text": "Trace",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        625,
+        223.73,
+        633.92
+      ]
+    },
+    {
+      "path": "results/r29/flag",
+      "text": "A",
+      "page": 1,
+      "bbox_pt": [
+        260,
+        625,
+        266.14,
+        633.92
+      ]
+    },
+    {
+      "path": "results/r29/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        625,
+        467.54,
+        633.92
+      ]
+    },
+    {
+      "path": "results/r30/analyte",
+      "text": "Nitrite",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        639,
+        60.19,
+        647.92
+      ]
+    },
+    {
+      "path": "results/r30/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        639,
+        235.54,
+        647.92
+      ]
+    },
+    {
+      "path": "results/r30/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        639,
+        467.54,
+        647.92
+      ]
+    },
+    {
+      "path": "results/r31/analyte",
+      "text": "Leukocyte Esterase",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        653,
+        112.65,
+        661.92
+      ]
+    },
+    {
+      "path": "results/r31/value",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        653,
+        235.54,
+        661.92
+      ]
+    },
+    {
+      "path": "results/r31/reference_range",
+      "text": "Negative",
+      "page": 1,
+      "bbox_pt": [
+        434,
+        653,
+        467.54,
+        661.92
+      ]
+    },
+    {
+      "path": "results/r32/analyte",
+      "text": "WBC",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        667,
+        57.83,
+        675.92
+      ]
+    },
+    {
+      "path": "results/r32/value",
+      "text": "2",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        667,
+        206.73,
+        675.92
+      ]
+    },
+    {
+      "path": "results/r32/unit",
+      "text": "/HPF",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        667,
+        379.36,
+        675.92
+      ]
+    },
+    {
+      "path": "results/r33/analyte",
+      "text": "RBC",
+      "page": 1,
+      "bbox_pt": [
+        38,
+        681,
+        55.94,
+        689.92
+      ]
+    },
+    {
+      "path": "results/r33/value",
+      "text": "4",
+      "page": 1,
+      "bbox_pt": [
+        202,
+        681,
+        206.73,
+        689.92
+      ]
+    },
+    {
+      "path": "results/r33/unit",
+      "text": "/HPF",
+      "page": 1,
+      "bbox_pt": [
+        360,
+        681,
+        379.36,
+        689.92
+      ]
+    },
+    {
+      "path": "document/previous_date",
+      "text": "12/09/2025",
+      "page": 2,
+      "bbox_pt": [
+        294,
+        66,
+        329.03,
+        73.35
+      ]
+    },
+    {
+      "path": "notes/0",
+      "text": "Reference intervals are method-specific and apply to adults.",
+      "page": 2,
+      "bbox_pt": [
+        42,
+        102,
+        254.54,
+        110.4
+      ]
+    },
+    {
+      "path": "notes/1",
+      "text": "LDL cholesterol calculated using the Friedewald equation.",
+      "page": 2,
+      "bbox_pt": [
+        42,
+        114,
+        246.98,
+        122.4
+      ]
+    }
+  ]
+}

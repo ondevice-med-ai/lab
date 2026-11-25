@@ -2,6 +2,41 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-11-25 (evening) - labsynth v0.2, anomaly subset, runner, external smoke adapter
+
+Owner decisions: 80/20, no physiological simulator; cited formulas and open reference intervals;
+labelled implausible subset with fidelity and detection scored separately; external datasets
+reported separately; owner reviews everything and launches official runs.
+
+Done
+- Evaluated Synthea's added value and pre-generated sets (ADR-0002): not adopted for EXP-001.
+- Reference intervals from HL7 FHIR R4 CC0 examples (+ ADA/KDIGO decision limits); analytes without
+  an open source dropped. Derived analytes computed with cited formulas (`formulas.py`).
+- Coherence QA gate; anomaly injection (6 types, no shared rows); contract and prompt v0.2
+  (`inconsistencies`); scorer 0.2.0 (prior_correction, anomaly quadrants, false alarms).
+- labsynth v0.2 built: 64 docs, 1,744 rows, 80 anomaly instances; 8,146 PDF/GT field checks pass;
+  bit-identical rebuild. v0.1 generator preserved at tag `labsynth-v0.1`.
+- GritWorks adapter (pinned revision, sha256, not redistributed). Finding: its "clean" PDF has no
+  content text layer, so it is exposed only as images; lab name added by the adapter (visually verified).
+- `omai run` (A and B-textlayer), `omai fetch-runtime`, `omai fetch-model`, runbook, review guide.
+
+Observed (feasibility, 6 dev docs + blank, v0.2, prompt v0.2)
+- Gemma 4 E2B: 165/173 rows correct, 149 exact, 0 critical errors; anomalies 10/10 transcribed
+  faithfully, 0 flagged; 0 inconsistency items on coherent docs.
+- Qwen3.5-4B: 173/173 correct, 172 exact, 0 critical; anomalies 10/10 faithful, 8 flagged; but 34
+  inconsistency items, 25 not matching an anomaly (13 on 4 coherent docs): it lists merely abnormal
+  values and sometimes reasons wrongly (calls MCV 76.5 "within 80-98"). Median 61 s/page vs 33 s for Gemma.
+  Report: `experiments/EXP-001/reports/2026-11-25_feasibility-smoke-A-v0.2/`.
+- Prompt v0.2 does not distinguish "abnormal" from "inconsistent"; refining it is a dev-phase decision
+  left to the owner (not changed).
+
+Runner verification (`.tmp`, not committed): A on a 2-page scan merges pages correctly; errors were
+reference ranges shifted from the neighbouring row and the page-2 column header extracted as a row.
+B-textlayer: plain pdfium text merged empty-flag columns into units (26/56 correct, 30 critical);
+column-preserving layout text (now the default, `text_mode` in the run config): 54/56, 0 critical.
+GritWorks external (A, Gemma): 48/48 rows exact on clean and low-light images. Holdout guard refuses
+runs without `--allow-holdout`.
+
 ## 2026-11-25 (later) - Generator choice re-opened; labsynth v0.1 fails clinical coherence
 
 Owner feedback: prefer building the public dataset on existing third-party work; question whether

@@ -1,0 +1,15 @@
+{
+  "doc_id": "X003-L2",
+  "seed": 2190843535,
+  "pages": [
+    {
+      "page": 1,
+      "rotation_deg": 0.926,
+      "blur_radius": 0.789,
+      "noise_sigma": 5.332,
+      "contrast": 0.956,
+      "brightness": -4.31,
+      "jpeg_quality": 73
+    }
+  ]
+}
