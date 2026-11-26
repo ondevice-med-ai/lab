@@ -75,3 +75,10 @@ def test_report_on_old_run_shows_na(tmp_path):
     assert tables["cost"][0]["median_s_per_page"] is None
     assert tables["headline"][0]["full_fidelity_pct"] is None
     assert "n/a" in (tmp_path / "out" / "report.md").read_text(encoding="utf-8")
+
+
+def test_report_provenance_has_no_personal_paths(tmp_path):
+    a = _fake_new_run(tmp_path, "A-x", {"png": True})
+    build_report([a.resolve()], tmp_path / "out", "t", "c")
+    text = (tmp_path / "out" / "results.json").read_text(encoding="utf-8")
+    assert str(Path.home()) not in text and str(Path.home()).replace("\\", "/") not in text

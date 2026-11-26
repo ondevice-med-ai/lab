@@ -24,6 +24,8 @@ import json
 import statistics
 from pathlib import Path
 
+from .envinfo import redact_home
+
 # Validated categorical palette (fixed order, never cycled).
 SERIES = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948")
 INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
@@ -237,7 +239,8 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str) -> di
               "anomalies": [a for lab, r in zip(labels, runs, strict=True) if (a := anomaly_row(lab, r))],
               "layouts": [row for lab, r in zip(labels, runs, strict=True) for row in layout_rows(lab, r)],
               "cost": [cost_row(lab, r) for lab, r in zip(labels, runs, strict=True)]}
-    prov = [{"path": p.as_posix(), "sha256": _sha(p)} for r in runs for p in r["inputs"]]
+    # Paths are redacted (repository root -> <repo>, home -> ~) so reports never carry personal paths.
+    prov = [{"path": redact_home(p.as_posix()), "sha256": _sha(p)} for r in runs for p in r["inputs"]]
     out.mkdir(parents=True)
     (out / "results.json").write_text(json.dumps({"title": title, "caveat": caveat, "notes": NOTES, "tables": tables,
                                                   "runs": [r["run"]["run_id"] for r in runs], "provenance": prov},
