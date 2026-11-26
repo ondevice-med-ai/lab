@@ -1,4 +1,6 @@
-"""Quantify cross-analyte clinical coherence of labsynth v0.1 contents (all 12)."""
+"""Quantify cross-analyte clinical coherence of labsynth v0.1 contents (all 12).
+
+Run from a worktree of tag labsynth-v0.1 (v0.1 is no longer on the main branch)."""
 import json, glob
 from collections import Counter
 c = Counter(); n = Counter(); examples = []

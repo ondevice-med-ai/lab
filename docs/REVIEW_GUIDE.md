@@ -42,8 +42,8 @@ run directories dated 20261125T14*Z).
 1. Pipelines B-OCR (Docling/PaddleOCR/RapidOCR), C and D are not implemented; A and B-textlayer are.
 2. Clinician review of a sample of labsynth v0.2 reports is required before publication.
 3. True cold-disk load time is not measured (model files may be in the OS cache).
-4. labsynth v0.1 (internal pilot) is still in the repository for the first smoke's reproducibility
-   (~39 MB); decide whether to keep it in the public repository.
+4. labsynth v0.1 was removed from the main branch (kept at tag `labsynth-v0.1`). Its blobs remain in the
+   local git history; the published history will be squashed or rebuilt at publication time.
 5. Git history was rebuilt locally (2026-11-25) into two clean commits before any publication.
    Still open: commits are authored with the owner's git identity (institutional e-mail); decide the
    public author identity before publishing.

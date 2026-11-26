@@ -1,7 +1,19 @@
 # EXP-001 - Benchmarking local AI pipelines for clinical laboratory report extraction
 
 Protocol version 0.3 (2026-11-26: review fixes, see `docs/review/2026-11-26_response-to-reviews.md`).
-**Open owner decision before freezing: the perimeter of the first official batch (section 3).** Changes after the first official run require a new version
+### Owner decisions (2026-11-26)
+- **Perimeter of batch 1:** A (Gemma 4 E2B, Qwen3.5-4B), B-textlayer (near-oracle control), **B-OCR** and
+  **C (deterministic)** sharing one OCR engine. D is deferred to a second batch designed from the B/C errors.
+  Official runs wait until B-OCR and C are implemented.
+- **OCR engine:** chosen through a bounded pre-test (candidates RapidOCR, PaddleOCR, Docling) on dev documents.
+- **Holdout ground truth:** published only after the official runs.
+- **Headline metric:** `record_correct` (clinical core, strict end-to-end, coherent docs); full fidelity
+  always reported next to it.
+- **Models:** both vision-language models stay in batch 1; the same two models are the text LLMs of B.
+- **Clinical review:** experiments proceed without a clinician; the dataset stays labelled "not clinically
+  reviewed" and clinician contributions are invited before or after publication.
+- **Publication:** several circumscribed posts per experiment (one finding / figure each), all generated
+  from the same run data. Changes after the first official run require a new version
 and a dated note in `docs/LAB_NOTEBOOK.md`.
 
 ## 1. Question

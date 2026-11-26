@@ -50,3 +50,9 @@ the non-null plausible value.
 4. Headline metric: clinical core (`record_correct`) or full fidelity.
 5. Public git identity; whether `labsynth/v0.1` stays on the main branch; clinician availability;
    whether both VLMs stay in the first batch.
+
+## Owner decisions taken after this review (2026-11-26)
+Recorded in `experiments/EXP-001/PROTOCOL.md` ("Owner decisions"): batch 1 = A + B-textlayer + B-OCR + C
+(D deferred); OCR engine chosen by a bounded pre-test; holdout GT published after official runs; headline
+metric `record_correct` with full fidelity alongside; both VLMs kept; no clinician before the experiments;
+labsynth v0.1 removed from the main branch (tag `labsynth-v0.1`).
