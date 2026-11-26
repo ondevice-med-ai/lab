@@ -44,6 +44,8 @@ addopts = "-q --basetemp=.pytest_tmp"
 [tool.ruff]
 line-length = 120
 target-version = "py312"
+# exploratory one-off audit scripts kept verbatim as evidence
+extend-exclude = ["docs/evidence"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

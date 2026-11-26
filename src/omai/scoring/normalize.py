@@ -145,11 +145,26 @@ _RANGE_ONE = re.compile(rf"^(?P<op><=|>=|<|>|upto|lessthan|greaterthan)\s*(?P<v>
 
 
 def parse_range(s: str | None) -> Range | None:
+    """Parsed bounds. Trailing unit tokens (e.g. '4.0 - 11.0 g/dL', '< 200 mg/dL') are ignored for
+    bound comparison; the strict level still records the difference."""
     t = text_key(s)
     if t is None:
         return None
     t = t.strip("()[] ").removeprefix("ref:").removeprefix("reference:").strip()
     t = t.replace("≤", "<=").replace("≥", ">=")
+    r = _parse_bounds(t)
+    if r is not None:
+        return r
+    tokens = t.split()
+    while len(tokens) > 1 and re.search(r"[a-z%/^*µ]", tokens[-1]):
+        tokens.pop()
+        r = _parse_bounds(" ".join(tokens).strip("()[] "))
+        if r is not None:
+            return r
+    return Range(None, None, _QUAL_SYNONYMS.get(t, t))
+
+
+def _parse_bounds(t: str) -> Range | None:
     compact = t.replace(" ", "")
     m = _RANGE_TWO.match(compact) or _RANGE_TWO.match(t)
     if m and re.search(r"\d", m.group("lo")) and re.search(r"\d", m.group("hi")):
@@ -160,7 +175,7 @@ def parse_range(s: str | None) -> Range | None:
         if m.group("op") in ("<", "<=", "upto", "lessthan"):
             return Range(None, v, None)
         return Range(v, None, None)
-    return Range(None, None, _QUAL_SYNONYMS.get(t, t))
+    return None
 
 
 # --------------------------------------------------------------------------- flags

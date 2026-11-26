@@ -12,7 +12,12 @@ Status: accepted (2026-11-25)
 - **Models (first batch):** Gemma 4 E2B-it and Qwen3.5-4B, both **Unsloth UD-Q4_K_XL** weights +
   **F16 mmproj** - same quantisation family for comparability. Image token cap 1,120 for both
   (highest budget the Gemma card recommends for OCR/documents).
-- **Decoding:** temperature 0, top-k 1, seed 42, `cache_prompt=false`, max_tokens 4096.
+- **Decoding:** temperature 0, top-k 1, seed 42, `cache_prompt=false`, max_tokens 6144 (4096 in the first
+  feasibility smoke).
+- **Runtime integrity:** `omai fetch-runtime` verifies the archives (sha256), checks every extracted file
+  against them and writes a manifest; every run re-hashes all runtime files and records `--version`.
+- **Linux:** `configs/runtime-llamacpp-b12686-linux-cuda-12.8-x64.json` (GitHub-published digests,
+  `.tar.gz` extracted with tarfile `filter="data"`); untested by the maintainers.
 
 ## Verified facts (2026-11-25)
 | | Gemma 4 E2B-it | Qwen3.5-4B |

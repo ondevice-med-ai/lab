@@ -1,6 +1,8 @@
 """Analyte catalogue for labsynth v0.2.
 
-Every printed reference interval has a declared source (``RANGE_SOURCES``):
+Every printed reference interval has a declared source (``RANGE_SOURCES``). The FHIR files are
+versioned in ``datasets/sources/hl7-fhir-r4`` (members of the R4 ``examples-json.zip``; sha256 below are
+of those members) and a test checks every sourced interval against them:
 
 * ``FHIR-GHP``   HL7 FHIR R4 example "diagnosticreport-example-ghp" (General Health Profile),
                  sha256 6c7b7d2e16b14a280b978b71610f0f006aa37378870dbc868c4a38cf4a8f4901. CC0 1.0.

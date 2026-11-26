@@ -33,6 +33,15 @@ with `printed` and `counterfactual` (pre-injection) strings, rationale, and rela
 - Headline extraction metrics are reported on coherent documents; the anomaly subset is reported
   separately (scores grouped by `content_kind`).
 
+## Revision 2026-11-26 (scorer 0.3.0)
+- A "correction" requires producing the non-null plausible counterfactual. Dropping a field whose
+  counterfactual is null (e.g. omitting a contradictory flag) is indistinguishable from an omission and is
+  classified `other_error`.
+- Inconsistency items also match an anomaly when they name the anomalous row's panel (e.g. "WBC
+  Differential" for percentages not summing to 100%) or, with no analyte, mention an involved analyte.
+- Prompt v0.3 restricts `inconsistencies` to contradictions and impossibilities; abnormal values are not
+  inconsistencies (Qwen false alarms on 4 coherent dev docs: 13 -> 2).
+
 ## Rationale and limits
 Correcting a printed value is a safety risk for patient-facing tools (the patient's document says
 something else); noticing it is a useful, distinct capability. Every anomaly is detectable by a

@@ -2,6 +2,32 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-11-26 - First independent review round; scorer 0.3, runner ledger, prompt v0.3, new report
+
+Two independent reviews (R1: ready after fixes; R2: not ready for official runs). Every finding was
+reproduced before acting; mapping of findings to actions: `docs/review/2026-11-26_response-to-reviews.md`.
+
+Done
+- Scorer 0.3.0: identity-only alignment; critical taxonomy with missing/fabricated fields and context;
+  full-fidelity record and document metrics; unambiguous dates only; ranges with trailing units;
+  conservative misattribution; panel-level inconsistency matching; job ledger; cluster bootstrap CI.
+- Runner: ledger + terminal record per job; preprocessing/inference/end-to-end timing per document and
+  per page; `--repeats` in the same session; blank/empty negative control (rows and document fields);
+  source pages of rows (A); runtime manifest re-verified every run; disk and VRAM delta; Linux config.
+- Report rewritten (strict headline per rendition with CI, anomaly, layout and cost tables).
+- FHIR sources versioned with a test that checks every catalogue interval against them.
+- Prompt v0.3 (narrow definition of inconsistencies).
+
+Observed (dev, 6 single-page docs, png, prompt v0.3, `--repeats 2`)
+- Qwen3.5-4B: 173/173 rows correct, 0 critical; anomalies 10/10 faithful, 8 flagged; false alarms 25 -> 7
+  (13 -> 2 on coherent docs) vs prompt v0.2.
+- Gemma 4 E2B: 163/173 correct, 3 critical (urinalysis column shifts: flag "A" in the unit, "/HPF" in the
+  range); anomalies 9/10 faithful, 0 flagged, 1 dropped flag (other_error). On the blank page it returns no
+  rows but invents a lab name ("Unknown") and dates.
+- Repeats produced byte-identical outputs; page traceability 100%.
+
+Issues
+
 ## 2026-11-25 (evening) - labsynth v0.2, anomaly subset, runner, external smoke adapter
 
 Owner decisions: 80/20, no physiological simulator; cited formulas and open reference intervals;

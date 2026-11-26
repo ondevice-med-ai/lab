@@ -29,6 +29,9 @@ uv run omai external-gritworks
 ```
 Every file is checked against the sha256 in its config; a mismatch aborts.
 
+On Linux use `uv run omai fetch-runtime --config experiments/EXP-001/configs/runtime-llamacpp-b12686-linux-cuda-12.8-x64.json`
+and add `--runtime-config <that file>` to every `omai run` (untested by the maintainers).
+
 ## 3. Quick tooling check (~3 min)
 ```
 uv run omai run --config experiments/EXP-001/configs/runs/A-gemma4-e2b.json --split dev --limit 2 --out .tmp/check
@@ -42,8 +45,14 @@ uv run omai run --config experiments/EXP-001/configs/runs/A-gemma4-e2b.json --sp
 | B-textlayer, Gemma | `uv run omai run --config experiments/EXP-001/configs/runs/B-textlayer-gemma4-e2b.json --split dev` | 32 (pdf) | ~20 min |
 | B-textlayer, Qwen | `uv run omai run --config experiments/EXP-001/configs/runs/B-textlayer-qwen3.5-4b.json --split dev` | 32 | ~30 min |
 
-Each run writes `experiments/EXP-001/runs/dev/<run_id>/` (run.json, predictions, server log) and
-scores itself (`scores/`). Useful options: `--docs C001-L1,X001-L2`, `--renditions png`, `--limit N`.
+Each run writes `experiments/EXP-001/runs/dev/<run_id>/` (run.json, jobs.json ledger, predictions, server
+log, blank control) and scores itself (`scores/`). Useful options: `--docs C001-L1,X001-L2`,
+`--renditions png`, `--limit N`, `--repeats N` (warm repetitions in the same server session).
+
+Latency study (4 dev documents, 3 warm repeats each):
+```
+uv run omai run --config experiments/EXP-001/configs/runs/A-gemma4-e2b.json --split dev --docs C003-L1,C004-L3,C006-L2,C001-L4 --renditions png --repeats 3
+```
 
 ## 5. External smoke (GritWorks, reported separately)
 ```
@@ -82,5 +91,4 @@ uv run omai report experiments/EXP-001/runs/official/<run_a> experiments/EXP-001
 
 ## Not yet runnable
 B with OCR (Docling / PaddleOCR / RapidOCR), C (rules) and D (hybrid) are specified in the protocol but
-not implemented. Pipeline-A latency repetitions (3 warm repeats on 4 docs) are not automated yet:
-use `--docs` with a 4-document list and run the command three times.
+not implemented (owner decision on the first batch's perimeter pending).

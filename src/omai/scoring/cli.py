@@ -1,24 +1,29 @@
-"""``omai score``: score a run directory against a labsynth dataset.
+"""``omai score``: score a run directory against a dataset (scorer 0.3.0).
 
 Run directory contract (written by runners, never by the scorer):
 
     <run_dir>/run.json
+    <run_dir>/jobs.json            planned (doc_id, rendition) jobs - the denominator ("ledger")
     <run_dir>/predictions/<doc_id>__<rendition>.json
-        {"doc_id": str, "rendition": "pdf"|"png"|"scan", "status": "ok"|"error"|"timeout"|...,
-         "raw_output": str | null,      # exactly what the system returned
-         "output": object | null,       # JSON parsed by the runner WITHOUT any repair, else null
-         ...timing / resource fields...}
+        {"doc_id", "rendition", "status": "ok"|"error"|"timeout"|"invalid_json"|"not_run"|...,
+         "raw_output", "output" (parsed WITHOUT repair, else null), "row_pages" (optional), timings}
 
-Derived outputs (always regenerable, never edited by hand):
+Every planned job is scored. A planned job without a prediction file is scored as status
+"missing" (all GT rows omitted): crashes can never silently shrink the denominator.
+
+Derived outputs (regenerable, never edited by hand):
 
     <run_dir>/scores/records.jsonl     one row per GT record + one per unmatched prediction
-    <run_dir>/scores/documents.jsonl   one row per scored document
-    <run_dir>/scores/aggregate.json    micro-averaged metrics, overall and per rendition/layout/split
+    <run_dir>/scores/documents.jsonl   one row per scored job
+    <run_dir>/scores/anomalies.jsonl   fidelity and detection per injected anomaly
+    <run_dir>/scores/aggregate.json    metrics overall and per rendition / layout / split / content_kind,
+                                       strict end-to-end view, cluster-bootstrap intervals by content
 """
 
 from __future__ import annotations
 
 import json
+import random
 from importlib import resources
 from pathlib import Path
 
@@ -27,10 +32,10 @@ import jsonschema
 from ..envinfo import redact_home
 from .score import aggregate, score_document
 
-SCORER_VERSION = "0.2.0"
-
-
+SCORER_VERSION = "0.3.0"
 DEFAULT_SCHEMA = "extraction-0.2"
+BOOTSTRAP_B = 2000
+BOOTSTRAP_SEED = 20261126
 
 
 def load_schema(name: str = DEFAULT_SCHEMA) -> dict:
@@ -42,26 +47,69 @@ def schema_errors(output: object, schema: dict) -> list[str]:
     return [e.message for e in v.iter_errors(output)][:20]
 
 
+def _gt_pages(dataset_dir: Path, doc_id: str) -> dict[str, int] | None:
+    ann = dataset_dir / "annotations" / f"{doc_id}.layout.json"
+    if not ann.exists():
+        return None
+    pages = {}
+    for f in json.loads(ann.read_text(encoding="utf-8"))["fields"]:
+        parts = f["path"].split("/")
+        if parts[0] == "results" and parts[2] == "value":
+            pages[parts[1]] = f["page"]
+    return pages
+
+
+def planned_jobs(run_dir: Path) -> list[tuple[str, str]]:
+    ledger = run_dir / "jobs.json"
+    if ledger.exists():
+        return [(j["doc_id"], j["rendition"]) for j in json.loads(ledger.read_text(encoding="utf-8"))["jobs"]]
+    # Runs predating the ledger: the prediction files are the only record of what was planned.
+    jobs = []
+    for f in sorted((run_dir / "predictions").glob("*.json")):
+        p = json.loads(f.read_text(encoding="utf-8"))
+        jobs.append((p["doc_id"], p["rendition"]))
+    return jobs
+
+
+def cluster_bootstrap(summaries: list[dict], num: str, den: str, b: int = BOOTSTRAP_B) -> dict | None:
+    """95% percentile interval of sum(num)/sum(den), resampling CONTENTS (layouts and renditions of the
+    same content are not independent). Deterministic seed."""
+    by_content: dict[str, list[dict]] = {}
+    for s in summaries:
+        by_content.setdefault(s["content_id"], []).append(s)
+    ids = sorted(by_content)
+    if len(ids) < 2:
+        return None
+    rng = random.Random(BOOTSTRAP_SEED)
+    stats = []
+    for _ in range(b):
+        sample = [s for cid in (rng.choice(ids) for _ in ids) for s in by_content[cid]]
+        d = sum(s[den] for s in sample)
+        if d:
+            stats.append(sum(s[num] for s in sample) / d)
+    stats.sort()
+    point_d = sum(s[den] for s in summaries)
+    return {"estimate": (sum(s[num] for s in summaries) / point_d) if point_d else None,
+            "ci95": [stats[int(0.025 * len(stats))], stats[int(0.975 * len(stats)) - 1]],
+            "n_clusters": len(ids), "resamples": b, "seed": BOOTSTRAP_SEED}
+
+
 def score_run(run_dir: Path, dataset_dir: Path) -> dict:
     run_file = run_dir / "run.json"
     run_meta = json.loads(run_file.read_text(encoding="utf-8")) if run_file.exists() else {}
     # Runs record the contract they were produced under; runs predating the field used v0.1.
     schema_name = run_meta.get("output_schema", "extraction-0.1")
     schema = load_schema(schema_name)
-    pred_dir = run_dir / "predictions"
     summaries, records, anomalies = [], [], []
-    for f in sorted(pred_dir.glob("*.json")):
-        pred = json.loads(f.read_text(encoding="utf-8"))
-        gt = json.loads((dataset_dir / "gt" / f"{pred['doc_id']}.json").read_text(encoding="utf-8"))
+    for doc_id, rendition in planned_jobs(run_dir):
+        f = run_dir / "predictions" / f"{doc_id}__{rendition}.json"
+        pred = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"status": "missing", "output": None}
+        gt = json.loads((dataset_dir / "gt" / f"{doc_id}.json").read_text(encoding="utf-8"))
         output = pred.get("output")
         errs = schema_errors(output, schema) if output is not None else ["no parsed output"]
-        res = score_document(
-            gt,
-            output,
-            schema_valid=not errs,
-            status=pred.get("status", "ok"),
-            extra={"rendition": pred.get("rendition")},
-        )
+        res = score_document(gt, output, schema_valid=not errs, status=pred.get("status", "ok"),
+                             extra={"rendition": rendition}, row_pages=pred.get("row_pages"),
+                             gt_pages=_gt_pages(dataset_dir, doc_id))
         res["summary"]["schema_errors"] = errs
         summaries.append(res["summary"])
         records.extend(res["records"])
@@ -71,6 +119,7 @@ def score_run(run_dir: Path, dataset_dir: Path) -> dict:
         "scorer_version": SCORER_VERSION,
         "output_schema": schema_name,
         "dataset_dir": redact_home(dataset_dir.as_posix()),
+        "n_planned_jobs": len(summaries),
         "lenient": {"overall": aggregate(summaries, records)},
         "by": {},
     }
@@ -79,22 +128,29 @@ def score_run(run_dir: Path, dataset_dir: Path) -> dict:
         out["by"][key] = {
             g: aggregate([s for s in summaries if s[key] == g], [r for r in records if r.get(key) == g]) for g in groups
         }
-    # Strict end-to-end view: schema-invalid or failed documents count as empty predictions.
+    # Strict end-to-end view: schema-invalid, failed or missing jobs count as empty predictions.
     strict_s, strict_r = [], []
     for s in summaries:
         if s["schema_valid"] and s["status"] == "ok":
             strict_s.append(s)
-            strict_r.extend(
-                r for r in records if r["doc_id"] == s["doc_id"] and r.get("rendition") == s.get("rendition")
-            )
+            strict_r.extend(r for r in records
+                            if r["doc_id"] == s["doc_id"] and r.get("rendition") == s.get("rendition"))
         else:
             gt = json.loads((dataset_dir / "gt" / f"{s['doc_id']}.json").read_text(encoding="utf-8"))
-            empty = score_document(
-                gt, None, schema_valid=False, status=s["status"], extra={"rendition": s.get("rendition")}
-            )
+            empty = score_document(gt, None, schema_valid=False, status=s["status"],
+                                   extra={"rendition": s.get("rendition")})
             strict_s.append(empty["summary"])
             strict_r.extend(empty["records"])
     out["strict_end_to_end"] = {"overall": aggregate(strict_s, strict_r)}
+    # Uncertainty (headline: strict view, coherent documents), overall and per rendition.
+    coherent = [s for s in strict_s if s["content_kind"] in ("coherent", "external")]
+    out["uncertainty"] = {
+        "metric": "record_correct_rate (strict end-to-end, coherent documents)",
+        "overall": cluster_bootstrap(coherent, "n_record_correct", "n_gt"),
+        "by_rendition": {r: cluster_bootstrap([s for s in coherent if s.get("rendition") == r],
+                                              "n_record_correct", "n_gt")
+                         for r in sorted({s.get("rendition") for s in coherent})},
+    }
 
     sd = run_dir / "scores"
     sd.mkdir(exist_ok=True)
@@ -112,22 +168,15 @@ def _jsonl(path: Path, rows: list[dict]) -> None:
 
 
 def _cmd(args) -> int:
-    out = score_run(Path(args.run_dir), Path(args.dataset))
-    o = out["lenient"]["overall"]
-    print(
-        json.dumps(
-            {
-                k: o[k]
-                for k in ("n_documents", "n_schema_valid", "n_gt_records", "n_matched", "n_record_correct", "critical")
-            },
-            indent=2,
-        )
-    )
+    out = score_run(Path(args.run_dir), Path(args.dataset).expanduser())
+    o = out["strict_end_to_end"]["overall"]
+    keys = ("n_documents", "n_status_ok", "n_schema_valid", "n_gt_records", "n_record_correct", "critical")
+    print(json.dumps({k: o[k] for k in keys}, indent=2))
     return 0
 
 
 def register(sub) -> None:
-    p = sub.add_parser("score", help="score a run directory (predictions/*.json)")
+    p = sub.add_parser("score", help="score a run directory against its planned jobs")
     p.add_argument("run_dir")
-    p.add_argument("--dataset", required=True, help="labsynth dataset version directory")
+    p.add_argument("--dataset", required=True, help="dataset version directory")
     p.set_defaults(func=_cmd)

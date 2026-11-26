@@ -1,0 +1,29 @@
+{
+  "jobs": [
+    {
+      "doc_id": "C001-L4",
+      "rendition": "png"
+    },
+    {
+      "doc_id": "C003-L1",
+      "rendition": "png"
+    },
+    {
+      "doc_id": "C004-L3",
+      "rendition": "png"
+    },
+    {
+      "doc_id": "C006-L2",
+      "rendition": "png"
+    },
+    {
+      "doc_id": "X001-L1",
+      "rendition": "png"
+    },
+    {
+      "doc_id": "X002-L3",
+      "rendition": "png"
+    }
+  ],
+  "repeats": 2
+}

@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import shutil
+import tarfile
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -64,27 +65,91 @@ def download(url: str, dst: Path, expected_sha: str | None) -> None:
     print(f"ok {dst} sha256={got}")
 
 
+RUNTIME_MANIFEST = "omai-runtime-manifest.json"
+
+
+def _members(archive: Path):
+    """Yield (relative path, bytes) of regular files in a .zip or .tar.gz archive."""
+    if archive.suffix == ".zip":
+        with zipfile.ZipFile(archive) as z:
+            for m in z.namelist():
+                if not m.endswith("/"):
+                    yield Path(m).as_posix(), z.read(m)
+    else:
+        with tarfile.open(archive, "r:gz") as t:
+            for m in t.getmembers():
+                if m.isfile():
+                    yield Path(m.name).as_posix(), t.extractfile(m).read()
+
+
+def _extract(archive: Path, dest: Path) -> None:
+    if archive.suffix == ".zip":
+        with zipfile.ZipFile(archive) as z:
+            for m in z.namelist():                     # refuse path traversal
+                if m.startswith(("/", "\\")) or ".." in Path(m).parts:
+                    raise SystemExit(f"unsafe path in archive: {m}")
+            z.extractall(dest)
+    else:
+        with tarfile.open(archive, "r:gz") as t:
+            t.extractall(dest, filter="data")          # rejects absolute paths, '..', devices, unsafe links
+
+
+def server_executable(target: Path) -> Path:
+    for name in ("llama-server.exe", "llama-server"):
+        found = sorted(target.rglob(name))
+        if found:
+            return found[0]
+    raise SystemExit(f"llama-server not found in {target}; run: uv run omai fetch-runtime")
+
+
+def _write_runtime_manifest(target: Path, archives: list[Path]) -> None:
+    """Hash every extracted file and require it to equal the corresponding member of the verified archives."""
+    expected: dict[str, str] = {}
+    for archive in archives:
+        for rel, data in _members(archive):
+            expected[rel] = hashlib.sha256(data).hexdigest()
+    files = {}
+    for rel, digest in expected.items():
+        got = sha256(target / rel)
+        if got != digest:
+            raise SystemExit(f"runtime file {rel} differs from the verified archive")
+        files[rel] = digest
+    (target / RUNTIME_MANIFEST).write_text(json.dumps({"files": files}, indent=1) + "\n", encoding="utf-8",
+                                           newline="\n")
+
+
+def verify_runtime(target: Path) -> dict:
+    """Re-hash every runtime file listed in the manifest (written by fetch-runtime). Raises on mismatch."""
+    mf = target / RUNTIME_MANIFEST
+    if not mf.exists():
+        raise SystemExit(f"no runtime manifest in {target}; run: uv run omai fetch-runtime")
+    files = json.loads(mf.read_text(encoding="utf-8"))["files"]
+    bad = [rel for rel, digest in files.items() if not (target / rel).exists() or sha256(target / rel) != digest]
+    if bad:
+        raise SystemExit(f"runtime files modified or missing: {bad[:5]}")
+    return {"n_files_verified": len(files), "manifest_sha256": sha256(mf)}
+
+
 def fetch_runtime(cfg_path: Path) -> Path:
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     dl = CACHE / "downloads" / cfg["id"]
     for a in cfg["assets"]:
         url = f"https://github.com/ggml-org/llama.cpp/releases/download/{cfg['release']}/{a['name']}"
         download(url, dl / a["name"], a["sha256"])
+    archives = [dl / a["name"] for a in cfg["assets"]]
     target = runtime_dir(cfg)
-    if (target / "llama-server.exe").exists() or (target / "llama-server").exists():
-        print(f"runtime already extracted in {target}")
+    if target.exists() and any(target.rglob("llama-server*")):
+        _write_runtime_manifest(target, archives)
+        print(f"runtime already extracted in {target}; all files verified against the archives")
         return target
     staging = target.with_name(target.name + ".staging")
     shutil.rmtree(staging, ignore_errors=True)
     staging.mkdir(parents=True)
-    for a in cfg["assets"]:
-        with zipfile.ZipFile(dl / a["name"]) as z:
-            for m in z.namelist():                     # refuse path traversal
-                if m.startswith(("/", "\\")) or ".." in Path(m).parts:
-                    raise SystemExit(f"unsafe path in archive: {m}")
-            z.extractall(staging)
+    for archive in archives:
+        _extract(archive, staging)
     staging.replace(target)
-    print(f"runtime ready: {target}")
+    _write_runtime_manifest(target, archives)
+    print(f"runtime ready and verified: {target}")
     return target
 
 
@@ -100,7 +165,8 @@ def fetch_model(cfg_path: Path) -> None:
 
 def register(sub) -> None:
     p = sub.add_parser("fetch-runtime", help="download + verify + extract the pinned llama.cpp build")
-    p.add_argument("--config", default="experiments/EXP-001/configs/runtime-llamacpp-b12686.json")
+    p.add_argument("--config", default="experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+                   help="Linux: experiments/EXP-001/configs/runtime-llamacpp-b12686-linux-cuda-12.8-x64.json")
     p.set_defaults(func=lambda a: fetch_runtime(Path(a.config)) and 0)
     m = sub.add_parser("fetch-model", help="download + verify the GGUF files of a model config")
     m.add_argument("--config", required=True)

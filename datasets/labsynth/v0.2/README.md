@@ -30,7 +30,7 @@ Files
 - `gt/<doc_id>.json` - ground truth: printed strings, semantic annotations, `anomalies`.
 - `annotations/<doc_id>.layout.json` - bounding box of every printed GT field (PDF points, top-left).
 - `annotations/<doc_id>.scan.json` - scan degradation parameters per page.
-- `qa/qa_report.json` (PDF text layer vs GT, 8,146 field checks), `qa/coherence_report.json`
+- `qa/qa_report.json` (PDF text layer vs GT, 8,147 field checks), `qa/coherence_report.json`
   (rule checks per content), `qa/contact_sheet_<split>_<rendition>.png`.
 - `manifest.json` - sha256 and size of every generated file, generator and library versions.
 
@@ -39,3 +39,6 @@ Rebuild / verify: `uv run omai synth-build --config datasets/labsynth/v0.2/confi
 Systems under test must read only `docs/`.
 
 Not yet done before publication: clinician review of a sample of reports (rules are not a substitute).
+
+Known issue queued for v0.3 (together with clinician feedback): the eGFR reference is printed as ">60";
+the KDIGO decision limit is better expressed as ">=60" (60 is not flagged in the data).

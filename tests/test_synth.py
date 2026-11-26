@@ -137,3 +137,50 @@ def test_build_refuses_other_generator_version(tmp_path):
     cfg.write_text(_json.dumps({"dataset": "labsynth", "version": "0.1.0"}), encoding="utf-8")
     with pytest.raises(SystemExit):
         build_dataset(cfg)
+
+
+def test_catalog_intervals_match_vendored_fhir_sources():
+    """Every SI interval sourced from FHIR equals the vendored CC0 example (datasets/sources/hl7-fhir-r4)."""
+    import json as _json
+    from pathlib import Path as _P
+
+    from omai.synth.catalog import BY_KEY
+
+    src = _P("datasets/sources/hl7-fhir-r4")
+    loinc_to_key = {
+        "718-7": "HGB", "789-8": "RBC", "4544-3": "HCT", "787-2": "MCV", "785-6": "MCH", "777-3": "PLT",
+        "6690-2": "WBC", "751-8": "NEUT_ABS", "731-0": "LYMPH_ABS", "742-7": "MONO_ABS", "711-2": "EOS_ABS",
+        "704-7": "BASO_ABS", "2951-2": "NA", "2823-3": "K", "2075-0": "CL", "1963-8": "HCO3", "1863-0": "AGAP",
+        "14749-6": "GLU", "14937-7": "UREA", "14682-9": "CREA", "14631-6": "TBIL", "6768-6": "ALP",
+        "2324-2": "GGT", "1742-6": "ALT", "1920-8": "AST", "2532-0": "LDH", "2000-8": "CA", "14879-1": "PHOS",
+        "2885-2": "TP", "1751-7": "ALB", "10834-0": "GLOB", "35200-5": "CHOL", "35217-9": "TRIG",
+        "2085-9": "HDL", "13457-7": "LDL", "14798-3": "FE",
+    }
+    files = {"FHIR-GHP": "diagnosticreport-example-ghp.json", "FHIR-LIPID": "diagnosticreport-example-lipids.json",
+             "FHIR-GEN": "diagnosticreport-examples-general.json"}
+    scale = {"CREA": 1000.0}                      # FHIR mmol/L -> printed umol/L
+    found: dict[str, tuple] = {}
+
+    def walk(x, source):
+        if isinstance(x, dict):
+            if x.get("resourceType") == "Observation" and x.get("referenceRange"):
+                code = next((c["code"] for c in x["code"].get("coding", []) if "loinc" in c.get("system", "")), None)
+                key = loinc_to_key.get(code)
+                if key and BY_KEY[key].source == source and key not in found:
+                    rr = x["referenceRange"][0]
+                    found[key] = (rr.get("low", {}).get("value"), rr.get("high", {}).get("value"))
+            for v in x.values():
+                walk(v, source)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, source)
+
+    for source, name in files.items():
+        walk(_json.loads((src / name).read_text(encoding="utf-8")), source)
+    fhir_keys = {k for k, a in BY_KEY.items() if a.source in files}
+    assert fhir_keys == set(found), fhir_keys ^ set(found)
+    for key, (lo, hi) in found.items():
+        spec = BY_KEY[key].si
+        f = scale.get(key, 1.0)
+        exp = (None if lo is None else lo * f, None if hi is None else hi * f)
+        assert (spec.ref_low, spec.ref_high) == pytest.approx(exp), (key, spec, exp)

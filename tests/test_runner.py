@@ -59,3 +59,27 @@ def test_layout_text_keeps_columns_and_empty_cells():
     assert "76.5" in mcv and " L " in mcv and "fL" in mcv
     assert mcv.index("fL") == mch.index("pg")          # units aligned in the same column
     assert _pdf_text(DATASET / "docs" / "pdf" / "C004-L1.pdf", "plain") != text
+
+
+def test_scorer_counts_planned_jobs_without_predictions_as_failures(tmp_path):
+    """Ledger: a crash that leaves no prediction file must not shrink the denominator."""
+    import json
+
+    from omai.scoring.cli import score_run
+    run_dir = tmp_path / "run"
+    (run_dir / "predictions").mkdir(parents=True)
+    (run_dir / "run.json").write_text(json.dumps({"output_schema": "extraction-0.2"}), encoding="utf-8")
+    jobs = [{"doc_id": "C001-L1", "rendition": "png"}, {"doc_id": "C002-L1", "rendition": "png"}]
+    (run_dir / "jobs.json").write_text(json.dumps({"jobs": jobs}), encoding="utf-8")
+    gt = json.loads((DATASET / "gt" / "C001-L1.json").read_text(encoding="utf-8"))
+    out = {"document": {k: gt["document"][k] for k in ("lab_name", "collection_date", "report_date")},
+           "results": [{k: r[k] for k in ("panel", "analyte", "value", "unit", "reference_range", "flag", "comment")}
+                       for r in gt["results"]], "notes": gt["notes"], "inconsistencies": []}
+    (run_dir / "predictions" / "C001-L1__png.json").write_text(
+        json.dumps({"doc_id": "C001-L1", "rendition": "png", "status": "ok", "output": out}), encoding="utf-8")
+    agg = score_run(run_dir, DATASET)
+    o = agg["strict_end_to_end"]["overall"]
+    assert agg["n_planned_jobs"] == 2 and o["n_documents"] == 2 and o["n_status_ok"] == 1
+    assert o["status_counts"]["missing"] == 1
+    n_gt_2 = len(json.loads((DATASET / "gt" / "C002-L1.json").read_text(encoding="utf-8"))["results"])
+    assert o["n_record_correct"] == len(gt["results"]) and o["n_omitted"] == n_gt_2

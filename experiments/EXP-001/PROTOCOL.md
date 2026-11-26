@@ -1,6 +1,7 @@
 # EXP-001 - Benchmarking local AI pipelines for clinical laboratory report extraction
 
-Protocol version 0.2 (2026-11-25; v0.1 the same day used labsynth v0.1). Changes after the first official run require a new version
+Protocol version 0.3 (2026-11-26: review fixes, see `docs/review/2026-11-26_response-to-reviews.md`).
+**Open owner decision before freezing: the perimeter of the first official batch (section 3).** Changes after the first official run require a new version
 and a dated note in `docs/LAB_NOTEBOOK.md`.
 
 ## 1. Question
@@ -44,7 +45,7 @@ whole document.
 | C-ocr-rules | C | images | PaddleOCR (PP-OCRv5/v6) or RapidOCR word boxes -> row/column clustering -> regex | engine chosen after install feasibility (open Q2) |
 | D-hybrid | D | all | best C + validators; LLM (Gemma E2B) only on rows/pages that fail validation | report LLM call rate |
 
-Prompt: `experiments/EXP-001/prompts/extract-v0.2.md`, contract `extraction-0.2` (frozen for the
+Prompt: `experiments/EXP-001/prompts/extract-v0.3.md` (v0.3 narrows `inconsistencies`), contract `extraction-0.2` (frozen for the
 batch; text pipelines use the same instructions with "attached report" replaced by the text block).
 Deterministic pipelines may fill `inconsistencies` with rule-based checks (D uses them to decide
 when to call an LLM).
@@ -64,13 +65,22 @@ with idle baseline) and peak process RSS - separately; weights and projector fil
 size; total deployment disk (runtime + weights + Python environment for B/C/D); timeouts, OOM,
 crashes as outcomes. Model file size is not reported as memory.
 
+Implemented today: A (both models) and B-textlayer (both models). B-textlayer is a near-oracle control
+(digital text, no OCR), not the OCR + LLM family. B-OCR, C and D are specified but not implemented; if the
+first batch is published without them it must be titled as an A vs text-layer feasibility study.
+
+Every run also: writes the job ledger before inference (failed / not-run jobs stay in the denominator),
+ends with a blank-page / empty-text negative control (rows and fabricated document fields), records
+source pages of predicted rows (A), and verifies runtime and model hashes.
+
 ## 5. Procedure
 1. Develop pipelines on **dev** documents only. Record every prompt/rule change in git.
 2. Freeze: tag `exp001-freeze-N`; configs, prompt, dataset manifest hash and code commit are
    recorded in each `run.json`.
 3. Official run: every pipeline on dev + holdout, all applicable renditions, one pass
    (greedy decoding; determinism checked by re-running 4 documents).
-   Latency: first request after load recorded separately; 3 warm repetitions on 4 dev documents.
+   Latency: first request after load recorded separately; warm repetitions with `--repeats 3` on 4
+   dev documents (same server session; output identity across repeats recorded).
 4. Score (`omai score`), report (`omai report`), error analysis on `records.jsonl`.
 5. Holdout results are reported as obtained, even if worse; no post-hoc tuning on holdout.
 
@@ -78,8 +88,9 @@ crashes as outcomes. Model file size is not reported as memory.
 - Report per pipeline x rendition, plus per layout. Headline numbers on holdout coherent documents;
   dev in appendix; anomaly subset in its own table (fidelity quadrants, flag recall, false alarms
   per coherent document).
-- Uncertainty: cluster bootstrap over contents (6 holdout contents) - expect wide intervals; with
-  this size only large differences are interpretable.
+- Headline metric: `record_correct` rate, strict end-to-end, coherent documents, per rendition, with 95%
+  cluster bootstrap over contents (6 holdout contents: wide intervals; only large differences are
+  interpretable). Full fidelity and exact rates are reported next to it.
 - Never rank pipelines on a single aggregate; critical error counts are shown next to every
   accuracy figure. Cost/quality shown as separate panels (no dual axes).
 - Negative results (e.g. "LLM adds nothing over rules on native PDFs") are first-class findings.
@@ -89,6 +100,11 @@ GT generated before rendering; systems read only `docs/`; raw outputs stored bef
 scorer validated with injected errors; same documents, prompt, decoding and hardware for all
 pipelines; differences in preprocessing are documented per pipeline; runs execute one at a time
 with no other GPU workload; all failures kept in denominators (strict view).
+
+Holdout scope: a *content* holdout. Dev and holdout share the four layout templates, so the holdout
+does not test unseen layouts; the external GritWorks document is the unseen-layout check. Holdout GT is
+present in the local repository and sealed procedurally (runner guard + freeze tag); it must not be
+opened before the freeze.
 
 Threats: synthetic, generator-specific layouts (mitigated by GritWorks external check);
 small n; physiologically incoherent values; mild synthetic scans; single machine; device-level VRAM.

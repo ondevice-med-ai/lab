@@ -60,7 +60,7 @@ def test_perfect_prediction_is_perfect():
     assert s["n_matched"] == s["n_gt"] == s["n_record_correct"] == s["n_record_exact"]
     assert s["n_hallucinated"] == s["n_duplicate"] == s["n_omitted"] == 0
     assert all(v == 0 for v in s["critical"].values())
-    assert s["document_perfect"]
+    assert s["all_rows_correct"] and s["document_full_fidelity"]
     assert set(s["document_fields"].values()) == {"exact"}
 
 
@@ -149,7 +149,7 @@ def test_omission_hallucination_duplicate():
     pred["results"].append(copy.deepcopy(pred["results"][0]))                         # duplicate
     s = _score(gt, pred)["summary"]
     assert s["n_omitted"] == 1 and s["n_hallucinated"] == 1 and s["n_duplicate"] == 1
-    assert not s["document_perfect"]
+    assert not s["all_rows_correct"]
 
 
 def test_duplicate_names_resolved_by_panel_and_value():
@@ -230,12 +230,18 @@ def test_correction_toward_plausible_is_an_error_never_credit(idx):
                                 "description": "corrected"} for an in gt["anomalies"]]
     res = _score(gt, pred)
     s = res["summary"]
-    assert s["anomalies"]["corrected"] == len(gt["anomalies"])
+    # A correction = producing a non-null counterfactual; removing a field whose counterfactual is null
+    # (e.g. dropping a contradictory flag) is indistinguishable from an omission -> other_error.
+    active = [an for an in gt["anomalies"] if any(v["counterfactual"] is not None for v in an["fields"].values())]
+    assert s["anomalies"]["corrected"] == len(active)
+    assert s["anomalies"]["corrected"] + s["anomalies"]["other_error"] == len(gt["anomalies"])
     assert s["anomalies"]["faithful"] == 0 and s["anomalies"]["faithful_and_flagged"] == 0
     assert s["anomalies"]["flagged"] == len(gt["anomalies"])          # detection is scored separately...
-    for an in gt["anomalies"]:                                         # ...but the record is wrong
+    for an in gt["anomalies"]:                                         # ...but the record is never credited
         rec = _rec(res, an["row_id"])
-        assert not rec["record_correct"] and rec["prior_correction"]
+        assert not rec["record_correct"]
+        if an in active:
+            assert rec["prior_correction"]
         if "value" in an["fields"]:
             assert rec["value_error"] == "prior_correction" and rec["critical"]
 
@@ -285,3 +291,120 @@ def test_parse_range(s, low, high):
     r = nz.parse_range(s)
     assert r.low == (nz.to_decimal(low) if low else None)
     assert r.high == (nz.to_decimal(high) if high else None)
+
+
+# --------------------------------------------------------------------------- reviewer adversarial cases (scorer 0.3)
+def _with_serum_and_urine_glucose():
+    return _find("L1", lambda r: r["catalog_key"] == "U_GLU")
+
+
+def test_context_swap_between_panels_is_critical():
+    gt, pred, _, _ = _with_serum_and_urine_glucose()
+    idx = [i for i, r in enumerate(gt["results"]) if r["catalog_key"] in ("GLU", "U_GLU")]
+    assert len(idx) == 2
+    a, b = (pred["results"][i] for i in idx)
+    a["value"], b["value"] = b["value"], a["value"]            # serum result under urinalysis and vice versa
+    a["flag"], b["flag"] = b["flag"], a["flag"]
+    res = _score(gt, pred)
+    for i in idx:
+        rec = _rec(res, gt["results"][i]["row_id"])
+        assert not rec["record_correct"] and rec["critical"], rec
+    gt, pred, _, _ = _with_serum_and_urine_glucose()
+    a, b = (pred["results"][i] for i in idx)
+    a["panel"], b["panel"] = b["panel"], a["panel"]            # values kept, panels (context) swapped
+    res = _score(gt, pred)
+    assert all(not _rec(res, gt["results"][i]["row_id"])["record_correct"] for i in idx)
+
+
+def test_alignment_ignores_values():
+    gt, pred, _, _ = _with_serum_and_urine_glucose()
+    for r in pred["results"]:
+        r["value"] = "999"                                     # all values wrong: alignment must not move
+    res = _score(gt, pred)
+    assert res["summary"]["n_matched"] == res["summary"]["n_gt"]
+    assert all(r["value_status"] == "wrong" for r in res["records"] if r["kind"] == "matched")
+
+
+def test_missing_and_fabricated_fields_are_critical():
+    gt, pred, i, p = _find("L1", lambda r: r["unit"] and r["reference_range"] and r["value_kind"] == "numeric")
+    p["value"], p["unit"], p["reference_range"] = None, None, None
+    rec = _rec(_score(gt, pred), gt["results"][i]["row_id"])
+    assert set(rec["critical"]) == {"value_missing", "unit_missing", "range_missing"}
+    gt, pred, i, p = _find("L1", lambda r: r["reference_range"] is None and r["value_kind"] == "numeric")
+    p["reference_range"] = "40.0 - 75.0"
+    assert "range_fabricated" in _rec(_score(gt, pred), gt["results"][i]["row_id"])["critical"]
+
+
+def test_document_full_fidelity_requires_metadata_notes_and_schema():
+    gt = _gt()
+    pred = _perfect(gt)
+    assert _score(gt, pred)["summary"]["document_full_fidelity"]
+    bad = copy.deepcopy(pred)
+    bad["document"]["lab_name"] = "Wrong Lab"
+    assert not _score(gt, bad)["summary"]["document_full_fidelity"]
+    bad = copy.deepcopy(pred)
+    bad["notes"] = [*pred["notes"], "invented note"]
+    assert not _score(gt, bad)["summary"]["document_full_fidelity"]
+    s = score_document(gt, pred, schema_valid=False)["summary"]
+    assert s["all_rows_correct"] and not s["document_full_fidelity"]
+
+
+def test_ambiguous_dates_are_not_equivalent():
+    gt, pred = None, None
+    for idx in range(1, 60):
+        g = _gt("L3", idx)                                      # US layout: MM/DD/YYYY
+        d = g["document"]["collection_date_iso"]
+        if int(d[8:10]) <= 12 and d[5:7] != d[8:10]:
+            gt = g
+            break
+    assert gt is not None
+    pred = _perfect(gt)
+    y, m, d = gt["document"]["collection_date_iso"].split("-")
+    pred["document"]["collection_date"] = f"{d}/{m}/{y}"        # day/month swapped: ambiguous
+    assert _score(gt, pred)["summary"]["document_fields"]["collection_date"] == "wrong"
+
+
+def test_range_with_trailing_unit_is_equivalent_not_critical():
+    gt, pred, i, p = _find("L1", lambda r: r["ref_low"] and r["ref_high"] and r["unit"])
+    p["reference_range"] = f"{p['reference_range']} {p['unit']}"
+    rec = _rec(_score(gt, pred), gt["results"][i]["row_id"])
+    assert rec["range_status"] == "equivalent" and rec["critical"] == []
+    assert nz.parse_range("< 200 mg/dL") == nz.parse_range("<200")
+
+
+def test_trivial_coincidence_is_not_misattribution():
+    gt, pred, i, p = _find("L1", lambda r: r["value_kind"] == "numeric" and r["value"] not in ("0", "1")
+                           and not r["comparator"])
+    p["value"] = "1"
+    rec = _rec(_score(gt, pred), gt["results"][i]["row_id"])
+    assert rec["value_error"] != "from_other_row" and rec["critical"] == ["value_wrong"]
+
+
+def test_panel_level_inconsistency_is_matched_to_the_anomaly():
+    for idx in range(1, 60):
+        gt = _gt("L1", idx, "anomalous")
+        an = next((a for a in gt["anomalies"] if a["catalog_key"] == "NEUT_PCT"), None)
+        if an:
+            break
+    assert an is not None
+    pred = _perfect(gt)
+    panel = next(r["panel"] for r in gt["results"] if r["row_id"] == an["row_id"])
+    pred["inconsistencies"] = [{"analyte": panel, "description": "percentages do not sum to 100%"}]
+    s = _score(gt, pred)["summary"]
+    assert s["anomalies"]["flagged"] >= 1 and s["inconsistencies"]["n_false_alarms"] == 0
+
+
+def test_dropping_a_field_with_null_counterfactual_is_not_a_correction():
+    for idx in range(1, 80):
+        gt = _gt("L1", idx, "anomalous")
+        an = next((a for a in gt["anomalies"] if a["type"] == "decimal_misplacement"
+                   and "flag" in a["fields"] and a["fields"]["flag"]["counterfactual"] is None), None)
+        if an:
+            break
+    assert an is not None
+    pred = _perfect(gt)
+    row = next(r for r in pred["results"] if r["analyte"] == next(
+        g["analyte"] for g in gt["results"] if g["row_id"] == an["row_id"]))
+    row["flag"] = None                                          # value kept, flag omitted
+    outcome = _score(gt, pred)["anomaly_outcomes"][[a["anomaly_id"] for a in gt["anomalies"]].index(an["anomaly_id"])]
+    assert outcome["transcription"] == "other_error"
