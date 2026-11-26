@@ -25,7 +25,7 @@ before acting; "verified" means reproduced locally.
 ## Not changed (by decision or pending)
 - R2-1 B-OCR and C missing: next step after the OCR pre-test (owner decision, batch 1).
 - R2-12 clinical review and eGFR `>=60`: queued for labsynth v0.3 (no clinician available now).
-- R1-3 / R2 git identity: owner decision before publication.
+- R1-3 / R2 git identity: settled by the owner; author, committer and tagger e-mail rewritten in the local history (2026-11-26).
 - R2 Linux test (WSL2 Ubuntu 22.04, RTX 4050 visible): `uv sync --frozen`, ruff and all tests pass;
   `synth-verify` rebuilds the dataset with 0 strict mismatches (PDF and GT byte-identical to Windows) and 150
   raster warnings (PNG/JPEG differ across OS, confirming that rasters must be versioned); runtime download
