@@ -45,9 +45,8 @@ run directories dated 20261125T14*Z).
 3. True cold-disk load time is not measured (model files may be in the OS cache).
 4. labsynth v0.1 was removed from the main branch (kept at tag `labsynth-v0.1`). Its blobs remain in the
    local git history; the published history will be squashed or rebuilt at publication time.
-5. Git history was rebuilt locally (2026-11-25) into two clean commits before any publication.
-   Still open: commits are authored with the owner's git identity (institutional e-mail); decide the
-   public author identity before publishing.
+5. Git history was rebuilt locally before any publication (2026-11-25: references to an unrelated
+   project removed; 2026-11-26: author/committer/tagger e-mail set to the owner's chosen public address).
 6. A Linux runtime config exists but has not been tested by the maintainers.
 7. Prompt v0.3 narrows "inconsistencies" (false alarms reduced on dev); further prompt iteration is a
    dev-phase decision before freezing.
