@@ -19,7 +19,9 @@ Validity safeguards enforced here:
 from __future__ import annotations
 
 import json
+import os
 import subprocess
+import sys
 import time
 import uuid
 from datetime import UTC, datetime
@@ -29,7 +31,7 @@ import pypdfium2 as pdfium
 
 from .envinfo import redact_home, snapshot
 from .fetch import model_path, runtime_dir, server_executable, sha256, verify_runtime
-from .runtime.llamacpp import GpuSampler, LlamaServer, ServerConfig, image_part
+from .runtime.llamacpp import GpuSampler, LlamaServer, ServerConfig, TreeRssSampler, image_part
 from .scoring.cli import load_schema, score_run
 
 OUT_BY_SPLIT = {"dev": "dev", "holdout": "official", "external": "external"}
@@ -177,6 +179,9 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
     if split == "holdout":
         if not allow_holdout:
             raise SystemExit("refusing to run on holdout without --allow-holdout (see PROTOCOL section 5)")
+        if docs or limit or renditions or repeats != 1:
+            raise SystemExit("holdout runs are complete runs only: --docs, --limit, --renditions and --repeats "
+                             "are not allowed (see PROTOCOL section 5)")
         freeze = _freeze_check()
     selected = [d for d in manifest["documents"] if d["split"] == split and (not docs or d["doc_id"] in docs)]
     if docs and len(selected) != len(set(docs)):
@@ -244,6 +249,11 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                  "runtime_dir_bytes": _dir_bytes(rdir)},
     }
     measurements["disk"]["deployment_bytes"] = sum(measurements["disk"].values())
+    # Reported separately: the harness's Python environment (needed by in-process OCR pipelines) and the
+    # total download of the pinned artefacts used by this run.
+    measurements["disk"]["python_env_bytes"] = _dir_bytes(Path(sys.prefix))
+    measurements["download_bytes"] = measurements["disk"]["model_files_bytes"] + sum(
+        a.get("bytes") or 0 for a in rcfg.get("assets", []))
     n_req = 0
     done: set[tuple[str, str]] = set()
 
@@ -259,6 +269,7 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
 
     try:
         with LlamaServer(scfg, run_dir / "llama-server.log", gpu) as srv:
+            pipeline_rss = TreeRssSampler([os.getpid(), srv.proc.pid]).start()
             measurements |= {"load_time_s": srv.load_time_s,
                              "vram_peak_mib_during_load": gpu.peak_between(t_start, time.perf_counter())}
             for i, (doc_id, rendition) in enumerate(jobs, start=1):
@@ -314,6 +325,8 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                 if isinstance(ctrl_out, dict) else None,
                 "raw_output": ctrl["raw_output"]}
             measurements["server_rss_peak_bytes"] = max((v for _, v in srv.rss.samples), default=None)
+            pipeline_rss.stop()
+            measurements["pipeline_rss_peak_bytes"] = max((v for _, v in pipeline_rss.samples), default=None)
     except Exception as e:  # server crash: remaining jobs are written as not_run, then re-raised
         measurements["failure"] = repr(e)
         for doc_id, rendition in jobs:

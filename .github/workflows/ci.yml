@@ -1,0 +1,15 @@
+# Runs on every push / pull request once the repository is published. No GPU, no model download:
+# lint, unit tests (scorer validation with injected errors, generator, runner safeguards, report) and a
+# full dataset rebuild compared with the committed manifest (PDF/GT byte-identical; raster diffs are warnings).
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests experiments
+      - run: uv run pytest
+      - run: uv run omai synth-verify --config datasets/labsynth/v0.2/config.json

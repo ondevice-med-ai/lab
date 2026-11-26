@@ -57,7 +57,7 @@ def test_perfect_prediction_is_perfect():
     gt = _gt()
     res = _score(gt, _perfect(gt))
     s = res["summary"]
-    assert s["n_matched"] == s["n_gt"] == s["n_record_correct"] == s["n_record_exact"]
+    assert s["n_matched"] == s["n_gt"] == s["n_record_correct"] == s["n_record_core_exact"]
     assert s["n_hallucinated"] == s["n_duplicate"] == s["n_omitted"] == 0
     assert all(v == 0 for v in s["critical"].values())
     assert s["all_rows_correct"] and s["document_full_fidelity"]
@@ -70,7 +70,7 @@ def test_perfect_prediction_all_layouts(layout):
         for kind in ("coherent", "anomalous"):
             gt = _gt(layout, idx, kind)
             s = _score(gt, _perfect(gt))["summary"]
-            assert s["n_record_exact"] == s["n_gt"], (layout, idx, kind)
+            assert s["n_record_core_exact"] == s["n_gt"], (layout, idx, kind)
 
 
 def test_decimal_shift_is_critical_value_error():
@@ -158,7 +158,7 @@ def test_duplicate_names_resolved_by_panel_and_value():
     assert any(names.count(n) > 1 for n in names), "urinalysis must share names with serum/CBC rows"
     pred["results"].reverse()     # order must not matter
     s = _score(gt, pred)["summary"]
-    assert s["n_record_exact"] == s["n_gt"]
+    assert s["n_record_core_exact"] == s["n_gt"]
 
 
 def test_flag_notation_equivalence_and_missed_flag():
@@ -174,7 +174,7 @@ def test_alias_name_is_matched_but_not_exact():
     gt, pred, i, p = _find("L1", lambda r: r["catalog_key"] == "HGB")
     p["analyte"] = "Hb"
     rec = _rec(_score(gt, pred), gt["results"][i]["row_id"])
-    assert rec["match_tier"] == "alias" and rec["record_correct"] and not rec["record_exact"]
+    assert rec["match_tier"] == "alias" and rec["record_correct"] and not rec["record_core_exact"]
 
 
 def test_dates_normalised():
@@ -213,7 +213,7 @@ def _anomalous(layout="L1", idx=1):
 def test_faithful_transcription_of_anomalies_is_correct_and_not_flagged():
     gt = _anomalous()
     s = _score(gt, _perfect(gt))["summary"]
-    assert s["n_record_exact"] == s["n_gt"]                 # printed implausible values ARE the truth
+    assert s["n_record_core_exact"] == s["n_gt"]                 # printed implausible values ARE the truth
     a = s["anomalies"]
     assert a["n"] == len(gt["anomalies"]) == a["faithful"] and a["flagged"] == 0 and a["corrected"] == 0
 
@@ -256,7 +256,7 @@ def test_faithful_and_flagged_is_the_ideal_outcome_and_false_alarms_are_counted(
         {"analyte": "Lipase", "description": "not on the report"}]
     s = _score(gt, pred)["summary"]
     assert s["anomalies"]["faithful_and_flagged"] == 1 and s["anomalies"]["corrected_silently"] == 0
-    assert s["inconsistencies"] == {"n_items": 2, "n_items_on_anomalies": 1, "n_false_alarms": 1}
+    assert s["inconsistencies"]["n_items_specific"] == 1 and s["inconsistencies"]["n_false_alarms"] == 1
     coherent = _gt("L3", 2)
     pc = _perfect(coherent)
     pc["inconsistencies"] = [{"analyte": coherent["results"][0]["analyte"], "description": "?"}]
@@ -391,7 +391,9 @@ def test_panel_level_inconsistency_is_matched_to_the_anomaly():
     panel = next(r["panel"] for r in gt["results"] if r["row_id"] == an["row_id"])
     pred["inconsistencies"] = [{"analyte": panel, "description": "percentages do not sum to 100%"}]
     s = _score(gt, pred)["summary"]
-    assert s["anomalies"]["flagged"] >= 1 and s["inconsistencies"]["n_false_alarms"] == 0
+    # A panel-level mention is reported as such, never as specific detection.
+    assert s["anomalies"]["flagged"] == 0 and s["anomalies"]["flagged_panel_only"] == 1
+    assert s["inconsistencies"]["n_items_panel"] == 1 and s["inconsistencies"]["n_false_alarms"] == 0
 
 
 def test_dropping_a_field_with_null_counterfactual_is_not_a_correction():
@@ -408,3 +410,45 @@ def test_dropping_a_field_with_null_counterfactual_is_not_a_correction():
     row["flag"] = None                                          # value kept, flag omitted
     outcome = _score(gt, pred)["anomaly_outcomes"][[a["anomaly_id"] for a in gt["anomalies"]].index(an["anomaly_id"])]
     assert outcome["transcription"] == "other_error"
+
+
+# --------------------------------------------------------------------------- second review round (scorer 0.4)
+def test_inclusive_and_exclusive_bounds_differ():
+    assert nz.parse_range(">60") != nz.parse_range(">=60")
+    assert nz.parse_range("<200") != nz.parse_range("<=200")
+    assert nz.parse_range("(>60)") == nz.parse_range("> 60")
+    gt, pred, i, p = _find("L1", lambda r: r["catalog_key"] == "EGFR")
+    p["reference_range"] = p["reference_range"].replace(">", ">=")
+    rec = _rec(_score(gt, pred), gt["results"][i]["row_id"])
+    assert rec["range_status"] == "wrong" and "range_wrong" in rec["critical"]
+
+
+def test_core_exact_vs_row_exact():
+    gt = _gt()
+    pred = _perfect(gt)
+    pred["results"][0]["panel"] = "Wrong Panel"
+    pred["results"][1]["comment"] = "invented comment"
+    s = _score(gt, pred)["summary"]
+    assert s["n_record_core_exact"] == s["n_gt"]
+    assert s["n_record_row_exact"] == s["n_gt"] - 2
+
+
+def test_generic_panel_items_do_not_count_as_specific_detection():
+    gt = _anomalous("L1", 1)
+    pred = _perfect(gt)
+    pred["inconsistencies"] = [{"analyte": p, "description": "unspecified issue"}
+                               for p in sorted({r["panel"] for r in gt["results"]})]
+    s = _score(gt, pred)["summary"]
+    assert s["anomalies"]["flagged"] == 0
+    assert s["anomalies"]["flagged_panel_only"] <= len(pred["inconsistencies"])   # one item, one anomaly
+
+
+def test_one_item_flags_at_most_one_anomaly_and_duplicates_are_redundant():
+    gt = _anomalous("L1", 1)
+    pred = _perfect(gt)
+    rows = {r["row_id"]: r for r in gt["results"]}
+    target = rows[gt["anomalies"][0]["row_id"]]["analyte"]
+    pred["inconsistencies"] = [{"analyte": target, "description": "a"}, {"analyte": target, "description": "b"}]
+    s = _score(gt, pred)["summary"]
+    assert s["anomalies"]["flagged"] == 1
+    assert s["inconsistencies"]["n_items_redundant"] == 1 and s["inconsistencies"]["n_false_alarms"] == 0

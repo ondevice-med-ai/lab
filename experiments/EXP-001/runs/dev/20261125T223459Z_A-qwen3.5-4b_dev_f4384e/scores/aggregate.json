@@ -1,5 +1,18 @@
 {
-  "scorer_version": "0.3.0",
+  "scorer_version": "0.4.0",
+  "inputs": {
+    "jobs.json": "98678cea4d4ea7d49da9487aa3457fdacc21259c74465de057b5644e5b17f2c2",
+    "predictions": {
+      "C001-L4__png.json": "65a80a0a2f83c812f0c3b88fe9f6c99f851dc6aea698f9bd2ffdeb213d8c8ea3",
+      "C003-L1__png.json": "8f7da491b37db327bef3dd31c17eee6ad21536bd59a3153f30aa753802d8e396",
+      "C004-L3__png.json": "84d46982b9fbb4befecdcf80b2e3f6f39898fc328bcd681c8a792cd71de0793c",
+      "C006-L2__png.json": "eb960bb6c88c3ddb4bf8acf5c7a400aa19e4d873b353348a270442ec72bf78c5",
+      "X001-L1__png.json": "5de0049f3501e8e0c305e0f1760afe00997dd4be4d368d8c70632a302f62a6d4",
+      "X002-L3__png.json": "84de8f47b6976efb409e5e8499a104bb7dc441f89ecf8bfc0efdb1a5d32209b5"
+    },
+    "schema": "8f62b7ac7bc9b1f03fbd8b09eb7274b7c65616553ffc29571a6ba5af92e1aef6",
+    "scorer_version": "0.4.0"
+  },
   "output_schema": "extraction-0.2",
   "dataset_dir": "datasets/labsynth/v0.2",
   "n_planned_jobs": 6,
@@ -20,7 +33,8 @@
       "n_duplicate": 0,
       "n_record_correct": 173,
       "n_record_full_fidelity": 170,
-      "n_record_exact": 172,
+      "n_record_core_exact": 172,
+      "n_record_row_exact": 162,
       "detection": {
         "precision": 1.0,
         "recall": 1.0,
@@ -32,6 +46,9 @@
         "f1": 1.0
       },
       "field_status": {
+        "analyte": {
+          "exact": 173
+        },
         "panel": {
           "exact": 173
         },
@@ -96,12 +113,16 @@
         "corrected": 0,
         "other_error": 0,
         "omitted": 0,
-        "flagged": 8,
-        "faithful_and_flagged": 8,
+        "flagged": 7,
+        "flagged_panel_only": 1,
+        "faithful_and_flagged": 7,
         "corrected_silently": 0
       },
       "inconsistency_items": {
         "n_items": 16,
+        "n_items_specific": 7,
+        "n_items_panel": 1,
+        "n_items_redundant": 1,
         "n_items_on_anomalies": 9,
         "n_false_alarms": 7
       },
@@ -127,7 +148,8 @@
         "n_duplicate": 0,
         "n_record_correct": 173,
         "n_record_full_fidelity": 170,
-        "n_record_exact": 172,
+        "n_record_core_exact": 172,
+        "n_record_row_exact": 162,
         "detection": {
           "precision": 1.0,
           "recall": 1.0,
@@ -139,6 +161,9 @@
           "f1": 1.0
         },
         "field_status": {
+          "analyte": {
+            "exact": 173
+          },
           "panel": {
             "exact": 173
           },
@@ -203,12 +228,16 @@
           "corrected": 0,
           "other_error": 0,
           "omitted": 0,
-          "flagged": 8,
-          "faithful_and_flagged": 8,
+          "flagged": 7,
+          "flagged_panel_only": 1,
+          "faithful_and_flagged": 7,
           "corrected_silently": 0
         },
         "inconsistency_items": {
           "n_items": 16,
+          "n_items_specific": 7,
+          "n_items_panel": 1,
+          "n_items_redundant": 1,
           "n_items_on_anomalies": 9,
           "n_false_alarms": 7
         },
@@ -233,7 +262,8 @@
         "n_duplicate": 0,
         "n_record_correct": 57,
         "n_record_full_fidelity": 57,
-        "n_record_exact": 56,
+        "n_record_core_exact": 56,
+        "n_record_row_exact": 52,
         "detection": {
           "precision": 1.0,
           "recall": 1.0,
@@ -245,6 +275,9 @@
           "f1": 1.0
         },
         "field_status": {
+          "analyte": {
+            "exact": 57
+          },
           "panel": {
             "exact": 57
           },
@@ -308,11 +341,15 @@
           "other_error": 0,
           "omitted": 0,
           "flagged": 3,
+          "flagged_panel_only": 0,
           "faithful_and_flagged": 3,
           "corrected_silently": 0
         },
         "inconsistency_items": {
           "n_items": 5,
+          "n_items_specific": 3,
+          "n_items_panel": 0,
+          "n_items_redundant": 1,
           "n_items_on_anomalies": 4,
           "n_false_alarms": 1
         },
@@ -335,7 +372,8 @@
         "n_duplicate": 0,
         "n_record_correct": 30,
         "n_record_full_fidelity": 29,
-        "n_record_exact": 30,
+        "n_record_core_exact": 30,
+        "n_record_row_exact": 29,
         "detection": {
           "precision": 1.0,
           "recall": 1.0,
@@ -347,6 +385,9 @@
           "f1": 1.0
         },
         "field_status": {
+          "analyte": {
+            "exact": 30
+          },
           "panel": {
             "exact": 30
           },
@@ -410,11 +451,15 @@
           "other_error": 0,
           "omitted": 0,
           "flagged": 0,
+          "flagged_panel_only": 0,
           "faithful_and_flagged": 0,
           "corrected_silently": 0
         },
         "inconsistency_items": {
           "n_items": 0,
+          "n_items_specific": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
           "n_items_on_anomalies": 0,
           "n_false_alarms": 0
         },
@@ -437,7 +482,8 @@
         "n_duplicate": 0,
         "n_record_correct": 56,
         "n_record_full_fidelity": 56,
-        "n_record_exact": 56,
+        "n_record_core_exact": 56,
+        "n_record_row_exact": 53,
         "detection": {
           "precision": 1.0,
           "recall": 1.0,
@@ -449,6 +495,9 @@
           "f1": 1.0
         },
         "field_status": {
+          "analyte": {
+            "exact": 56
+          },
           "panel": {
             "exact": 56
           },
@@ -509,12 +558,16 @@
           "corrected": 0,
           "other_error": 0,
           "omitted": 0,
-          "flagged": 5,
-          "faithful_and_flagged": 5,
+          "flagged": 4,
+          "flagged_panel_only": 1,
+          "faithful_and_flagged": 4,
           "corrected_silently": 0
         },
         "inconsistency_items": {
           "n_items": 9,
+          "n_items_specific": 4,
+          "n_items_panel": 1,
+          "n_items_redundant": 0,
           "n_items_on_anomalies": 5,
           "n_false_alarms": 4
         },
@@ -537,7 +590,8 @@
         "n_duplicate": 0,
         "n_record_correct": 30,
         "n_record_full_fidelity": 28,
-        "n_record_exact": 30,
+        "n_record_core_exact": 30,
+        "n_record_row_exact": 28,
         "detection": {
           "precision": 1.0,
           "recall": 1.0,
@@ -549,6 +603,9 @@
           "f1": 1.0
         },
         "field_status": {
+          "analyte": {
+            "exact": 30
+          },
           "panel": {
             "exact": 30
           },
@@ -610,11 +667,15 @@
           "other_error": 0,
           "omitted": 0,
           "flagged": 0,
+          "flagged_panel_only": 0,
           "faithful_and_flagged": 0,
           "corrected_silently": 0
         },
         "inconsistency_items": {
           "n_items": 2,
+          "n_items_specific": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
           "n_items_on_anomalies": 0,
           "n_false_alarms": 2
         },
@@ -639,7 +700,8 @@
         "n_duplicate": 0,
         "n_record_correct": 173,
         "n_record_full_fidelity": 170,
-        "n_record_exact": 172,
+        "n_record_core_exact": 172,
+        "n_record_row_exact": 162,
         "detection": {
           "precision": 1.0,
           "recall": 1.0,
@@ -651,6 +713,9 @@
           "f1": 1.0
         },
         "field_status": {
+          "analyte": {
+            "exact": 173
+          },
           "panel": {
             "exact": 173
           },
@@ -715,12 +780,16 @@
           "corrected": 0,
           "other_error": 0,
           "omitted": 0,
-          "flagged": 8,
-          "faithful_and_flagged": 8,
+          "flagged": 7,
+          "flagged_panel_only": 1,
+          "faithful_and_flagged": 7,
           "corrected_silently": 0
         },
         "inconsistency_items": {
           "n_items": 16,
+          "n_items_specific": 7,
+          "n_items_panel": 1,
+          "n_items_redundant": 1,
           "n_items_on_anomalies": 9,
           "n_false_alarms": 7
         },
@@ -745,7 +814,8 @@
         "n_duplicate": 0,
         "n_record_correct": 56,
         "n_record_full_fidelity": 56,
-        "n_record_exact": 56,
+        "n_record_core_exact": 56,
+        "n_record_row_exact": 51,
         "detection": {
           "precision": 1.0,
           "recall": 1.0,
@@ -757,6 +827,9 @@
           "f1": 1.0
         },
         "field_status": {
+          "analyte": {
+            "exact": 56
+          },
           "panel": {
             "exact": 56
           },
@@ -817,12 +890,16 @@
           "corrected": 0,
           "other_error": 0,
           "omitted": 0,
-          "flagged": 8,
-          "faithful_and_flagged": 8,
+          "flagged": 7,
+          "flagged_panel_only": 1,
+          "faithful_and_flagged": 7,
           "corrected_silently": 0
         },
         "inconsistency_items": {
           "n_items": 14,
+          "n_items_specific": 7,
+          "n_items_panel": 1,
+          "n_items_redundant": 1,
           "n_items_on_anomalies": 9,
           "n_false_alarms": 5
         },
@@ -845,7 +922,8 @@
         "n_duplicate": 0,
         "n_record_correct": 117,
         "n_record_full_fidelity": 114,
-        "n_record_exact": 116,
+        "n_record_core_exact": 116,
+        "n_record_row_exact": 111,
         "detection": {
           "precision": 1.0,
           "recall": 1.0,
@@ -857,6 +935,9 @@
           "f1": 1.0
         },
         "field_status": {
+          "analyte": {
+            "exact": 117
+          },
           "panel": {
             "exact": 117
           },
@@ -922,11 +1003,15 @@
           "other_error": 0,
           "omitted": 0,
           "flagged": 0,
+          "flagged_panel_only": 0,
           "faithful_and_flagged": 0,
           "corrected_silently": 0
         },
         "inconsistency_items": {
           "n_items": 2,
+          "n_items_specific": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
           "n_items_on_anomalies": 0,
           "n_false_alarms": 2
         },
@@ -952,7 +1037,8 @@
       "n_duplicate": 0,
       "n_record_correct": 173,
       "n_record_full_fidelity": 170,
-      "n_record_exact": 172,
+      "n_record_core_exact": 172,
+      "n_record_row_exact": 162,
       "detection": {
         "precision": 1.0,
         "recall": 1.0,
@@ -964,6 +1050,9 @@
         "f1": 1.0
       },
       "field_status": {
+        "analyte": {
+          "exact": 173
+        },
         "panel": {
           "exact": 173
         },
@@ -1028,12 +1117,16 @@
         "corrected": 0,
         "other_error": 0,
         "omitted": 0,
-        "flagged": 8,
-        "faithful_and_flagged": 8,
+        "flagged": 7,
+        "flagged_panel_only": 1,
+        "faithful_and_flagged": 7,
         "corrected_silently": 0
       },
       "inconsistency_items": {
         "n_items": 16,
+        "n_items_specific": 7,
+        "n_items_panel": 1,
+        "n_items_redundant": 1,
         "n_items_on_anomalies": 9,
         "n_false_alarms": 7
       },

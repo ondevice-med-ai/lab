@@ -22,7 +22,8 @@ Four pipeline families are compared on identical synthetic documents:
 
 Protocol: [`experiments/EXP-001/PROTOCOL.md`](experiments/EXP-001/PROTOCOL.md) - Runbook: [`experiments/EXP-001/RUNBOOK.md`](experiments/EXP-001/RUNBOOK.md) - Review guide: [`docs/REVIEW_GUIDE.md`](docs/REVIEW_GUIDE.md) -
 Status: labsynth v0.2 built (cited reference intervals, formula-coherent derived analytes,
-labelled anomaly subset), scorer 0.2 validated with injected errors, pipeline-A feasibility smokes done;
+labelled anomaly subset), scorer 0.4 validated with injected and adversarial errors, runner with job ledger,
+pipelines A and B-textlayer runnable; B-OCR and C in development (batch 1 = A + B-textlayer + B-OCR + C);
 official runs not started. See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
 
 ## Repository map
@@ -48,7 +49,7 @@ Requirements: Windows/Linux/macOS, [uv](https://docs.astral.sh/uv/), Python 3.12
 Model runtimes are only needed for inference (see `experiments/EXP-001/configs/`).
 
 ```bash
-uv sync                                   # core dependencies only
+uv sync --frozen                          # core dependencies, exactly as locked
 uv run pytest                             # generator + scorer validation
 uv run omai synth-verify --config datasets/labsynth/v0.2/config.json   # dataset rebuilds bit-identically
 uv run omai score <run_dir> --dataset datasets/labsynth/v0.2           # (re)score raw predictions

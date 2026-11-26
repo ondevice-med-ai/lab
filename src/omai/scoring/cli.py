@@ -22,6 +22,7 @@ Derived outputs (regenerable, never edited by hand):
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from importlib import resources
@@ -32,7 +33,7 @@ import jsonschema
 from ..envinfo import redact_home
 from .score import aggregate, score_document
 
-SCORER_VERSION = "0.3.0"
+SCORER_VERSION = "0.4.0"
 DEFAULT_SCHEMA = "extraction-0.2"
 BOOTSTRAP_B = 2000
 BOOTSTRAP_SEED = 20261126
@@ -94,6 +95,16 @@ def cluster_bootstrap(summaries: list[dict], num: str, den: str, b: int = BOOTST
             "n_clusters": len(ids), "resamples": b, "seed": BOOTSTRAP_SEED}
 
 
+def scored_inputs(run_dir: Path, schema_name: str) -> dict:
+    """sha256 of everything a score depends on, so that a report can refuse stale scores."""
+    def h(p: Path) -> str | None:
+        return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
+    schema_text = resources.files("omai.schemas").joinpath(f"{schema_name}.schema.json").read_bytes()
+    return {"jobs.json": h(run_dir / "jobs.json"),
+            "predictions": {f.name: h(f) for f in sorted((run_dir / "predictions").glob("*.json"))},
+            "schema": hashlib.sha256(schema_text).hexdigest(), "scorer_version": SCORER_VERSION}
+
+
 def score_run(run_dir: Path, dataset_dir: Path) -> dict:
     run_file = run_dir / "run.json"
     run_meta = json.loads(run_file.read_text(encoding="utf-8")) if run_file.exists() else {}
@@ -117,6 +128,7 @@ def score_run(run_dir: Path, dataset_dir: Path) -> dict:
 
     out = {
         "scorer_version": SCORER_VERSION,
+        "inputs": scored_inputs(run_dir, schema_name),
         "output_schema": schema_name,
         "dataset_dir": redact_home(dataset_dir.as_posix()),
         "n_planned_jobs": len(summaries),

@@ -127,6 +127,10 @@ def verify_runtime(target: Path) -> dict:
     bad = [rel for rel, digest in files.items() if not (target / rel).exists() or sha256(target / rel) != digest]
     if bad:
         raise SystemExit(f"runtime files modified or missing: {bad[:5]}")
+    present = {f.relative_to(target).as_posix() for f in target.rglob("*") if f.is_file()} - {RUNTIME_MANIFEST}
+    extra = sorted(present - set(files))
+    if extra:
+        raise SystemExit(f"unexpected files in the runtime directory (not in the verified archives): {extra[:5]}")
     return {"n_files_verified": len(files), "manifest_sha256": sha256(mf)}
 
 

@@ -1,6 +1,7 @@
 # Review guide (state on 2026-11-26, before any official run)
 
-First review round and responses: `docs/review/2026-11-26_response-to-reviews.md`.
+Review rounds and responses: `docs/review/2026-11-26_response-to-reviews.md`,
+`docs/review/2026-11-26_response-to-reviews-round-2.md`.
 
 Suggested order, with what to check and how to verify it yourself.
 

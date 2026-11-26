@@ -35,6 +35,11 @@ NOTES = (
     "name is ambiguous (scorer 0.3). Full fidelity also requires analyte name, panel and comment.",
     "Intervals: 95% cluster bootstrap over contents.",
     "Layout table uses the lenient view.",
+    "Headline columns reconcile: correct + incorrect + omitted + rows_in_failed_jobs = gt_rows; error counts are "
+    "from scored (status ok, schema-valid) jobs only.",
+    "Core exact = identical name, value, unit, range, flag; row exact adds panel and comment.",
+    "Anomaly detection: flagged = the item names the anomalous row or its formula inputs (specific, one item per "
+    "anomaly); flagged_panel_only = only the panel was named.",
 )
 HEADLINE_KINDS = ("coherent", "external")
 
@@ -62,14 +67,30 @@ def _fmt(v) -> str:
 
 
 # --------------------------------------------------------------------------- loading
+def _check_fresh(run_dir: Path, agg: dict) -> bool | None:
+    """True if the scores were computed from the current ledger, predictions and schema version; None for
+    legacy scores without recorded inputs. Stale scores are refused (re-run ``omai score``)."""
+    recorded = agg.get("inputs")
+    if recorded is None:
+        return None
+    from .scoring.cli import scored_inputs
+    current = scored_inputs(run_dir, agg.get("output_schema", "extraction-0.1"))
+    if current != recorded:
+        raise SystemExit(f"stale scores in {run_dir}: predictions, ledger, schema or scorer changed since "
+                         f"scoring; run: uv run omai score {run_dir} --dataset <dataset>")
+    return True
+
+
 def load_run(run_dir: Path) -> dict:
     run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     agg = json.loads((run_dir / "scores" / "aggregate.json").read_text(encoding="utf-8"))
+    fresh = _check_fresh(run_dir, agg)
     preds = sorted((run_dir / "predictions").glob("*.json"))
-    inputs = [run_dir / "run.json", run_dir / "scores" / "aggregate.json", run_dir / "scores" / "documents.jsonl",
-              *preds]
+    inputs = [run_dir / "run.json", run_dir / "jobs.json", run_dir / "scores" / "aggregate.json",
+              run_dir / "scores" / "documents.jsonl", run_dir / "scores" / "records.jsonl",
+              run_dir / "scores" / "anomalies.jsonl", *preds]
     return {"dir": run_dir, "run": run, "agg": agg, "docs": _jsonl(run_dir / "scores" / "documents.jsonl"),
-            "preds": [json.loads(p.read_text(encoding="utf-8")) for p in preds],
+            "preds": [json.loads(p.read_text(encoding="utf-8")) for p in preds], "scores_verified": fresh,
             "inputs": [p for p in inputs if p.exists()]}
 
 
@@ -88,35 +109,57 @@ def _ok(doc: dict) -> bool:
     return doc["status"] == "ok" and doc["schema_valid"]
 
 
-def _strict(doc: dict, key: str) -> int:
-    """Strict end-to-end: a failed, missing or schema-invalid job contributes no correct rows."""
-    return doc[key] if _ok(doc) else 0
+def _get(doc: dict, *keys: str) -> int:
+    """First present key (scorer 0.4 names first, then legacy names)."""
+    return next((doc[k] for k in keys if k in doc), 0)
+
+
+def _r3(x: float | None) -> float | None:
+    return None if x is None else round(x, 3)
+
+
+def _gib(x: float | None) -> float | None:
+    return None if not x else round(x / 2**30, 2)
+
+
+def _gb(x: float | None) -> float | None:
+    return None if not x else round(x / 1e9, 2)
 
 
 def headline_rows(label: str, r: dict) -> list[dict]:
+    """Strict end-to-end accounting per (split, rendition). Columns reconcile with the GT rows:
+    correct + incorrect + omitted + rows_in_failed_jobs == gt_rows. Error counts come from scored jobs only."""
     docs = [d for d in r["docs"] if d.get("content_kind", "coherent") in HEADLINE_KINDS]
     unc = (r["agg"].get("uncertainty") or {}).get("by_rendition") or {}
     blank = (r["run"].get("measurements") or {}).get("blank_control") or {}
     crit_keys = sorted({k for d in docs for k in d["critical"]})
     rows = []
-    for rend in sorted({d.get("rendition") for d in docs}):
-        ds = [d for d in docs if d.get("rendition") == rend]
+    for split, rend in sorted({(d.get("split"), d.get("rendition")) for d in docs}, key=str):
+        ds = [d for d in docs if d.get("split") == split and d.get("rendition") == rend]
+        ok = [d for d in ds if _ok(d)]
         n_gt = sum(d["n_gt"] for d in ds)
-        correct = _pct(sum(_strict(d, "n_record_correct") for d in ds), n_gt)
+        n_correct = sum(d["n_record_correct"] for d in ok)
+        n_omitted = sum(d["n_omitted"] for d in ok)
+        failed_rows = sum(d["n_gt"] for d in ds if not _ok(d))
+        correct = _pct(n_correct, n_gt)
         ci = (unc.get(rend) or {}).get("ci95")
-        row = {"configuration": label, "rendition": rend, "jobs": len(ds),
-               "jobs_ok": sum(d["status"] == "ok" for d in ds), "schema_valid": sum(d["schema_valid"] for d in ds),
-               "gt_rows": n_gt, "correct_pct": correct,
-               "correct_pct_ci": f"{correct} [{100 * ci[0]:.1f}-{100 * ci[1]:.1f}]" if (ci and correct is not None)
-               else _fmt(correct),
-               "full_fidelity_pct": _pct(sum(_strict(d, "n_record_full_fidelity") for d in ds), n_gt)
-               if all("n_record_full_fidelity" in d for d in ds) else None,
-               "exact_pct": _pct(sum(_strict(d, "n_record_exact") for d in ds), n_gt),
-               **{f"critical_{k}": sum(d["critical"].get(k, 0) for d in ds if _ok(d)) for k in crit_keys},
-               "omitted": sum(d["n_omitted"] for d in ds), "hallucinated": sum(d["n_hallucinated"] for d in ds),
-               "blank_control_results": blank.get("n_results"),
-               "blank_control_doc_fields_fabricated": blank.get("n_document_fields_fabricated")}
-        rows.append(row)
+        rows.append({
+            "configuration": label, "split": split, "rendition": rend, "jobs": len(ds), "jobs_scored": len(ok),
+            "jobs_failed_or_invalid": len(ds) - len(ok), "gt_rows": n_gt,
+            "correct": n_correct, "incorrect": n_gt - n_correct - n_omitted - failed_rows, "omitted": n_omitted,
+            "rows_in_failed_jobs": failed_rows, "correct_pct": correct,
+            "correct_pct_ci": f"{correct} [{100 * ci[0]:.1f}-{100 * ci[1]:.1f}]" if (ci and correct is not None)
+            else _fmt(correct),
+            "full_fidelity_pct": _pct(sum(d["n_record_full_fidelity"] for d in ok), n_gt)
+            if all("n_record_full_fidelity" in d for d in ds) else None,
+            "core_exact_pct": _pct(sum(_get(d, "n_record_core_exact", "n_record_exact") for d in ok), n_gt),
+            "row_exact_pct": _pct(sum(d["n_record_row_exact"] for d in ok), n_gt)
+            if all("n_record_row_exact" in d for d in ds) else None,
+            **{f"critical_{k}": sum(d["critical"].get(k, 0) for d in ok) for k in crit_keys},
+            "hallucinated": sum(d.get("n_hallucinated", 0) for d in ok),
+            "duplicates": sum(d.get("n_duplicate", 0) for d in ok),
+            "blank_control_results": blank.get("n_results"),
+            "blank_control_doc_fields_fabricated": blank.get("n_document_fields_fabricated")})
     return rows
 
 
@@ -125,10 +168,11 @@ def anomaly_row(label: str, r: dict) -> dict | None:
     coherent = [d for d in r["docs"] if d.get("content_kind", "coherent") == "coherent"]
     if not docs:
         return None
-    a = {k: sum(d["anomalies"][k] for d in docs) for k in docs[0]["anomalies"]}
+    a = {k: sum(d["anomalies"].get(k, 0) for d in docs) for k in docs[0]["anomalies"]}
+    items = {k: sum(d["inconsistencies"].get(k, 0) for d in docs) for k in docs[0]["inconsistencies"]}
     fa = sum(d["inconsistencies"]["n_items"] for d in coherent)
-    return {"configuration": label, **a,
-            "inconsistency_items": sum(d["inconsistencies"]["n_items"] for d in docs + coherent),
+    return {"configuration": label, "split": docs[0].get("split"), **a,
+            **{"items_" + k.removeprefix("n_items_").removeprefix("n_"): v for k, v in items.items()},
             "false_alarms_coherent": fa,
             "false_alarms_per_coherent_doc": round(fa / len(coherent), 2) if coherent else None}
 
@@ -139,11 +183,36 @@ def layout_rows(label: str, r: dict) -> list[dict]:
             for k, v in sorted(by.items())]
 
 
+def detail_row(label: str, r: dict) -> dict:
+    """Reliability details from the strict overall aggregate (already computed by the scorer)."""
+    o = (r["agg"].get("strict_end_to_end") or {}).get("overall") or {}
+    fs = o.get("field_status") or {}
+
+    def rate(field: str) -> float | None:
+        c = fs.get(field) or {}
+        return _pct(sum(v for k, v in c.items() if k in ("exact", "equivalent", "absent_ok")), sum(c.values()))
+
+    det, cor = o.get("detection") or {}, o.get("correct_record") or {}
+    pt = o.get("page_traceability") or {}
+    flags = fs.get("flag") or {}
+    return {"configuration": label,
+            "detection_p": _r3(det.get("precision")), "detection_r": _r3(det.get("recall")),
+            "detection_f1": _r3(det.get("f1")), "correct_p": _r3(cor.get("precision")),
+            "correct_r": _r3(cor.get("recall")), "correct_f1": _r3(cor.get("f1")),
+            "duplicates": o.get("n_duplicate"), "flags_missing": flags.get("missing"),
+            "flags_fabricated": flags.get("fabricated"), "panel_ok_pct": rate("panel"),
+            "comment_ok_pct": rate("comment"), "documents": o.get("n_documents"),
+            "docs_all_rows_correct": o.get("n_documents_all_rows_correct"),
+            "docs_full_fidelity": o.get("n_documents_full_fidelity"),
+            "page_traceability_pct": None if pt.get("accuracy") is None else round(100 * pt["accuracy"], 1),
+            "scores_verified": "yes" if r["scores_verified"] else "legacy"}
+
+
 def cost_row(label: str, r: dict) -> dict:
     m = r["run"].get("measurements") or {}
     ok = [p for p in r["preds"] if p.get("status") == "ok"]
     timed = [p for p in ok if "timing" in p]
-    first = next((p["timing"]["end_to_end_s"] for p in timed if p["timing"].get("first_request_after_load")), None)
+    first_doc = next((p for p in timed if p["timing"].get("first_request_after_load")), None)
     warm = [p for p in timed if not p["timing"].get("first_request_after_load")]
     if timed:
         per_doc = [p["timing"]["end_to_end_s"] for p in warm]
@@ -152,16 +221,22 @@ def cost_row(label: str, r: dict) -> dict:
         reps = [x for p in timed for x in p["timing"].get("warm_repeats_inference_s", [])]
     else:                                              # runs predating the timing block
         per_doc, per_page, prep, reps = [p["wall_s"] for p in ok if "wall_s" in p], [], [], []
+    pages = [pg.get("timings") or {} for p in timed for pg in p.get("pages", [])]
+    tok_s = [t["predicted_per_second"] for t in pages if t.get("predicted_per_second")]
+    out_tok = [t["predicted_n"] for t in pages if t.get("predicted_n")]
     disk = m.get("disk") or {}
-    rss = m.get("server_rss_peak_bytes")
-    return {"configuration": label, "load_time_s": None if m.get("load_time_s") is None else round(m["load_time_s"], 2),
-            "first_request_s": None if first is None else round(first, 2),
+    return {"configuration": label,
+            "load_time_s": None if m.get("load_time_s") is None else round(m["load_time_s"], 2),
+            "first_request_s": None if first_doc is None else round(first_doc["pages"][0]["wall_s"], 2),
+            "first_document_s": None if first_doc is None else round(first_doc["timing"]["end_to_end_s"], 2),
             "median_s_per_document": _med(per_doc), "median_s_per_page": _med(per_page),
             "median_preprocess_s": _med(prep), "median_warm_repeat_s": _med(reps),
+            "median_decode_tok_s": _med(tok_s), "median_output_tokens_per_page": _med(out_tok),
             "vram_peak_mib": m.get("vram_peak_mib_overall"), "vram_delta_mib": m.get("vram_delta_mib_overall"),
-            "rss_peak_gib": None if not rss else round(rss / 2**30, 2),
-            "deployment_gb": None if not disk.get("deployment_bytes") else round(disk["deployment_bytes"] / 1e9, 2),
-            "model_files_gb": None if not disk.get("model_files_bytes") else round(disk["model_files_bytes"] / 1e9, 2)}
+            "server_rss_peak_gib": _gib(m.get("server_rss_peak_bytes")),
+            "pipeline_rss_peak_gib": _gib(m.get("pipeline_rss_peak_bytes")),
+            "deployment_gb": _gb(disk.get("deployment_bytes")), "model_files_gb": _gb(disk.get("model_files_bytes")),
+            "python_env_gb": _gb(disk.get("python_env_bytes")), "download_gb": _gb(m.get("download_bytes"))}
 
 
 # --------------------------------------------------------------------------- figure
@@ -186,7 +261,8 @@ def figure(headline: list[dict], cost: list[dict], colours: dict[str, str], out:
         c, v = colours[row["configuration"]], row["correct_pct"] or 0
         a1.scatter([v], [y], s=60, color=c, zorder=3)
         a1.annotate(row["correct_pct_ci"], (v, y), xytext=(6, 4), textcoords="offset points", color=INK, fontsize=8)
-    a1.set_yticks(ys, [f"{r['configuration']} | {r['rendition']}" for r in headline], color=INK, fontsize=8)
+    a1.set_yticks(ys, [f"{r['configuration']} | {r.get('split')} | {r['rendition']}" for r in headline],
+                  color=INK, fontsize=8)
     a1.set_xlim(0, 108)
     a1.set_xlabel("Result rows correct (% of GT rows, strict, coherent docs) with 95% CI", color=INK2, fontsize=8.5)
     for y, row in zip(ys, headline, strict=True):          # CI bars drawn from the formatted interval
@@ -238,7 +314,9 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str) -> di
     tables = {"headline": [row for lab, r in zip(labels, runs, strict=True) for row in headline_rows(lab, r)],
               "anomalies": [a for lab, r in zip(labels, runs, strict=True) if (a := anomaly_row(lab, r))],
               "layouts": [row for lab, r in zip(labels, runs, strict=True) for row in layout_rows(lab, r)],
+              "details": [detail_row(lab, r) for lab, r in zip(labels, runs, strict=True)],
               "cost": [cost_row(lab, r) for lab, r in zip(labels, runs, strict=True)]}
+    splits = sorted({row["split"] for row in tables["headline"] if row.get("split")})
     # Paths are redacted (repository root -> <repo>, home -> ~) so reports never carry personal paths.
     prov = [{"path": redact_home(p.as_posix()), "sha256": _sha(p)} for r in runs for p in r["inputs"]]
     out.mkdir(parents=True)
@@ -253,8 +331,11 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str) -> di
     figure(tables["headline"], tables["cost"], colours, out / "figure.png", title)
     sections = (("Headline (strict end-to-end, coherent documents)", "headline"),
                 ("Anomaly subset: transcription fidelity vs detection", "anomalies"),
+                ("Reliability details (strict, all documents)", "details"),
                 ("Record-correct rate by layout (lenient)", "layouts"), ("Cost", "cost"))
-    md = [f"# {title}", "", f"> {caveat}", "", "![figure](figure.png)", ""]
+    split_note = (f"**Warning: this report mixes splits {splits}; rows are kept separate by split.**"
+                  if len(splits) > 1 else f"Split: {splits[0] if splits else 'n/a'}.")
+    md = [f"# {title}", "", f"> {caveat}", "", split_note, "", "![figure](figure.png)", ""]
     for heading, key in sections:
         md += [f"## {heading}", "", *_md_table(tables[key]), ""]
     md += ["## Notes", "", *[f"- {n}" for n in NOTES], "", "## Provenance", "",
@@ -270,6 +351,7 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str) -> di
         f"background:{SURFACE}}}table{{border-collapse:collapse;font-size:.8rem;margin-bottom:1rem}}td,th{{border-bottom:"
         f"1px solid {GRID};padding:.25rem .45rem;text-align:right}}td:first-child,th:first-child{{text-align:left}}"
         f".c{{color:{INK2}}}</style><h1>{html.escape(title)}</h1><p class='c'>{html.escape(caveat)}</p>"
+        f"<p>{html.escape(split_note.replace('**', ''))}</p>"
         f"<img alt='Accuracy with confidence intervals and latency per configuration' style='max-width:100%' "
         f"src='data:image/png;base64,{img}'>{body}<h2>Notes</h2><ul class='c'>{notes}</ul>"
         f"<h2>Provenance</h2><ul class='c'>{provs}</ul></html>\n", encoding="utf-8", newline="\n")

@@ -22,5 +22,14 @@ run.json + predictions/*.json   (runner; raw, immutable)
   input file. The same output serves GitHub (md), X (png) and the future static site (html).
 - Runs (raw outputs, small JSON) are committed. Server logs are committed for transparency.
 
+## Revision 2026-11-26
+- Every run has a job ledger (`jobs.json`); scores cover every planned job (missing = failure).
+- The scorer records sha256 of the ledger, predictions, output schema and its version
+  (`aggregate.json` > `inputs`); `omai report` refuses stale scores and marks legacy ones.
+- Cluster-bootstrap 95% intervals by content are computed by the scorer and shown in the headline.
+- Report provenance paths are redacted (no personal paths).
+- One experiment may feed several circumscribed publications (one finding / figure each), all generated
+  by `omai report` from the same run directories; headline rows are never merged across splits.
+
 ## Deferred
-Static site; cross-run statistical summaries (bootstrap CIs by content); dark-mode figures.
+Static site; dark-mode figures.

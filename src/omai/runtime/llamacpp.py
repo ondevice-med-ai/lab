@@ -102,6 +102,37 @@ class RssSampler:
         return max(vals) if vals else None
 
 
+class TreeRssSampler(RssSampler):
+    """Sum of the resident memory of several root processes and all their descendants, sampled together.
+    Used for the whole pipeline (runner process with any in-process OCR + llama-server)."""
+
+    def __init__(self, pids: list[int], interval_s: float = 0.2):
+        self.roots = [psutil.Process(pid) for pid in pids]
+        self.interval_s = interval_s
+        self.samples = []
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+
+    def _run(self) -> None:
+        while not self._stop.is_set():
+            total, seen = 0, set()
+            for root in self.roots:
+                try:
+                    procs = [root, *root.children(recursive=True)]
+                except psutil.Error:
+                    continue
+                for proc in procs:
+                    if proc.pid in seen:
+                        continue
+                    seen.add(proc.pid)
+                    try:
+                        total += proc.memory_info().rss
+                    except psutil.Error:
+                        pass
+            self.samples.append((time.perf_counter(), total))
+            time.sleep(self.interval_s)
+
+
 @dataclass
 class ServerConfig:
     executable: Path

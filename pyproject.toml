@@ -39,7 +39,7 @@ packages = ["src/omai"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --basetemp=.pytest_tmp"
+addopts = "-q"
 
 [tool.ruff]
 line-length = 120

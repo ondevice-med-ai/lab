@@ -1,9 +1,11 @@
 # ADR-0005 - Scoring: alignment, normalisation, error taxonomy
 
-Status: accepted (2026-11-25), revised 2026-11-26 after two independent reviews. Scorer version 0.3.0.
+Status: accepted (2026-11-25), revised twice on 2026-11-26 after two review rounds. Scorer version 0.4.0.
 History: 0.1.0 (initial), 0.2.0 (+ anomaly subset, ADR-0007), 0.3.0 (identity-only alignment, extended
 critical taxonomy, full-fidelity metrics, job ledger, conservative dates, see
-`docs/review/2026-11-26_response-to-reviews.md`).
+`docs/review/2026-11-26_response-to-reviews.md`), 0.4.0 (inclusive/exclusive bounds distinguished,
+core vs row exact, two-level anomaly detection, recorded score inputs; see
+`docs/review/2026-11-26_response-to-reviews-round-2.md`).
 
 ## Alignment (identification) - never uses the fields being evaluated
 Per document, predicted rows are aligned one-to-one to GT rows using identity and context only:
@@ -23,7 +25,8 @@ Declared normalisation, identical for GT and prediction (`scoring/normalize.py`)
 - values: comparator + Decimal (`5.0` == `5`, `1,250` == `1250`); qualitative casefold, `neg` = `negative`;
 - units: notation only (`x10³/µL` == `10^3/uL` == `K/uL` == `10*3/uL`; `µ`/`u`/`mc`; `sec`/`s`); no conversions;
 - ranges: parsed bounds (`(4.0-11.0)` == `4 to 11`; `<200` == upper bound 200; trailing unit tokens ignored);
-  inclusive/exclusive one-sided bounds (`>60` vs `>=60`) are not distinguished;
+  inclusive and exclusive bounds are different (`>60` != `>=60`, `<200` != `<=200`); two-sided intervals
+  are inclusive;
 - flags: semantic code H/L/HH/LL/A (`High` == `H`, `L*` == `LL`); unknown strings never match;
 - dates: equivalent only if the prediction parses **unambiguously** to the GT date.
 
@@ -31,7 +34,8 @@ Declared normalisation, identical for GT and prediction (`scoring/normalize.py`)
 - `record_correct` (clinical core, headline): value, unit, range and flag exact/equivalent/absent_ok, and
   panel context correct when the analyte name occurs more than once in the document.
 - `record_full_fidelity`: core + analyte name, panel and row comment.
-- `record_exact`: identical strings for name, value, unit, range, flag.
+- `record_core_exact`: identical strings for name, value, unit, range, flag.
+- `record_row_exact`: identical strings for every printed field of the row (core + panel + comment).
 Document level: `all_rows_correct` (every GT row correct, no extra rows) and `document_full_fidelity`
 (schema-valid, status ok, all rows full-fidelity, annotated metadata correct, notes exactly reproduced).
 

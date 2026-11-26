@@ -138,6 +138,10 @@ class Range:
     low: Decimal | None
     high: Decimal | None
     text: str | None          # qualitative reference ("negative") when not numeric
+    # Inclusive/exclusive bounds are part of the printed meaning: ">60" != ">=60", "<200" != "<=200".
+    # Two-sided intervals ("4.0 - 11.0", "4 to 11") are inclusive on both ends.
+    low_inclusive: bool = True
+    high_inclusive: bool = True
 
 
 _RANGE_TWO = re.compile(rf"^(?P<lo>{_NUM})\s*(?:-|to)\s*(?P<hi>{_NUM})$")
@@ -172,9 +176,10 @@ def _parse_bounds(t: str) -> Range | None:
     m = _RANGE_ONE.match(compact)
     if m and re.search(r"\d", m.group("v")):
         v = to_decimal(m.group("v"))
-        if m.group("op") in ("<", "<=", "upto", "lessthan"):
-            return Range(None, v, None)
-        return Range(v, None, None)
+        op = m.group("op")
+        if op in ("<", "<=", "upto", "lessthan"):
+            return Range(None, v, None, high_inclusive=op in ("<=", "upto"))
+        return Range(v, None, None, low_inclusive=op == ">=")
     return None
 
 

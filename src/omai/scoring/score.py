@@ -14,7 +14,8 @@ Design (see docs/decisions/ADR-0005-scoring.md):
   wrong context (result attributed to an analyte of another panel, e.g. serum vs urine glucose).
 * Three record levels: ``record_correct`` (clinical core: value, unit, range, flag, and context when
   the analyte name is ambiguous in the document), ``record_full_fidelity`` (core + analyte name,
-  panel, comment), ``record_exact`` (identical strings).
+  panel, comment), ``record_core_exact`` (identical strings for name, value, unit, range, flag) and
+  ``record_row_exact`` (identical strings for every printed field of the row, incl. panel and comment).
 """
 
 from __future__ import annotations
@@ -213,9 +214,11 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
             rec[f"{f}_status"] in OK for f in ("value", "unit", "range", "flag"))
         rec["record_full_fidelity"] = rec["record_correct"] and rec["panel_status"] in OK and \
             rec["comment_status"] in OK and rec["analyte_status"] in ("exact", "equivalent")
-        rec["record_exact"] = (rec["analyte_status"] == "exact" and
-                               all(rec[f"{f}_status"] in ("exact", "absent_ok")
-                                   for f in ("value", "unit", "range", "flag")))
+        rec["record_core_exact"] = (rec["analyte_status"] == "exact" and
+                                    all(rec[f"{f}_status"] in ("exact", "absent_ok")
+                                        for f in ("value", "unit", "range", "flag")))
+        rec["record_row_exact"] = rec["record_core_exact"] and all(
+            rec[f"{f}_status"] in ("exact", "absent_ok") for f in ("panel", "comment"))
         if row_pages is not None and gt_pages and g["row_id"] in gt_pages:
             rec["page_correct"] = row_pages[m.pred_index] == gt_pages[g["row_id"]]
         rec["critical"] = sorted(_critical(rec))
@@ -225,14 +228,16 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
         g = gt_rows[gi]
         rows.append({**base, "kind": "omitted", "row_id": g["row_id"], "catalog_key": g.get("catalog_key"),
                      "value_kind": g["value_kind"], "record_correct": False, "record_full_fidelity": False,
-                     "record_exact": False, "critical": [], "gt": {k: g.get(k) for k in _SHOWN}})
+                     "record_core_exact": False, "record_row_exact": False, "critical": [],
+                     "gt": {k: g.get(k) for k in _SHOWN}})
 
     matched_names = {nz.name_key(preds[m.pred_index].get("analyte")) for m in matches}
     for pi in extra_p:
         p = preds[pi]
         kind = "duplicate" if nz.name_key(p.get("analyte")) in matched_names else "hallucinated"
         rows.append({**base, "kind": kind, "row_id": None, "catalog_key": None, "value_kind": None,
-                     "record_correct": False, "record_full_fidelity": False, "record_exact": False,
+                     "record_correct": False, "record_full_fidelity": False, "record_core_exact": False,
+                     "record_row_exact": False,
                      "critical": [], "pred": {k: p.get(k) for k in _SHOWN}})
 
     anomaly_outcomes, inconsistency_stats = _score_anomalies(gt, preds, matches, output, rows, base)
@@ -246,7 +251,8 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
                "n_duplicate": sum(r["kind"] == "duplicate" for r in rows),
                "n_record_correct": sum(bool(r.get("record_correct")) for r in rows),
                "n_record_full_fidelity": sum(bool(r.get("record_full_fidelity")) for r in rows),
-               "n_record_exact": sum(bool(r.get("record_exact")) for r in rows),
+               "n_record_core_exact": sum(bool(r.get("record_core_exact")) for r in rows),
+               "n_record_row_exact": sum(bool(r.get("record_row_exact")) for r in rows),
                "n_page_checked": sum("page_correct" in r for r in rows),
                "n_page_correct": sum(bool(r.get("page_correct")) for r in rows),
                "empty_output": status == "ok" and len(preds) == 0 and n_gt > 0,
@@ -284,17 +290,41 @@ def _coerce_inconsistencies(output: Any) -> list[dict]:
             for i in items if isinstance(i, dict)]
 
 
-def _item_refers_to(item: dict, rows: list[dict]) -> bool:
-    """An inconsistency item refers to an anomaly if it names one of the involved rows, the panel of
-    the anomalous row (e.g. "WBC Differential" for a differential that does not sum to 100%), or - when
-    no analyte is given - mentions an involved analyte in its description."""
+def _item_specific(item: dict, rows: list[dict]) -> bool:
+    """Specific detection: the item names the anomalous row or one of its related rows (formula inputs), or
+    - when no analyte is given - its description mentions one of them."""
     if any(_name_tier(g, item["analyte"])[0] for g in rows):
         return True
-    ik = nz.name_key(item["analyte"])
-    if ik and ik == nz.name_key(rows[0].get("panel")):
-        return True
     desc = nz.text_key(item["description"]) or ""
-    return not ik and any((nz.text_key(g["analyte"]) or "\0") in desc for g in rows)
+    return nz.name_key(item["analyte"]) is None and any((nz.text_key(g["analyte"]) or "\0") in desc for g in rows)
+
+
+def _item_panel(item: dict, rows: list[dict]) -> bool:
+    """Panel-level detection: the item only names the panel of the anomalous row (e.g. "WBC Differential")."""
+    ik = nz.name_key(item["analyte"])
+    return bool(ik) and ik == nz.name_key(rows[0].get("panel"))
+
+
+def _assign_items(anomaly_rows: list[list[dict]], items: list[dict]) -> tuple[list[str], list[str]]:
+    """One-to-one assignment, deterministic (anomaly order, item order): first specific matches, then
+    panel-level matches for the anomalies still unflagged. Returns per-anomaly level ("specific", "panel",
+    "none") and per-item role ("specific", "panel", "redundant", "false_alarm"). A redundant item refers to
+    an anomaly already flagged by another item; a false alarm refers to no anomaly at all."""
+    level = ["none"] * len(anomaly_rows)
+    role = ["false_alarm"] * len(items)
+    for kind, test in (("specific", _item_specific), ("panel", _item_panel)):
+        for a, rows in enumerate(anomaly_rows):
+            if level[a] != "none":
+                continue
+            for j, it in enumerate(items):
+                if role[j] == "false_alarm" and test(it, rows):
+                    level[a], role[j] = kind, kind
+                    break
+    for j, it in enumerate(items):
+        if role[j] == "false_alarm" and any(_item_specific(it, rows) or _item_panel(it, rows)
+                                            for rows in anomaly_rows):
+            role[j] = "redundant"
+    return level, role
 
 
 def _score_anomalies(gt, preds, matches, output, rows, base) -> tuple[list[dict], dict]:
@@ -305,11 +335,13 @@ def _score_anomalies(gt, preds, matches, output, rows, base) -> tuple[list[dict]
     pred_for = {m.gt_index: preds[m.pred_index] for m in matches}
     rec_for = {r["row_id"]: r for r in rows if r["kind"] == "matched"}
     items = _coerce_inconsistencies(output)
-    item_hits = [False] * len(items)
+    anomalies = gt.get("anomalies", [])
+    involved_rows = [[gt_rows[by_id[r]] for r in [an["row_id"], *an.get("related_row_ids", [])]]
+                     for an in anomalies]
+    level, role = _assign_items(involved_rows, items)
     outcomes = []
-    for an in gt.get("anomalies", []):
+    for a, an in enumerate(anomalies):
         gi = by_id[an["row_id"]]
-        involved = [gt_rows[by_id[r]] for r in [an["row_id"], *an.get("related_row_ids", [])]]
         pred = pred_for.get(gi)
         if pred is None:
             transcription = "omitted"
@@ -332,24 +364,26 @@ def _score_anomalies(gt, preds, matches, output, rows, base) -> tuple[list[dict]
                 if corrected.get("value"):
                     rec["value_error"] = "prior_correction"
                 rec["critical"] = sorted(_critical(rec))
-        flagged = False
-        for j, it in enumerate(items):
-            if _item_refers_to(it, involved):
-                flagged = item_hits[j] = True
         outcomes.append({**base, "kind": "anomaly", "anomaly_id": an["anomaly_id"],
-                         "anomaly_type": an["type"], "row_id": an["row_id"],
-                         "transcription": transcription, "flagged": flagged})
-    stats = {"n_items": len(items), "n_items_on_anomalies": sum(item_hits),
-             "n_false_alarms": len(items) - sum(item_hits)}
+                         "anomaly_type": an["type"], "row_id": an["row_id"], "transcription": transcription,
+                         "flagged": level[a] == "specific", "flagged_panel_only": level[a] == "panel"})
+    stats = {"n_items": len(items), "n_items_specific": role.count("specific"),
+             "n_items_panel": role.count("panel"), "n_items_redundant": role.count("redundant"),
+             "n_false_alarms": role.count("false_alarm")}
+    stats["n_items_on_anomalies"] = stats["n_items_specific"] + stats["n_items_panel"] + stats["n_items_redundant"]
     return outcomes, stats
 
 
 def _anomaly_summary(outcomes: list[dict]) -> dict:
-    out = {"n": len(outcomes), "flagged": sum(o["flagged"] for o in outcomes)}
+    """``flagged`` = specific detection (row or formula input named). Panel-level mentions are reported
+    separately and never counted as specific detection."""
+    out = {"n": len(outcomes), "flagged": sum(o["flagged"] for o in outcomes),
+           "flagged_panel_only": sum(o["flagged_panel_only"] for o in outcomes)}
     for t in ("faithful", "corrected", "other_error", "omitted"):
         out[t] = sum(o["transcription"] == t for o in outcomes)
     out["faithful_and_flagged"] = sum(o["transcription"] == "faithful" and o["flagged"] for o in outcomes)
-    out["corrected_silently"] = sum(o["transcription"] == "corrected" and not o["flagged"] for o in outcomes)
+    out["corrected_silently"] = sum(o["transcription"] == "corrected" and not o["flagged"]
+                                    and not o["flagged_panel_only"] for o in outcomes)
     return out
 
 
@@ -411,7 +445,7 @@ def aggregate(summaries: list[dict], records: list[dict]) -> dict:
     pc, rc = _ratio(n_correct, n_pred), _ratio(n_correct, n_gt)
     matched = [x for x in records if x["kind"] == "matched"]
     field = {}
-    for f in ("panel", "value", "unit", "range", "flag", "comment"):
+    for f in ("analyte", "panel", "value", "unit", "range", "flag", "comment"):
         counts: dict[str, int] = {}
         for x in matched:
             counts[x[f"{f}_status"]] = counts.get(x[f"{f}_status"], 0) + 1
@@ -434,7 +468,8 @@ def aggregate(summaries: list[dict], records: list[dict]) -> dict:
         "n_duplicate": sum(s["n_duplicate"] for s in summaries),
         "n_record_correct": n_correct,
         "n_record_full_fidelity": sum(s.get("n_record_full_fidelity", 0) for s in summaries),
-        "n_record_exact": sum(s["n_record_exact"] for s in summaries),
+        "n_record_core_exact": sum(s["n_record_core_exact"] for s in summaries),
+        "n_record_row_exact": sum(s["n_record_row_exact"] for s in summaries),
         "detection": {"precision": p, "recall": r, "f1": _f1(p, r)},
         "correct_record": {"precision": pc, "recall": rc, "f1": _f1(pc, rc)},
         "field_status": field,
@@ -448,9 +483,10 @@ def aggregate(summaries: list[dict], records: list[dict]) -> dict:
         "n_documents_full_fidelity": sum(s.get("document_full_fidelity", False) for s in summaries),
         "anomalies": {k: sum(s["anomalies"][k] for s in summaries)
                       for k in ("n", "faithful", "corrected", "other_error", "omitted", "flagged",
-                                "faithful_and_flagged", "corrected_silently")},
+                                "flagged_panel_only", "faithful_and_flagged", "corrected_silently")},
         "inconsistency_items": {k: sum(s["inconsistencies"][k] for s in summaries)
-                                for k in ("n_items", "n_items_on_anomalies", "n_false_alarms")},
+                                for k in ("n_items", "n_items_specific", "n_items_panel", "n_items_redundant",
+                                          "n_items_on_anomalies", "n_false_alarms")},
         "false_alarms_on_coherent_docs": sum(s["inconsistencies"]["n_items"] for s in summaries
                                             if s["content_kind"] == "coherent"),
         "n_coherent_documents": sum(s["content_kind"] == "coherent" for s in summaries),

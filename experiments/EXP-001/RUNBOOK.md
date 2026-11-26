@@ -13,7 +13,7 @@ Approximate times are for the reference laptop (RTX 4050 6 GB).
 
 ## 1. Environment and self-checks (~3 min)
 ```
-uv sync
+uv sync --frozen
 uv run pytest
 uv run omai synth-verify --config datasets/labsynth/v0.2/config.json
 uv run omai env
@@ -91,4 +91,7 @@ uv run omai report experiments/EXP-001/runs/official/<run_a> experiments/EXP-001
 
 ## Not yet runnable
 B with OCR (Docling / PaddleOCR / RapidOCR), C (rules) and D (hybrid) are specified in the protocol but
-not implemented (owner decision on the first batch's perimeter pending).
+not implemented yet. Batch 1 = A + B-textlayer + B-OCR + C (D deferred); official runs wait for B-OCR and C.
+
+Holdout runs are complete runs only: `--docs`, `--limit`, `--renditions` and `--repeats` are refused on
+the holdout split.

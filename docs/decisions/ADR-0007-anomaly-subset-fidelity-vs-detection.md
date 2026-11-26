@@ -19,7 +19,7 @@ value as a real LIS would, except for flag contradictions.
 GT keeps the **printed** string as transcription truth and records, per anomaly, the fields changed
 with `printed` and `counterfactual` (pre-injection) strings, rationale, and related rows.
 
-## Scoring (scorer 0.2.0)
+## Scoring (introduced in scorer 0.2.0; current rules below and in the revisions)
 - **Fidelity** (per anomaly): `faithful` (all anomaly fields equivalent to the printed strings),
   `corrected` (a field equals the counterfactual instead), `other_error`, `omitted`.
   A correction is a transcription error: the record is not correct, the value subtype is
@@ -41,6 +41,12 @@ with `printed` and `counterfactual` (pre-injection) strings, rationale, and rela
   Differential" for percentages not summing to 100%) or, with no analyte, mention an involved analyte.
 - Prompt v0.3 restricts `inconsistencies` to contradictions and impossibilities; abnormal values are not
   inconsistencies (Qwen false alarms on 4 coherent dev docs: 13 -> 2).
+
+## Revision 2026-11-26b (scorer 0.4.0, second review round)
+- Detection has two levels, never merged: `flagged` (specific: the item names the anomalous row or a formula
+  input, or describes it without naming an analyte) and `flagged_panel_only` (only the panel is named).
+- Items are assigned one-to-one (one item flags at most one anomaly, deterministic order); further items
+  about an already flagged anomaly are `redundant`; items about no anomaly are false alarms.
 
 ## Rationale and limits
 Correcting a printed value is a safety risk for patient-facing tools (the patient's document says

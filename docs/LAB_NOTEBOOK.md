@@ -2,6 +2,21 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-11-26 (later) - Second review round; scorer 0.4
+
+Reviewer 1: ready once B-OCR and C exist. Reviewer 2: fourteen findings, all reproduced; mapping in
+`docs/review/2026-11-26_response-to-reviews-round-2.md`.
+
+Done: inclusive/exclusive bounds; core vs row exact; two-level, one-to-one anomaly detection; reconciled
+strict headline split by (split, rendition); reliability details table; first request vs first document;
+process-tree RSS, Python env size, download size, decode tok/s; stale-score refusal; holdout runs complete
+only; runtime extra files rejected; pytest temp outside the repo; `uv sync --frozen`; CI workflow;
+labsynth v0.1 removed from the main branch (tag `labsynth-v0.1`).
+
+Observed in a check run: Gemma again invents three document fields on the blank control page; a load
+time of 16.9 s when model files were not in the OS cache (vs 6-9 s before) - cold-disk effects are real
+and not yet controlled.
+
 ## 2026-11-26 - First independent review round; scorer 0.3, runner ledger, prompt v0.3, new report
 
 Two independent reviews (R1: ready after fixes; R2: not ready for official runs). Every finding was

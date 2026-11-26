@@ -83,3 +83,24 @@ def test_scorer_counts_planned_jobs_without_predictions_as_failures(tmp_path):
     assert o["status_counts"]["missing"] == 1
     n_gt_2 = len(json.loads((DATASET / "gt" / "C002-L1.json").read_text(encoding="utf-8"))["results"])
     assert o["n_record_correct"] == len(gt["results"]) and o["n_omitted"] == n_gt_2
+
+
+@pytest.mark.parametrize("kwargs", [{"docs": ["C007-L1"]}, {"limit": 1}, {"renditions": ["png"]}, {"repeats": 2}])
+def test_holdout_runs_cannot_be_partial(tmp_path, kwargs):
+    args = {"docs": None, "renditions": None, "limit": None, "repeats": 1} | kwargs
+    with pytest.raises(SystemExit, match="complete runs only"):
+        run(RUN_CFG, DATASET, "holdout", tmp_path, args["docs"], args["renditions"], allow_holdout=True,
+            limit=args["limit"], repeats=args["repeats"])
+
+
+def test_runtime_with_unexpected_file_is_rejected(tmp_path):
+    import json
+
+    from omai.fetch import RUNTIME_MANIFEST, sha256, verify_runtime
+    (tmp_path / "llama-server").write_bytes(b"binary")
+    (tmp_path / RUNTIME_MANIFEST).write_text(
+        json.dumps({"files": {"llama-server": sha256(tmp_path / "llama-server")}}), encoding="utf-8")
+    assert verify_runtime(tmp_path)["n_files_verified"] == 1
+    (tmp_path / "injected.dll").write_bytes(b"x")
+    with pytest.raises(SystemExit, match="unexpected files"):
+        verify_runtime(tmp_path)
