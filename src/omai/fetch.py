@@ -68,6 +68,14 @@ def download(url: str, dst: Path, expected_sha: str | None) -> None:
 RUNTIME_MANIFEST = "omai-runtime-manifest.json"
 
 
+def _links(archive: Path) -> dict[str, str]:
+    """Symbolic links in a .tar.gz archive (e.g. libggml.so -> libggml.so.1 on Linux): path -> target."""
+    if archive.suffix == ".zip":
+        return {}
+    with tarfile.open(archive, "r:gz") as t:
+        return {Path(m.name).as_posix(): m.linkname for m in t.getmembers() if m.issym()}
+
+
 def _members(archive: Path):
     """Yield (relative path, bytes) of regular files in a .zip or .tar.gz archive."""
     if archive.suffix == ".zip":
@@ -114,8 +122,12 @@ def _write_runtime_manifest(target: Path, archives: list[Path]) -> None:
         if got != digest:
             raise SystemExit(f"runtime file {rel} differs from the verified archive")
         files[rel] = digest
-    (target / RUNTIME_MANIFEST).write_text(json.dumps({"files": files}, indent=1) + "\n", encoding="utf-8",
-                                           newline="\n")
+    links = {rel: tgt for archive in archives for rel, tgt in _links(archive).items()}
+    for rel, tgt in links.items():
+        if not (target / rel).is_symlink() or os.readlink(target / rel) != tgt:
+            raise SystemExit(f"runtime link {rel} differs from the verified archive")
+    (target / RUNTIME_MANIFEST).write_text(json.dumps({"files": files, "links": links}, indent=1) + "\n",
+                                           encoding="utf-8", newline="\n")
 
 
 def verify_runtime(target: Path) -> dict:
@@ -123,15 +135,20 @@ def verify_runtime(target: Path) -> dict:
     mf = target / RUNTIME_MANIFEST
     if not mf.exists():
         raise SystemExit(f"no runtime manifest in {target}; run: uv run omai fetch-runtime")
-    files = json.loads(mf.read_text(encoding="utf-8"))["files"]
-    bad = [rel for rel, digest in files.items() if not (target / rel).exists() or sha256(target / rel) != digest]
+    manifest = json.loads(mf.read_text(encoding="utf-8"))
+    files, links = manifest["files"], manifest.get("links", {})
+    bad = [rel for rel, digest in files.items()
+           if (target / rel).is_symlink() or not (target / rel).exists() or sha256(target / rel) != digest]
+    bad += [rel for rel, tgt in links.items()
+            if not (target / rel).is_symlink() or os.readlink(target / rel) != tgt]
     if bad:
         raise SystemExit(f"runtime files modified or missing: {bad[:5]}")
-    present = {f.relative_to(target).as_posix() for f in target.rglob("*") if f.is_file()} - {RUNTIME_MANIFEST}
-    extra = sorted(present - set(files))
+    entries = [f for f in target.rglob("*") if f.is_symlink() or f.is_file()]
+    present = {f.relative_to(target).as_posix() for f in entries} - {RUNTIME_MANIFEST}
+    extra = sorted(present - set(files) - set(links))
     if extra:
         raise SystemExit(f"unexpected files in the runtime directory (not in the verified archives): {extra[:5]}")
-    return {"n_files_verified": len(files), "manifest_sha256": sha256(mf)}
+    return {"n_files_verified": len(files), "n_links_verified": len(links), "manifest_sha256": sha256(mf)}
 
 
 def fetch_runtime(cfg_path: Path) -> Path:

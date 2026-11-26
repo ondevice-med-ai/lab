@@ -66,16 +66,24 @@ Not in this batch: unconstrained decoding, other quantisations (EXP-004), other 
 fine-tuning (only if error analysis justifies it).
 
 ## 4. Measurements
-Quality (ADR-0005): detection and correct-record P/R/F1; per-field exact/equivalent/missing/
-fabricated/wrong; **critical error counts** (value, unit, range, misattribution) with subtypes;
-omissions, invented and duplicate rows; flags missed/fabricated; document fields; notes;
-schema validity; documents with zero errors. Lenient and strict end-to-end views.
+Quality (ADR-0005, scorer 0.4): detection and correct-record P/R/F1; per-field exact/equivalent/
+missing/fabricated/wrong (analyte, panel, value, unit, range, flag, comment); **critical error counts**
+(value wrong/missing, unit and range wrong/missing/fabricated, misattribution, wrong context) with
+subtypes; omissions, invented and duplicate rows; record levels clinical core / full fidelity / core
+exact / row exact; document fields; notes; schema validity; documents all-rows-correct and full
+fidelity; page traceability (A); anomaly fidelity and two-level detection; false alarms. Strict
+end-to-end (headline) and lenient views; 95% cluster bootstrap by content.
 
-Cost: model load time (server start -> healthy); first request after load ("cold") and
-subsequent ("warm") wall time; prefill/decode tokens and tok/s; peak device VRAM (nvidia-smi,
-with idle baseline) and peak process RSS - separately; weights and projector file sizes; download
-size; total deployment disk (runtime + weights + Python environment for B/C/D); timeouts, OOM,
-crashes as outcomes. Model file size is not reported as memory.
+Cost (per run, implemented in `omai run`): model load time (server start -> healthy); first request,
+first document and warm per-document / per-page end-to-end time; preprocessing time; in-session warm
+repeats; prompt and output tokens and decode tok/s; peak device VRAM with idle baseline and delta;
+peak RSS of llama-server and of the whole pipeline process tree (sampled together); model files used,
+runtime directory, Python environment and total download, separately; timeouts, OOM and crashes as
+outcomes. Model file size is not reported as memory.
+
+Load-time caveat: model files may already be in the operating-system file cache (observed load 6-9 s
+cached vs 16.9 s uncached for Gemma). Load times are reported as observed; a controlled cold-disk
+measurement (first run after reboot) is optional and, if done, labelled as such.
 
 Implemented today: A (both models) and B-textlayer (both models). B-textlayer is a near-oracle control
 (digital text, no OCR), not the OCR + LLM family. B-OCR, C and D are specified but not implemented; if the

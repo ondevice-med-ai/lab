@@ -1,5 +1,8 @@
 """EXP-001 feasibility smoke for pipeline family A (image -> VLM -> JSON) on llama.cpp.
 
+HISTORICAL SCRIPT: kept only to reproduce the feasibility smokes of 2026-11-25 stored in
+experiments/EXP-001/runs/feasibility/. All new runs use `uv run omai run` (job ledger, timing, controls).
+
 NOT an official EXP-001 run. Purpose: verify on the reference laptop that a model
 configuration loads within 6 GB VRAM, accepts page images, honours the JSON schema,
 and that the run -> predictions -> scorer chain works end to end.
