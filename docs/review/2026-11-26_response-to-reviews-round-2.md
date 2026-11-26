@@ -26,7 +26,12 @@ before acting; "verified" means reproduced locally.
 - R2-1 B-OCR and C missing: next step after the OCR pre-test (owner decision, batch 1).
 - R2-12 clinical review and eGFR `>=60`: queued for labsynth v0.3 (no clinician available now).
 - R1-3 / R2 git identity: owner decision before publication.
-- R2 Linux test: no Linux/NVIDIA machine available here; config remains marked untested.
+- R2 Linux test (WSL2 Ubuntu 22.04, RTX 4050 visible): `uv sync --frozen`, ruff and all tests pass;
+  `synth-verify` rebuilds the dataset with 0 strict mismatches (PDF and GT byte-identical to Windows) and 150
+  raster warnings (PNG/JPEG differ across OS, confirming that rasters must be versioned); runtime download
+  and verification pass after a fix (symbolic links of the Linux `.so` files are now part of the manifest).
+  Inference could not run: the official Linux build requires glibc >= 2.38 (Ubuntu 24.04+). The failure also
+  exercised the job ledger: the crashed job was recorded as `not_run` and kept in the denominator.
 
 ## Owner questions raised by reviewer 2 that were settled by default (reversible)
 - `>60` vs `>=60` always different in fidelity metrics: yes (transcription principle).

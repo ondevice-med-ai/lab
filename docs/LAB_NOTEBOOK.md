@@ -13,6 +13,12 @@ process-tree RSS, Python env size, download size, decode tok/s; stale-score refu
 only; runtime extra files rejected; pytest temp outside the repo; `uv sync --frozen`; CI workflow;
 labsynth v0.1 removed from the main branch (tag `labsynth-v0.1`).
 
+Linux (WSL2 Ubuntu 22.04): tests pass; dataset rebuild byte-identical for PDF/GT, rasters differ (150 warnings);
+runtime verification needed symlink support (fixed); official Linux llama.cpp build needs glibc >= 2.38, so
+inference did not start on 22.04 (ledger recorded the job as not_run).
+
+Git history rewritten locally: author/committer/tagger e-mail set to the owner's public address.
+
 Observed in a check run: Gemma again invents three document fields on the blank control page; a load
 time of 16.9 s when model files were not in the OS cache (vs 6-9 s before) - cold-disk effects are real
 and not yet controlled.

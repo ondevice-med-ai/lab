@@ -47,7 +47,8 @@ run directories dated 20261125T14*Z).
    local git history; the published history will be squashed or rebuilt at publication time.
 5. Git history was rebuilt locally before any publication (2026-11-25: references to an unrelated
    project removed; 2026-11-26: author/committer/tagger e-mail set to the owner's chosen public address).
-6. A Linux runtime config exists but has not been tested by the maintainers.
+6. Linux: tests, dataset determinism and runtime verification pass on WSL2 Ubuntu 22.04; inference needs
+   glibc >= 2.38 (Ubuntu 24.04+) and has not been run on Linux yet.
 7. Prompt v0.3 narrows "inconsistencies" (false alarms reduced on dev); further prompt iteration is a
    dev-phase decision before freezing.
 8. B-textlayer results depend strongly on the text extraction mode (layout vs plain); layout is the

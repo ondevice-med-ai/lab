@@ -30,7 +30,10 @@ uv run omai external-gritworks
 Every file is checked against the sha256 in its config; a mismatch aborts.
 
 On Linux use `uv run omai fetch-runtime --config experiments/EXP-001/configs/runtime-llamacpp-b12686-linux-cuda-12.8-x64.json`
-and add `--runtime-config <that file>` to every `omai run` (untested by the maintainers).
+and add `--runtime-config <that file>` to every `omai run`. The official Linux build needs glibc >= 2.38
+(Ubuntu 24.04+); on WSL2 use an Ubuntu 24.04 distribution. Verified on WSL2 Ubuntu 22.04: tests, dataset
+rebuild (PDF and ground truth byte-identical to Windows; rasters differ, reported as warnings) and runtime
+verification; inference there fails on glibc 2.35.
 
 ## 3. Quick tooling check (~3 min)
 ```

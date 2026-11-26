@@ -4,11 +4,20 @@
   "license": "MIT",
   "release": "b12686",
   "commit": "82dd97047",
-  "status": "UNTESTED on Linux by the maintainers; sha256 values are GitHub's published asset digests (2026-11-26)",
+  "status": "Partially verified on WSL2 Ubuntu 22.04 (2026-11-26): download, sha256 and per-file/symlink verification OK; llama-server does NOT start there because the official ubuntu build requires glibc >= 2.38 (Ubuntu 24.04 or newer). Inference on Linux not yet run.",
   "assets": [
-    {"name": "llama-b12686-bin-ubuntu-cuda-12.8-x64.tar.gz", "sha256": "c93290852f3a711ddbc7d11e4a5ddfe05d8587e67b7fb6a04b1aa19cab9412ac", "bytes": 220409985},
-    {"name": "cudart-llama-b12686-bin-ubuntu-cuda-12.8-x64.tar.gz", "sha256": "e305476ba16e02db86625975945e069b7427618d5948a4033d6f5db90f7b1628", "bytes": 594369750}
+    {
+      "name": "llama-b12686-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "sha256": "c93290852f3a711ddbc7d11e4a5ddfe05d8587e67b7fb6a04b1aa19cab9412ac",
+      "bytes": 220409985
+    },
+    {
+      "name": "cudart-llama-b12686-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "sha256": "e305476ba16e02db86625975945e069b7427618d5948a4033d6f5db90f7b1628",
+      "bytes": 594369750
+    }
   ],
   "install_dir_default": "~/.cache/ondevice-med-ai/runtimes/llama.cpp-b12686-linux-cuda-12.8-x64",
-  "env_override": "OMAI_LLAMACPP_DIR"
+  "env_override": "OMAI_LLAMACPP_DIR",
+  "requires": "glibc >= 2.38 (e.g. Ubuntu 24.04+), NVIDIA driver with CUDA 12.8 support"
 }
