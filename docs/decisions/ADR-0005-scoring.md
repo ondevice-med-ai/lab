@@ -1,6 +1,6 @@
 # ADR-0005 - Scoring: alignment, normalisation, error taxonomy
 
-Status: accepted (2026-11-25), revised on 2026-11-26 and 2026-11-30. Current scorer version 0.7.0.
+Status: accepted (2026-11-25), revised on 2026-11-26 and 2026-11-30. Current scorer version 0.8.0.
 History: 0.1.0 (initial), 0.2.0 (+ anomaly subset, ADR-0007), 0.3.0 (identity-only alignment, extended
 critical taxonomy, full-fidelity metrics, job ledger, conservative dates, see
 `docs/review/2026-11-26_response-to-reviews.md`), 0.4.0 (inclusive/exclusive bounds distinguished,
@@ -8,7 +8,8 @@ core vs row exact, two-level anomaly detection, recorded score inputs; see
 `docs/review/2026-11-26_response-to-reviews-round-2.md`), 0.6.0 (end-to-end provenance, ADR-0006),
 0.7.0 (internal review 2026-11-30: omitted and invented rows are critical, distinct names never fuzzy-match,
 duplicate names need the panel for row-level flags, multi-date strings are ambiguous, multi-token range
-units, one split per run, ledger-only predictions, complete input and OCR provenance).
+units, one split per run, ledger-only predictions, complete input and OCR provenance), 0.8.0 (OCR vs
+structuring attribution of row errors for the OCR families; a fuzzy-aligned name is `analyte_wrong`).
 
 ## Alignment (identification) - never uses the fields being evaluated
 Per document, predicted rows are aligned one-to-one to GT rows using identity and context only:

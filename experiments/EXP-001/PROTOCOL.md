@@ -76,7 +76,7 @@ Not in this batch: unconstrained decoding, other quantisations (EXP-004), other 
 fine-tuning (only if error analysis justifies it).
 
 ## 4. Measurements
-Quality (ADR-0005, scorer 0.7): detection and correct-record P/R/F1; per-field exact/equivalent/
+Quality (ADR-0005, scorer 0.8): detection and correct-record P/R/F1; per-field exact/equivalent/
 missing/fabricated/wrong (analyte, panel, value, unit, range, flag, comment); **critical error counts**
 (value wrong/missing, unit and range wrong/missing/fabricated, misattribution, wrong context) with
 subtypes, including printed rows omitted (`row_omitted`) and rows never printed (`row_fabricated`);
@@ -136,6 +136,12 @@ starts before server load; available resource peaks and failure outcomes are sav
 - Never rank pipelines on a single aggregate; critical error counts are shown next to every
   accuracy figure. Cost/quality shown as separate panels (no dual axes).
 - Negative results (e.g. "LLM adds nothing over rules on native PDFs") are first-class findings.
+- OCR families (B-OCR, C): every row error is attributed to the OCR step or to the structuring step, using the
+  very OCR artefact the job read (`scoring/attribution.py`, defined before the freeze): `ocr` if a printed
+  string the output got wrong is absent from the row's OCR line (or the name is misread), `structuring` if the
+  OCR line had it right or the row/field was invented, `unattributed` if the row cannot be located. Reported
+  as row counts next to the critical errors. An analyte name with a reading error is an error
+  (`analyte_wrong`), never a correct row (owner decision, 2026-11-30).
 
 ## 7. Validity safeguards
 GT generated before rendering; systems read only `docs/`; raw outputs stored before scoring;

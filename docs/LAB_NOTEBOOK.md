@@ -2,6 +2,21 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-11-30 (late) - Scorer 0.8: OCR vs structuring errors
+
+Owner decisions: an analyte name with a reading error is an error, never a correct row; errors caused by the OCR
+are kept separate from errors made by the model or the rules.
+
+Done
+- `scoring/attribution.py`: for B-OCR and C, each row error is attributed to `ocr`, `structuring` or
+  `unattributed` from the OCR artefact the job read (method in the protocol analysis plan, before the freeze).
+  The report adds `errors_from_ocr`, `errors_from_structuring`, `errors_from_unattributed`. The attribution
+  never changes a score.
+- Checked by hand on the dev integration check (C001-L1, C003-L1): all C001 errors are OCR unit misreads; on
+  C003 the OCR read "Blood" as "Bod"/"Blod" (attributed to OCR), while one dropped "Nitrite" row and one panel
+  context error of Gemma are structuring. First version matched "Blood" inside the heading "Complete Blood
+  Count"; rows are now located by the name at the start of the line.
+
 ## 2026-11-30 (evening) - Internal review: scorer 0.7, holdout lock, OCR sharing, costs
 
 Three independent read-only reviews (scorer and provenance; pipelines and measurements; methodology and

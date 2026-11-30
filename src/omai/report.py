@@ -55,6 +55,9 @@ NOTES = (
     "Critical errors (scorer >= 0.7) also count printed rows omitted (row_omitted) and rows never printed "
     "(row_fabricated). Flag errors (missing, wrong, fabricated H/L flags) are shown next to them, not inside them.",
     "The anomaly table uses the strict view: failed or schema-invalid jobs earn no fidelity or flag credit.",
+    "OCR families (B-OCR, C): errors_from_ocr = a printed string the output got wrong is absent from the row's OCR "
+    "line; errors_from_structuring = the OCR line had it right (or the row/field was invented); "
+    "errors_from_unattributed = the row could not be located in the OCR text. Rows, not fields, are counted.",
     "Anomaly flags: row_flagged = an inconsistency item names the anomalous row or a formula input (one item per "
     "anomaly); panel_flagged = only the panel was named. Explanations are not judged automatically; they are "
     "stored in scores/anomalies.jsonl for human review.",
@@ -187,6 +190,9 @@ def headline_rows(label: str, r: dict) -> list[dict]:
             **{f"critical_{k}": sum(d["critical"].get(k, 0) for d in ok) for k in crit_keys},
             **({f"flag_{e}": sum(d["flag_errors"].get(e, 0) for d in ok) for e in ("missing", "wrong", "fabricated")}
                if all("flag_errors" in d for d in ok) else {}),
+            **({f"errors_from_{k}": sum(d["error_source"].get(k, 0) for d in ok)
+                for k in ("ocr", "structuring", "unattributed")}
+               if ok and all("error_source" in d for d in ok) else {}),
             "hallucinated": sum(d.get("n_hallucinated", 0) for d in ok),
             "duplicates": sum(d.get("n_duplicate", 0) for d in ok),
             "blank_control_results": blank.get("n_results"),

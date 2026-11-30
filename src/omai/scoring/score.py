@@ -516,6 +516,9 @@ def aggregate(summaries: list[dict], records: list[dict]) -> dict:
         "value_error_types": value_errors,
         "critical": crit,
         "n_records_with_critical": sum(bool(x["critical"]) for x in records),
+        "error_source": ({k: sum((s.get("error_source") or {}).get(k, 0) for s in summaries)
+                          for k in ("ocr", "structuring", "unattributed")}
+                         if any("error_source" in s for s in summaries) else None),
         "critical_per_100_gt_records": {c: (None if n_gt == 0 else 100 * v / n_gt) for c, v in crit.items()},
         "page_traceability": {"n_checked": n_page,
                               "accuracy": _ratio(sum(s.get("n_page_correct", 0) for s in summaries), n_page)},

@@ -30,6 +30,8 @@ from pathlib import Path
 import jsonschema
 
 from ..envinfo import redact_home
+from ..ocr import load_artifact
+from .attribution import attribute, ocr_line_keys
 from .provenance import SCORER_VERSION, DatasetGuard, write_manifest
 from .score import aggregate, score_document
 
@@ -133,6 +135,10 @@ def score_run(run_dir: Path, dataset_dir: Path, *, allow_legacy: bool = False) -
         res = score_document(gt, output, schema_valid=not errs, status=pred.get("status", "ok"),
                              extra={"rendition": rendition}, row_pages=pred.get("row_pages"),
                              gt_pages=_gt_pages(guard, doc_id))
+        # OCR families: split each error into OCR vs structuring using the very OCR artefact the job read.
+        artefact = run_dir / "ocr" / f"{doc_id}__{rendition}.ocr.json"
+        if run_meta.get("pipeline") in ("B-OCR", "C-ocr-rules") and artefact.exists():
+            res["summary"]["error_source"] = attribute(res["records"], ocr_line_keys(load_artifact(artefact)))
         res["summary"]["schema_errors"] = errs
         summaries.append(res["summary"])
         records.extend(res["records"])

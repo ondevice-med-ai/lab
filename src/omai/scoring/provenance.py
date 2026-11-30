@@ -24,7 +24,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from ..envinfo import redact_home
 from ..ocr import load_artifact
 
-SCORER_VERSION = "0.7.0"
+SCORER_VERSION = "0.8.0"
 MANIFEST = "manifest.json"
 OUTPUTS = ("records.jsonl", "documents.jsonl", "anomalies.jsonl", "aggregate.json")
 
@@ -38,7 +38,8 @@ def sha256_file(p: Path) -> str:
 def scorer_code_sha256() -> str:
     """sha256 over the source of every module that determines a score."""
     pkg = Path(__file__).resolve().parent
-    files = sorted(pkg.glob("*.py")) + [pkg.parent / "synth" / "catalog.py"]
+    # ocr.py: the OCR error attribution reads lines through ocr.text_lines.
+    files = sorted(pkg.glob("*.py")) + [pkg.parent / "synth" / "catalog.py", pkg.parent / "ocr.py"]
     h = hashlib.sha256()
     for f in files:
         h.update(f.name.encode() + b"\0" + f.read_bytes() + b"\0")
