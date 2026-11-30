@@ -2,6 +2,12 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-11-30 (end) - History curated before publication
+
+Process notes that are not part of the method or the results were removed from the whole local history
+(no code changes). Commit hashes recorded in `run.json` by development and feasibility runs made before
+this date refer to the pre-curation history; official runs will record hashes of the published history.
+
 ## 2026-11-30 (later) - Independent re-review: OCR line grouping fixed (ocr-lines-0.2)
 
 Observed

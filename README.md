@@ -63,7 +63,11 @@ with `uv sync --frozen --extra ocr`; scoring and reporting do not require it.
 
 ## Principles
 
+- Synthetic data only: no real patient documents.
 - Local inference only. Downloads of weights/runtimes are allowed; remote inference is not.
+- Development uses the dev split only; the holdout is run once, on frozen configurations from a tagged
+  commit. Frozen datasets, prompts and configs are versioned, never changed in place.
+- Weaknesses of a model or engine are reported, not used to select alternatives on the same data.
 - Ground truth is generated *before* rendering and never shown to a system under test.
 - Raw outputs are stored unmodified and scored separately; nothing is repaired silently.
 - Transcription, normalisation and clinical interpretation are kept distinct.
