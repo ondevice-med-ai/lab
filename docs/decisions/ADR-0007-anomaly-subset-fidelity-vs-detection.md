@@ -48,6 +48,14 @@ with `printed` and `counterfactual` (pre-injection) strings, rationale, and rela
 - Items are assigned one-to-one (one item flags at most one anomaly, deterministic order); further items
   about an already flagged anomaly are `redundant`; items about no anomaly are false alarms.
 
+## Current naming (scorer 0.6)
+
+The localization metrics are named `row_flagged` and `panel_flagged`;
+`faithful_and_row_flagged` replaces `faithful_and_flagged`. The matched item is retained as `flag_item`.
+These metrics check which row/panel was named, **not** whether the explanation is correct. Empty or
+incorrect explanations cannot support a claim of clinical understanding. Optional human assessments
+belong in a separate review sidecar; do not hand-edit generated scores or their manifests.
+
 ## Rationale and limits
 Correcting a printed value is a safety risk for patient-facing tools (the patient's document says
 something else); noticing it is a useful, distinct capability. Every anomaly is detectable by a

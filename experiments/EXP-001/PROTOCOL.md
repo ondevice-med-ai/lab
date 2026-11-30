@@ -1,11 +1,19 @@
 # EXP-001 - Benchmarking local AI pipelines for clinical laboratory report extraction
 
-Protocol version 0.3 (2026-11-26: review fixes, see `docs/review/2026-11-26_response-to-reviews.md`).
+Protocol version 0.5 (2026-11-27: shared RapidOCR baseline and provenance; see the lab notebook).
 ### Owner decisions (2026-11-26)
 - **Perimeter of batch 1:** A (Gemma 4 E2B, Qwen3.5-4B), B-textlayer (near-oracle control), **B-OCR** and
   **C (deterministic)** sharing one OCR engine. D is deferred to a second batch designed from the B/C errors.
-  Official runs wait until B-OCR and C are implemented.
-- **OCR engine:** chosen through a bounded pre-test (candidates RapidOCR, PaddleOCR, Docling) on dev documents.
+  Official runs wait until the shared-OCR dev check, human review and freeze are complete.
+- **OCR engine:** RapidOCR 3.10.0 with ONNX Runtime 1.32.0 (default bundled models), chosen for its small
+  dependency footprint after a dev feasibility check; no comparative test against PaddleOCR or Docling was run;
+  package versions, input pages, model hashes and the canonical intermediate digest are recorded (ADR-0009).
+- **No error-driven OCR selection (2026-11-30):** the engine stays fixed for EXP-001. Its observed weaknesses
+  (e.g. unit strings misread) are characterised and reported as findings, never used to search for an engine or
+  model that minimises them on dev, which would overfit the choice to this dataset. Another engine may only enter
+  a later experiment as a separately pre-registered arm, chosen on criteria fixed in advance and evaluated on
+  data not used to choose it. Fixes to the harness are limited to generic defects (e.g. rotation handling in
+  line grouping), documented with before/after dev evidence.
 - **Holdout ground truth:** published only after the official runs.
 - **Headline metric:** `record_correct` (clinical core, strict end-to-end, coherent docs); full fidelity
   always reported next to it.
@@ -52,10 +60,12 @@ whole document.
 | A-gemma | A | PNG / scan JPEG | Gemma 4 E2B UD-Q4_K_XL + mmproj F16, llama.cpp | native PDF rendition = its 200-DPI PNG |
 | A-qwen | A | PNG / scan JPEG | Qwen3.5-4B UD-Q4_K_XL + mmproj F16, llama.cpp | idem |
 | B-textlayer-{gemma,qwen} | B | native PDF | pypdfium2 text layer, column-preserving layout text -> LLM (text only) | "perfect OCR" control for digital PDFs (isolates structuring, Q1). Text mode is a declared preprocessing choice: on 2 dev docs, plain reading-order text gave 26/56 correct rows with 30 critical errors (units merged with flags/values), layout text 54/56 with 0. |
-| B-docling-{gemma,qwen} | B | all | Docling (pinned) markdown -> LLM | Docling default OCR on images |
-| C-docling-rules | C | all | Docling table cells -> header mapping + regex | no generative model |
-| C-ocr-rules | C | images | PaddleOCR (PP-OCRv5/v6) or RapidOCR word boxes -> row/column clustering -> regex | engine chosen after install feasibility (open Q2) |
-| D-hybrid | D | all | best C + validators; LLM (Gemma E2B) only on rows/pages that fail validation | report LLM call rate |
+| B-OCR-{gemma,qwen} | B | rendered pages | RapidOCR 3.10 / ONNX Runtime 1.32 -> persisted layout artefact -> LLM | exact optional dependencies and all ONNX model hashes recorded |
+| C-ocr-rules | C | same rendered pages | exact persisted B-OCR artefact -> conservative row/column rules | no generative model, GT or clinical catalogue; abstains on ambiguous lines |
+
+D-hybrid is deferred to batch 2. Docling, PaddleOCR and RapidOCR are OCR candidates, not separate
+mandatory arms of batch 1. B-OCR and C are implemented; the first batch is not frozen until the shared
+artefact workflow has passed the defined dev check and human review.
 
 Prompt: `experiments/EXP-001/prompts/extract-v0.3.md` (v0.3 narrows `inconsistencies`), contract `extraction-0.2` (frozen for the
 batch; text pipelines use the same instructions with "attached report" replaced by the text block).
@@ -66,32 +76,37 @@ Not in this batch: unconstrained decoding, other quantisations (EXP-004), other 
 fine-tuning (only if error analysis justifies it).
 
 ## 4. Measurements
-Quality (ADR-0005, scorer 0.4): detection and correct-record P/R/F1; per-field exact/equivalent/
+Quality (ADR-0005, scorer 0.6): detection and correct-record P/R/F1; per-field exact/equivalent/
 missing/fabricated/wrong (analyte, panel, value, unit, range, flag, comment); **critical error counts**
 (value wrong/missing, unit and range wrong/missing/fabricated, misattribution, wrong context) with
 subtypes; omissions, invented and duplicate rows; record levels clinical core / full fidelity / core
 exact / row exact; document fields; notes; schema validity; documents all-rows-correct and full
-fidelity; page traceability (A); anomaly fidelity and two-level detection; false alarms. Strict
+fidelity; page traceability (A only: text pipelines and C send the whole document in one request, so their
+rows carry no page); anomaly fidelity and row/panel flag localization; false alarms. Explanations
+are retained for optional human review, not automatically judged as clinically correct. Strict
 end-to-end (headline) and lenient views; 95% cluster bootstrap by content.
 
 Cost (per run, implemented in `omai run`): model load time (server start -> healthy); first request,
 first document and warm per-document / per-page end-to-end time; preprocessing time; in-session warm
 repeats; prompt and output tokens and decode tok/s; peak device VRAM with idle baseline and delta;
 peak RSS of llama-server and of the whole pipeline process tree (sampled together); model files used,
-runtime directory, Python environment and total download, separately; timeouts, OOM and crashes as
+runtime directory, Python environment and their combined deployment size; model/runtime download subset
+separately (total download is unknown without package-download accounting); timeouts, OOM and crashes as
 outcomes. Model file size is not reported as memory.
 
 Load-time caveat: model files may already be in the operating-system file cache (observed load 6-9 s
 cached vs 16.9 s uncached for Gemma). Load times are reported as observed; a controlled cold-disk
 measurement (first run after reboot) is optional and, if done, labelled as such.
 
-Implemented today: A (both models) and B-textlayer (both models). B-textlayer is a near-oracle control
-(digital text, no OCR), not the OCR + LLM family. B-OCR, C and D are specified but not implemented; if the
-first batch is published without them it must be titled as an A vs text-layer feasibility study.
+Implemented today: A, B-textlayer, B-OCR (both models configured) and C-ocr-rules. B-textlayer is a
+near-oracle control (digital text, no OCR), not the OCR + LLM family. C consumes an explicitly supplied
+B-OCR artefact set and refuses mismatched input hashes. D is not implemented and remains deferred.
 
 Every run also: writes the job ledger before inference (failed / not-run jobs stay in the denominator),
 ends with a blank-page / empty-text negative control (rows and fabricated document fields), records
-source pages of predicted rows (A), and verifies runtime and model hashes.
+source pages of predicted rows (A), and verifies selected input-document, runtime and model hashes.
+Each page response is persisted immediately, before parsing, including warm-repeat responses. RAM sampling
+starts before server load; available resource peaks and failure outcomes are saved on interruption too.
 
 ## 5. Procedure
 1. Develop pipelines on **dev** documents only. Record every prompt/rule change in git.
@@ -122,7 +137,9 @@ pipelines; differences in preprocessing are documented per pipeline; runs execut
 with no other GPU workload; all failures kept in denominators (strict view).
 
 Holdout scope: a *content* holdout. Dev and holdout share the four layout templates, so the holdout
-does not test unseen layouts; the external GritWorks document is the unseen-layout check. Holdout GT is
+does not test unseen layouts; the external GritWorks document is the unseen-layout check. This favours
+template-dependent methods: C's header and footer rules were developed on these same four templates, so
+its holdout score is an upper bound for unseen layouts and must be reported next to its GritWorks result. Holdout GT is
 present in the local repository and sealed procedurally (runner guard + freeze tag); it must not be
 opened before the freeze.
 

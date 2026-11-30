@@ -22,8 +22,8 @@ Four pipeline families are compared on identical synthetic documents:
 
 Protocol: [`experiments/EXP-001/PROTOCOL.md`](experiments/EXP-001/PROTOCOL.md) - Runbook: [`experiments/EXP-001/RUNBOOK.md`](experiments/EXP-001/RUNBOOK.md) - Review guide: [`docs/REVIEW_GUIDE.md`](docs/REVIEW_GUIDE.md) -
 Status: labsynth v0.2 built (cited reference intervals, formula-coherent derived analytes,
-labelled anomaly subset), scorer 0.4 validated with injected and adversarial errors, runner with job ledger,
-pipelines A and B-textlayer runnable; B-OCR and C in development (batch 1 = A + B-textlayer + B-OCR + C);
+labelled anomaly subset), scorer 0.6 with injected and adversarial regression tests, runner with job ledger,
+pipelines A, B-textlayer, B-OCR and conservative C-ocr-rules runnable (batch 1 = A + B-textlayer + B-OCR + C);
 official runs not started. See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
 
 ## Repository map
@@ -33,7 +33,8 @@ src/omai/              Python package (CLI: `uv run omai ...`)
   synth/               labsynth generator: content (+ formulas, anomalies) -> ground truth -> PDF/PNG/scan -> QA
   scoring/             output contract validation, normalisation, alignment, error taxonomy
   runtime/             llama.cpp server lifecycle + resource sampling
-  runner.py, fetch.py  `omai run` (pipelines A, B-textlayer), pinned downloads with sha256
+  runner.py, rules.py  `omai run` (A, B-textlayer, B-OCR, C-ocr-rules), deterministic C parser
+  fetch.py             pinned model/runtime downloads with sha256
   external/            adapters for external datasets (GritWorks)
   report.py            scores -> results.json/csv, figure.png, report.md, report.html
   schemas/             output contract (JSON Schema) shared by all pipelines
@@ -53,9 +54,12 @@ uv sync --frozen                          # core dependencies, exactly as locked
 uv run pytest                             # generator + scorer validation
 uv run omai synth-verify --config datasets/labsynth/v0.2/config.json   # dataset rebuilds bit-identically
 uv run omai score <run_dir> --dataset datasets/labsynth/v0.2           # (re)score raw predictions
-uv run omai report <run_dir>... --out <new_dir> --title "..."          # derive md/png/html/csv
+uv run omai report <run_dir>... --out <new_dir> --title "..." --publication --dataset datasets/labsynth/v0.2
 uv run omai env                           # environment snapshot (stored in every run)
 ```
+
+For the local model-to-PNG integration check, follow the runbook. B-OCR is an optional stack installed
+with `uv sync --frozen --extra ocr`; scoring and reporting do not require it.
 
 ## Principles
 

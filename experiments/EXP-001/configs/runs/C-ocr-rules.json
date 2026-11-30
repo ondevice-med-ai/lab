@@ -1,0 +1,11 @@
+{
+  "id": "C-ocr-rules",
+  "pipeline": "C-ocr-rules",
+  "description": "Shared persisted RapidOCR artifact -> conservative deterministic row/column rules -> extraction-0.2 JSON; no LLM or clinical catalogue.",
+  "output_schema": "extraction-0.2",
+  "renditions": [
+    "png",
+    "scan"
+  ],
+  "parser_version": "ocr-rules-0.2"
+}

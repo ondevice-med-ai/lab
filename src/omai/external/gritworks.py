@@ -118,8 +118,13 @@ def convert(src: Path, out: Path) -> dict:
         d = out / "docs" / rendition
         d.mkdir(parents=True, exist_ok=True)
         (d / name).write_bytes((src / rel).read_bytes())
+    # Same manifest format as labsynth ("files": [{path, sha256, bytes}]) so the scorer can verify the GT it reads.
+    generated = sorted(f for d in ("gt", "docs") for f in (out / d).rglob("*") if f.is_file())
     manifest = {"dataset": "gritworks-sample", "source": f"https://huggingface.co/datasets/{REPO}",
-                "revision": REVISION, "files": FILES, "license": "CC BY 4.0 (third-party logos excluded)",
+                "revision": REVISION, "source_files": FILES,
+                "files": [{"path": f.relative_to(out).as_posix(), "sha256": _sha(f), "bytes": f.stat().st_size}
+                          for f in generated],
+                "license": "CC BY 4.0 (third-party logos excluded)",
                 "notes": "source PDFs are image-only (no content text layer); not exposed as a native-PDF rendition",
                 "documents": [{"doc_id": DOC_ID, "split": "external", "n_pages": 1, "n_results": len(rows),
                                "renditions": list(links)}]}

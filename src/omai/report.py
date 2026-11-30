@@ -12,6 +12,12 @@ Tables
 * layouts: lenient record-correct rate per layout;
 * cost: load, first request, warm medians per document and per page, preprocessing, VRAM peak and delta,
   RSS, deployment disk. Missing measurements are shown as n/a, never estimated.
+
+Scorer >= 0.6 provenance modes:
+* default: requires score manifests for all runs (raises without --allow-legacy);
+* --allow-legacy: accepts runs without score manifests (scored before provenance manifests);
+* --publication: requires verified input document provenance AND score provenance for all runs;
+  this is machine verification of the provenance chain, not human publication authorisation.
 """
 
 from __future__ import annotations
@@ -25,23 +31,42 @@ import statistics
 from pathlib import Path
 
 from .envinfo import redact_home
+from .scoring.provenance import (
+    SCORER_VERSION,
+    resolve_dataset_path,
+    verify_input_documents,
+    verify_scores,
+)
 
 # Validated categorical palette (fixed order, never cycled).
 SERIES = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948")
 INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 NOTES = (
     "Peak VRAM is whole-device memory.used (nvidia-smi); delta = peak - idle before load.",
-    "Correct = value, unit, reference range and flag equivalent to GT, plus panel context when the analyte "
-    "name is ambiguous (scorer 0.3). Full fidelity also requires analyte name, panel and comment.",
-    "Intervals: 95% cluster bootstrap over contents.",
+    f"Correct = value, unit, reference range and flag equivalent to GT, plus panel context when the analyte "
+    f"name is ambiguous (scorer {SCORER_VERSION}). Full fidelity also requires analyte name, panel and comment.",
+    "Intervals: 95% cluster bootstrap over contents, shown only with at least 5 contents per cell.",
+    "Compare configurations only within the same rendition: png is the clean page image, scan the simulated "
+    "scan, pdf the native text layer.",
     "Layout table uses the lenient view.",
     "Headline columns reconcile: correct + incorrect + omitted + rows_in_failed_jobs = gt_rows; error counts are "
     "from scored (status ok, schema-valid) jobs only.",
     "Core exact = identical name, value, unit, range, flag; row exact adds panel and comment.",
-    "Anomaly detection: flagged = the item names the anomalous row or its formula inputs (specific, one item per "
-    "anomaly); flagged_panel_only = only the panel was named.",
+    "Anomaly flags: row_flagged = an inconsistency item names the anomalous row or a formula input (one item per "
+    "anomaly); panel_flagged = only the panel was named. Explanations are not judged automatically; they are "
+    "stored in scores/anomalies.jsonl for human review.",
+    "Deployment disk: scorer < 0.6 reports models + runtime as deployment_gb; scorer >= 0.6 reports "
+    "models + runtime + Python environment as deployment_gb with model_runtime_gb for the subset.",
+    "OCR memory: ocr_process_peak_gib is the runner-process peak while OCR ran in-process; runs reusing "
+    "artefacts (second B-OCR arm, C) carry the source run's value, because their own pipeline RSS excludes OCR.",
+    "Shared OCR: consumer runs include the OCR time recorded in the immutable source artefact plus current "
+    "artefact-load/projection time in preprocessing; cache reuse is not reported as zero-cost OCR.",
+    "Provenance: 'end-to-end' = scoring chain and inference input documents verified against dataset manifest and "
+    "disk; 'scores only' = scoring chain intact but input document hashes not recorded by the runner; "
+    "'legacy' = no score manifest (pre-0.6).",
 )
 HEADLINE_KINDS = ("coherent", "external")
+MIN_CLUSTERS = 5          # intervals are shown only with at least this many contents
 
 
 def _sha(p: Path) -> str:
@@ -67,30 +92,26 @@ def _fmt(v) -> str:
 
 
 # --------------------------------------------------------------------------- loading
-def _check_fresh(run_dir: Path, agg: dict) -> bool | None:
-    """True if the scores were computed from the current ledger, predictions and schema version; None for
-    legacy scores without recorded inputs. Stale scores are refused (re-run ``omai score``)."""
-    recorded = agg.get("inputs")
-    if recorded is None:
-        return None
-    from .scoring.cli import scored_inputs
-    current = scored_inputs(run_dir, agg.get("output_schema", "extraction-0.1"))
-    if current != recorded:
-        raise SystemExit(f"stale scores in {run_dir}: predictions, ledger, schema or scorer changed since "
-                         f"scoring; run: uv run omai score {run_dir} --dataset <dataset>")
-    return True
-
-
-def load_run(run_dir: Path) -> dict:
+def load_run(run_dir: Path, *, allow_legacy: bool = False, dataset: Path | None = None) -> dict:
     run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     agg = json.loads((run_dir / "scores" / "aggregate.json").read_text(encoding="utf-8"))
-    fresh = _check_fresh(run_dir, agg)
+    fresh = verify_scores(run_dir, allow_legacy=allow_legacy, dataset=dataset)   # raises on any break in the chain
     preds = sorted((run_dir / "predictions").glob("*.json"))
     inputs = [run_dir / "run.json", run_dir / "jobs.json", run_dir / "scores" / "aggregate.json",
               run_dir / "scores" / "documents.jsonl", run_dir / "scores" / "records.jsonl",
-              run_dir / "scores" / "anomalies.jsonl", *preds]
+              run_dir / "scores" / "anomalies.jsonl", run_dir / "scores" / "manifest.json", *preds]
+    # Input document provenance (scorer >= 0.6)
+    input_doc_result: dict = {"verified": None, "problems": ["not checked"], "n_files": None}
+    if fresh:
+        ds = resolve_dataset_path(run_dir, explicit=dataset)
+        if ds is not None:
+            input_doc_result = verify_input_documents(run_dir, ds)
+        else:
+            input_doc_result = {"verified": None, "problems": ["dataset path could not be resolved"],
+                                "n_files": None}
     return {"dir": run_dir, "run": run, "agg": agg, "docs": _jsonl(run_dir / "scores" / "documents.jsonl"),
             "preds": [json.loads(p.read_text(encoding="utf-8")) for p in preds], "scores_verified": fresh,
+            "input_doc_result": input_doc_result,
             "inputs": [p for p in inputs if p.exists()]}
 
 
@@ -142,7 +163,9 @@ def headline_rows(label: str, r: dict) -> list[dict]:
         n_omitted = sum(d["n_omitted"] for d in ok)
         failed_rows = sum(d["n_gt"] for d in ds if not _ok(d))
         correct = _pct(n_correct, n_gt)
-        ci = (unc.get(rend) or {}).get("ci95")
+        u = unc.get(rend) or {}
+        # A percentile bootstrap over fewer than MIN_CLUSTERS contents is not a meaningful interval.
+        ci = u.get("ci95") if (u.get("n_clusters") or 0) >= MIN_CLUSTERS else None
         rows.append({
             "configuration": label, "split": split, "rendition": rend, "jobs": len(ds), "jobs_scored": len(ok),
             "jobs_failed_or_invalid": len(ds) - len(ok), "gt_rows": n_gt,
@@ -195,6 +218,20 @@ def detail_row(label: str, r: dict) -> dict:
     det, cor = o.get("detection") or {}, o.get("correct_record") or {}
     pt = o.get("page_traceability") or {}
     flags = fs.get("flag") or {}
+
+    # Provenance labels: separate scoring chain from input document verification
+    scores_ok = r["scores_verified"]
+    input_r = r.get("input_doc_result") or {}
+    input_ok = input_r.get("verified")
+    if scores_ok and input_ok:
+        prov_label = "yes (end-to-end)"
+    elif scores_ok and input_ok is None:
+        prov_label = "yes (scores only, input provenance not recorded)"
+    elif scores_ok:
+        prov_label = "yes (scores only, input verification failed)"
+    else:
+        prov_label = "legacy (no score manifest)"
+
     return {"configuration": label,
             "detection_p": _r3(det.get("precision")), "detection_r": _r3(det.get("recall")),
             "detection_f1": _r3(det.get("f1")), "correct_p": _r3(cor.get("precision")),
@@ -205,7 +242,8 @@ def detail_row(label: str, r: dict) -> dict:
             "docs_all_rows_correct": o.get("n_documents_all_rows_correct"),
             "docs_full_fidelity": o.get("n_documents_full_fidelity"),
             "page_traceability_pct": None if pt.get("accuracy") is None else round(100 * pt["accuracy"], 1),
-            "scores_verified": "yes" if r["scores_verified"] else "legacy"}
+            "scores_verified": prov_label,
+            "input_docs_verified": {True: "yes", False: "failed", None: "not recorded"}.get(input_ok, "unknown")}
 
 
 def cost_row(label: str, r: dict) -> dict:
@@ -227,6 +265,7 @@ def cost_row(label: str, r: dict) -> dict:
     disk = m.get("disk") or {}
     return {"configuration": label,
             "load_time_s": None if m.get("load_time_s") is None else round(m["load_time_s"], 2),
+            "ocr_load_time_s": None if m.get("ocr_load_time_s") is None else round(m["ocr_load_time_s"], 2),
             "first_request_s": None if first_doc is None else round(first_doc["pages"][0]["wall_s"], 2),
             "first_document_s": None if first_doc is None else round(first_doc["timing"]["end_to_end_s"], 2),
             "median_s_per_document": _med(per_doc), "median_s_per_page": _med(per_page),
@@ -235,8 +274,12 @@ def cost_row(label: str, r: dict) -> dict:
             "vram_peak_mib": m.get("vram_peak_mib_overall"), "vram_delta_mib": m.get("vram_delta_mib_overall"),
             "server_rss_peak_gib": _gib(m.get("server_rss_peak_bytes")),
             "pipeline_rss_peak_gib": _gib(m.get("pipeline_rss_peak_bytes")),
-            "deployment_gb": _gb(disk.get("deployment_bytes")), "model_files_gb": _gb(disk.get("model_files_bytes")),
-            "python_env_gb": _gb(disk.get("python_env_bytes")), "download_gb": _gb(m.get("download_bytes"))}
+            "ocr_process_peak_gib": _gib(m.get("ocr_process_peak_rss_bytes")),
+            "deployment_gb": _gb(disk.get("deployment_bytes")),
+            "model_runtime_gb": _gb(disk.get("model_runtime_bytes")),
+            "model_files_gb": _gb(disk.get("model_files_bytes")),
+            "python_env_gb": _gb(disk.get("python_env_bytes")),
+            "download_gb": _gb(m.get("download_bytes"))}
 
 
 # --------------------------------------------------------------------------- figure
@@ -264,7 +307,8 @@ def figure(headline: list[dict], cost: list[dict], colours: dict[str, str], out:
     a1.set_yticks(ys, [f"{r['configuration']} | {r.get('split')} | {r['rendition']}" for r in headline],
                   color=INK, fontsize=8)
     a1.set_xlim(0, 108)
-    a1.set_xlabel("Result rows correct (% of GT rows, strict, coherent docs) with 95% CI", color=INK2, fontsize=8.5)
+    a1.set_xlabel("Result rows correct (% of GT rows, strict, coherent docs); 95% CI with >= 5 contents",
+                  color=INK2, fontsize=8.5)
     for y, row in zip(ys, headline, strict=True):          # CI bars drawn from the formatted interval
         txt = row["correct_pct_ci"]
         if "[" in txt:
@@ -303,11 +347,28 @@ def _html_table(rows: list[dict]) -> str:
     return f"<table><tr>{head}</tr>{body}</table>"
 
 
-def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str) -> dict:
+def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
+                 allow_legacy: bool = False, publication: bool = False,
+                 dataset: Path | None = None) -> dict:
     if out.exists():
         raise SystemExit(f"{out} exists; reports are never overwritten")
-    runs = [load_run(d) for d in run_dirs]
+    runs = [load_run(d, allow_legacy=allow_legacy, dataset=dataset) for d in run_dirs]
     labels = _labels(runs)
+
+    # Publication mode: require end-to-end verified provenance for all runs
+    if publication:
+        for lab, r in zip(labels, runs, strict=True):
+            if not r["scores_verified"]:
+                raise SystemExit(
+                    f"--publication requires verified score provenance for all runs; "
+                    f"{lab} has no verified score manifest")
+            input_r = r.get("input_doc_result") or {}
+            if not input_r.get("verified"):
+                problems = "; ".join(input_r.get("problems", ["unknown"])[:3])
+                raise SystemExit(
+                    f"--publication requires verified input document provenance for all runs; "
+                    f"{lab}: {problems}")
+
     if len(labels) > len(SERIES):
         raise ValueError(f"{len(labels)} configurations > {len(SERIES)} palette colours: split the report")
     colours = dict(zip(labels, SERIES, strict=False))
@@ -319,9 +380,18 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str) -> di
     splits = sorted({row["split"] for row in tables["headline"] if row.get("split")})
     # Paths are redacted (repository root -> <repo>, home -> ~) so reports never carry personal paths.
     prov = [{"path": redact_home(p.as_posix()), "sha256": _sha(p)} for r in runs for p in r["inputs"]]
+    prov_verification = [{"configuration": lab,
+                          "scores_verified": bool(r["scores_verified"]),
+                          "input_verified": (r.get("input_doc_result") or {}).get("verified"),
+                          "publication_eligible": (bool(r["scores_verified"])
+                                                   and bool((r.get("input_doc_result") or {}).get("verified")))}
+                         for lab, r in zip(labels, runs, strict=True)]
     out.mkdir(parents=True)
     (out / "results.json").write_text(json.dumps({"title": title, "caveat": caveat, "notes": NOTES, "tables": tables,
-                                                  "runs": [r["run"]["run_id"] for r in runs], "provenance": prov},
+                                                  "runs": [r["run"]["run_id"] for r in runs],
+                                                  "publication_mode": publication,
+                                                  "provenance_verification": prov_verification,
+                                                  "provenance": prov},
                                                  indent=2) + "\n", encoding="utf-8", newline="\n")
     with (out / "results.csv").open("w", newline="", encoding="utf-8") as fh:
         cols = list(dict.fromkeys(k for r in tables["headline"] for k in r))
@@ -338,7 +408,11 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str) -> di
     md = [f"# {title}", "", f"> {caveat}", "", split_note, "", "![figure](figure.png)", ""]
     for heading, key in sections:
         md += [f"## {heading}", "", *_md_table(tables[key]), ""]
-    md += ["## Notes", "", *[f"- {n}" for n in NOTES], "", "## Provenance", "",
+    md += ["## Notes", "", *[f"- {n}" for n in NOTES], ""]
+    if publication:
+        md.append("> **Publication mode**: all runs have verified end-to-end provenance "
+                  "(scoring chain and input documents verified against dataset manifest and disk).\n")
+    md += ["## Provenance", "",
            *[f"- `{p['path']}` sha256 `{p['sha256']}`" for p in prov], ""]
     (out / "report.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
     img = base64.b64encode((out / "figure.png").read_bytes()).decode()
@@ -359,7 +433,9 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str) -> di
 
 
 def _cmd(args) -> int:
-    build_report([Path(p) for p in args.run_dirs], Path(args.out), args.title, args.caveat)
+    build_report([Path(p) for p in args.run_dirs], Path(args.out), args.title, args.caveat,
+                 allow_legacy=args.allow_legacy, publication=args.publication,
+                 dataset=Path(args.dataset) if args.dataset else None)
     print(f"report written to {args.out}")
     return 0
 
@@ -370,4 +446,10 @@ def register(sub) -> None:
     p.add_argument("--out", required=True, help="new output directory (must not exist)")
     p.add_argument("--title", required=True)
     p.add_argument("--caveat", default="Exploratory pilot on synthetic documents. Not clinical validation.")
+    p.add_argument("--allow-legacy", action="store_true",
+                   help="accept runs without score manifests (legacy, pre-0.6)")
+    p.add_argument("--publication", action="store_true",
+                   help="require verified input and score provenance for all runs")
+    p.add_argument("--dataset", default=None,
+                   help="dataset directory override for provenance verification")
     p.set_defaults(func=_cmd)

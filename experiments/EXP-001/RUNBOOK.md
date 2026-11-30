@@ -7,13 +7,12 @@ Approximate times are for the reference laptop (RTX 4050 6 GB).
 ## 0. Prerequisites
 - NVIDIA driver with CUDA 12.x support (`nvidia-smi` works), ~15 GB free disk.
 - [uv](https://docs.astral.sh/uv/) installed. Git.
-- The pinned runtime is the Windows x64 CUDA 12.4 build. On Linux, use the matching
-  `llama-<release>-bin-ubuntu-*.zip` asset: copy `configs/runtime-llamacpp-b12686.json`, change the
-  asset names and hashes, and point the run configs at it.
+- The default pinned runtime is the Windows x64 CUDA 12.4 build. On Linux, use the supplied
+  Linux CUDA 12.8 config and `--runtime-config` override described below; do not edit frozen configs.
 
 ## 1. Environment and self-checks (~3 min)
 ```
-uv sync --frozen
+uv sync --frozen --extra ocr
 uv run pytest
 uv run omai synth-verify --config datasets/labsynth/v0.2/config.json
 uv run omai env
@@ -35,10 +34,14 @@ and add `--runtime-config <that file>` to every `omai run`. The official Linux b
 rebuild (PDF and ground truth byte-identical to Windows; rasters differ, reported as warnings) and runtime
 verification; inference there fails on glibc 2.35.
 
-## 3. Quick tooling check (~3 min)
+## 3. Development end-to-end check (~4 min on the reference laptop)
 ```
-uv run omai run --config experiments/EXP-001/configs/runs/A-gemma4-e2b.json --split dev --limit 2 --out .tmp/check
+uv run python experiments/EXP-001/check_dev.py --out <new-directory-outside-git>
 ```
+This runs two dev documents through A and B-textlayer with Qwen, scores them, verifies provenance and
+builds `results.json`, `results.csv`, `report.md`, `report.html` and `figure.png`. It is an integration
+check only, not an accuracy result. Add `--include-ocr` (and invoke with `uv run --extra ocr python ...`)
+to include B-OCR and C on one shared artefact set; use `--models qwen3.5-4b gemma4-e2b` to check both models.
 
 ## 4. Development runs - DEV split only (prompt/rule development is allowed here)
 | Run | Command | Jobs | Time |
@@ -47,6 +50,9 @@ uv run omai run --config experiments/EXP-001/configs/runs/A-gemma4-e2b.json --sp
 | A, Qwen3.5-4B | `uv run omai run --config experiments/EXP-001/configs/runs/A-qwen3.5-4b.json --split dev` | 64 | ~60 min |
 | B-textlayer, Gemma | `uv run omai run --config experiments/EXP-001/configs/runs/B-textlayer-gemma4-e2b.json --split dev` | 32 (pdf) | ~20 min |
 | B-textlayer, Qwen | `uv run omai run --config experiments/EXP-001/configs/runs/B-textlayer-qwen3.5-4b.json --split dev` | 32 | ~30 min |
+| B-OCR, Gemma | `uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/B-ocr-gemma4-e2b.json --split dev` | 64 (png, scan) | measure in first dev run |
+| B-OCR, Qwen | `uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/B-ocr-qwen3.5-4b.json --split dev --ocr-artifacts <completed-B-OCR-run>` | 64 | reuses exact first-arm artefacts |
+| C, deterministic | `uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/C-ocr-rules.json --split dev --ocr-artifacts <completed-B-OCR-run>` | 64 | reuses exact B-OCR artefacts; no LLM |
 
 Each run writes `experiments/EXP-001/runs/dev/<run_id>/` (run.json, jobs.json ledger, predictions, server
 log, blank control) and scores itself (`scores/`). Useful options: `--docs C001-L1,X001-L2`,
@@ -72,29 +78,37 @@ uv run omai run --config experiments/EXP-001/configs/runs/A-gemma4-e2b.json --sp
 uv run omai run --config experiments/EXP-001/configs/runs/A-qwen3.5-4b.json --split holdout --allow-holdout
 uv run omai run --config experiments/EXP-001/configs/runs/B-textlayer-gemma4-e2b.json --split holdout --allow-holdout
 uv run omai run --config experiments/EXP-001/configs/runs/B-textlayer-qwen3.5-4b.json --split holdout --allow-holdout
+uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/B-ocr-gemma4-e2b.json --split holdout --allow-holdout
+uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/B-ocr-qwen3.5-4b.json --split holdout --allow-holdout --ocr-artifacts <gemma-B-OCR-run-dir>
+uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/C-ocr-rules.json --split holdout --allow-holdout --ocr-artifacts <gemma-B-OCR-run-dir>
 ```
+Replace the placeholder with the completed first B-OCR run directory. Verify that every B/C document and
+blank-control digest is identical before reporting results.
 The runner refuses the holdout split without `--allow-holdout`, with a dirty tree, or without an
 `exp001-freeze-*` tag on HEAD. Outputs go to `experiments/EXP-001/runs/official/`. Do not re-run a
 holdout configuration to "improve" it; any change requires a new freeze tag and is reported.
 
 ## 7. Reports (md + png + html + csv + json, one source)
 ```
-uv run omai report experiments/EXP-001/runs/official/<run_a> experiments/EXP-001/runs/official/<run_b> --out experiments/EXP-001/reports/<YYYY-MM-DD>_<name> --title "EXP-001 ..." --caveat "..."
+uv run omai report experiments/EXP-001/runs/official/<run_a> experiments/EXP-001/runs/official/<run_b> --out experiments/EXP-001/reports/<YYYY-MM-DD>_<name> --title "EXP-001 ..." --caveat "..." --publication --dataset datasets/labsynth/v0.2
 ```
-`--out` must be a new directory. Re-scoring a run after a scorer change:
+`--out` must be a new directory. `--publication` is a machine provenance gate, not permission to publish;
+human review is still mandatory. Re-scoring a run after a scorer change:
 `uv run omai score <run_dir> --dataset datasets/labsynth/v0.2`.
 
 ## Where to look in a run
 - `run.json`: configs (+ sha256), server args, prompt hash, dataset manifest hash, environment, git
   commit, measurements (load time, idle/peak device VRAM, peak server RSS).
-- `predictions/<doc>__<rendition>.json`: raw output per page, parsed output, status, timings.
+- `responses/*.json`: response saved immediately per page/attempt; `predictions/<doc>__<rendition>.json`:
+  scored raw output, parsed output, status and timings.
 - `scores/aggregate.json` (overall, by rendition / layout / split / content_kind),
   `records.jsonl` (one row per GT row or unmatched prediction), `anomalies.jsonl`
   (fidelity and detection per injected anomaly), `documents.jsonl`.
 
-## Not yet runnable
-B with OCR (Docling / PaddleOCR / RapidOCR), C (rules) and D (hybrid) are specified in the protocol but
-not implemented yet. Batch 1 = A + B-textlayer + B-OCR + C (D deferred); official runs wait for B-OCR and C.
+## Shared OCR order and deferred work
+B-OCR and C are runnable with the pinned RapidOCR baseline. Run one B-OCR arm without
+`--ocr-artifacts`; pass that completed run to the second B-OCR arm and C with `--ocr-artifacts` so all
+three consume identical document and blank-control digests. D (hybrid) remains deferred to batch 2.
 
 Holdout runs are complete runs only: `--docs`, `--limit`, `--renditions` and `--repeats` are refused on
 the holdout split.

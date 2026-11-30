@@ -1,4 +1,4 @@
-"""``omai score``: score a run directory against a dataset (scorer 0.3.0).
+"""``omai score``: score a run directory against a dataset (version: SCORER_VERSION in scoring.provenance).
 
 Run directory contract (written by runners, never by the scorer):
 
@@ -22,7 +22,6 @@ Derived outputs (regenerable, never edited by hand):
 
 from __future__ import annotations
 
-import hashlib
 import json
 import random
 from importlib import resources
@@ -31,9 +30,10 @@ from pathlib import Path
 import jsonschema
 
 from ..envinfo import redact_home
+from .provenance import SCORER_VERSION, DatasetGuard, write_manifest
 from .score import aggregate, score_document
 
-SCORER_VERSION = "0.4.0"
+__all__ = ["SCORER_VERSION", "score_run", "load_schema"]
 DEFAULT_SCHEMA = "extraction-0.2"
 BOOTSTRAP_B = 2000
 BOOTSTRAP_SEED = 20261126
@@ -48,12 +48,12 @@ def schema_errors(output: object, schema: dict) -> list[str]:
     return [e.message for e in v.iter_errors(output)][:20]
 
 
-def _gt_pages(dataset_dir: Path, doc_id: str) -> dict[str, int] | None:
-    ann = dataset_dir / "annotations" / f"{doc_id}.layout.json"
-    if not ann.exists():
+def _gt_pages(guard: DatasetGuard, doc_id: str) -> dict[str, int] | None:
+    rel = f"annotations/{doc_id}.layout.json"
+    if rel not in guard.files:                     # e.g. external datasets without render annotations
         return None
     pages = {}
-    for f in json.loads(ann.read_text(encoding="utf-8"))["fields"]:
+    for f in json.loads(guard.read(rel).read_text(encoding="utf-8"))["fields"]:
         parts = f["path"].split("/")
         if parts[0] == "results" and parts[2] == "value":
             pages[parts[1]] = f["page"]
@@ -95,32 +95,26 @@ def cluster_bootstrap(summaries: list[dict], num: str, den: str, b: int = BOOTST
             "n_clusters": len(ids), "resamples": b, "seed": BOOTSTRAP_SEED}
 
 
-def scored_inputs(run_dir: Path, schema_name: str) -> dict:
-    """sha256 of everything a score depends on, so that a report can refuse stale scores."""
-    def h(p: Path) -> str | None:
-        return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
-    schema_text = resources.files("omai.schemas").joinpath(f"{schema_name}.schema.json").read_bytes()
-    return {"jobs.json": h(run_dir / "jobs.json"),
-            "predictions": {f.name: h(f) for f in sorted((run_dir / "predictions").glob("*.json"))},
-            "schema": hashlib.sha256(schema_text).hexdigest(), "scorer_version": SCORER_VERSION}
-
-
-def score_run(run_dir: Path, dataset_dir: Path) -> dict:
+def score_run(run_dir: Path, dataset_dir: Path, *, allow_legacy: bool = False) -> dict:
     run_file = run_dir / "run.json"
     run_meta = json.loads(run_file.read_text(encoding="utf-8")) if run_file.exists() else {}
+    # The dataset is verified (manifest present, equal to the run's, files unmodified) before any use.
+    guard = DatasetGuard(dataset_dir, run_meta, allow_legacy=allow_legacy)
     # Runs record the contract they were produced under; runs predating the field used v0.1.
     schema_name = run_meta.get("output_schema", "extraction-0.1")
     schema = load_schema(schema_name)
-    summaries, records, anomalies = [], [], []
+    summaries, records, anomalies, gts = [], [], [], {}
     for doc_id, rendition in planned_jobs(run_dir):
         f = run_dir / "predictions" / f"{doc_id}__{rendition}.json"
         pred = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"status": "missing", "output": None}
-        gt = json.loads((dataset_dir / "gt" / f"{doc_id}.json").read_text(encoding="utf-8"))
+        if doc_id not in gts:
+            gts[doc_id] = json.loads(guard.read(f"gt/{doc_id}.json").read_text(encoding="utf-8"))
+        gt = gts[doc_id]
         output = pred.get("output")
         errs = schema_errors(output, schema) if output is not None else ["no parsed output"]
         res = score_document(gt, output, schema_valid=not errs, status=pred.get("status", "ok"),
                              extra={"rendition": rendition}, row_pages=pred.get("row_pages"),
-                             gt_pages=_gt_pages(dataset_dir, doc_id))
+                             gt_pages=_gt_pages(guard, doc_id))
         res["summary"]["schema_errors"] = errs
         summaries.append(res["summary"])
         records.extend(res["records"])
@@ -128,9 +122,8 @@ def score_run(run_dir: Path, dataset_dir: Path) -> dict:
 
     out = {
         "scorer_version": SCORER_VERSION,
-        "inputs": scored_inputs(run_dir, schema_name),
         "output_schema": schema_name,
-        "dataset_dir": redact_home(dataset_dir.as_posix()),
+        "dataset_dir": redact_home(dataset_dir.resolve().as_posix()),
         "n_planned_jobs": len(summaries),
         "lenient": {"overall": aggregate(summaries, records)},
         "by": {},
@@ -148,8 +141,7 @@ def score_run(run_dir: Path, dataset_dir: Path) -> dict:
             strict_r.extend(r for r in records
                             if r["doc_id"] == s["doc_id"] and r.get("rendition") == s.get("rendition"))
         else:
-            gt = json.loads((dataset_dir / "gt" / f"{s['doc_id']}.json").read_text(encoding="utf-8"))
-            empty = score_document(gt, None, schema_valid=False, status=s["status"],
+            empty = score_document(gts[s["doc_id"]], None, schema_valid=False, status=s["status"],
                                    extra={"rendition": s.get("rendition")})
             strict_s.append(empty["summary"])
             strict_r.extend(empty["records"])
@@ -170,6 +162,7 @@ def score_run(run_dir: Path, dataset_dir: Path) -> dict:
     _jsonl(sd / "documents.jsonl", summaries)
     _jsonl(sd / "anomalies.jsonl", anomalies)
     (sd / "aggregate.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
+    write_manifest(run_dir, guard, schema_name)        # last: hashes every input and every output above
     return out
 
 
@@ -180,7 +173,7 @@ def _jsonl(path: Path, rows: list[dict]) -> None:
 
 
 def _cmd(args) -> int:
-    out = score_run(Path(args.run_dir), Path(args.dataset).expanduser())
+    out = score_run(Path(args.run_dir), Path(args.dataset).expanduser(), allow_legacy=args.allow_legacy)
     o = out["strict_end_to_end"]["overall"]
     keys = ("n_documents", "n_status_ok", "n_schema_valid", "n_gt_records", "n_record_correct", "critical")
     print(json.dumps({k: o[k] for k in keys}, indent=2))
@@ -191,4 +184,6 @@ def register(sub) -> None:
     p = sub.add_parser("score", help="score a run directory against its planned jobs")
     p.add_argument("run_dir")
     p.add_argument("--dataset", required=True, help="dataset version directory")
+    p.add_argument("--allow-legacy", action="store_true",
+                   help="accept runs without dataset binding (pre-manifest runs)")
     p.set_defaults(func=_cmd)

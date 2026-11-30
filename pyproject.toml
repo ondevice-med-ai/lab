@@ -20,9 +20,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Added per pipeline when the pipeline is implemented (see docs/decisions/ADR-0004).
-# docling = ["docling==<pinned>"]
-# paddle  = ["paddleocr==<pinned>", "paddlepaddle==<pinned>"]
+# OCR is isolated from the scoring/reporting core. Exact versions are locked so
+# the shared B-OCR/C intermediate can be reproduced without a large ML stack.
+ocr = ["rapidocr==3.10.0", "onnxruntime==1.32.0"]
 
 [project.scripts]
 omai = "omai.cli:main"

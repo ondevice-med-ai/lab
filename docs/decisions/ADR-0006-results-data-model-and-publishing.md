@@ -6,7 +6,7 @@ Status: accepted (2026-11-25)
 One chain, no manual copies:
 
 ```
-run.json + predictions/*.json   (runner; raw, immutable)
+run.json + jobs.json + responses/*.json + predictions/*.json   (runner; raw, immutable)
         -> scores/records.jsonl, documents.jsonl, aggregate.json   (`omai score`; derived)
         -> results.json/csv, figure.png, report.md, report.html    (`omai report`; derived)
 ```
@@ -16,6 +16,9 @@ run.json + predictions/*.json   (runner; raw, immutable)
   environment snapshot (`omai env`: OS, CPU, RAM, GPU/driver, Python, packages, git commit/dirty).
 - `predictions/<doc_id>__<rendition>.json`: status, raw output, parsed output, timings (wall, server
   prefill/decode), per-request peak device VRAM and server RSS.
+- `responses/*.json`: every page/attempt response is persisted immediately, before parsing, so a later
+  parse failure or interruption does not discard the model response. `predictions/*.json` remains the
+  scored raw-output boundary; response hashes are retained as additional audit evidence.
 - `records.jsonl` is the atomic table (one row per GT row or unmatched prediction) for any later
   analysis; aggregates are recomputable from it.
 - `omai report` refuses to write into an existing directory and embeds sha256 provenance of every
@@ -28,6 +31,9 @@ run.json + predictions/*.json   (runner; raw, immutable)
   (`aggregate.json` > `inputs`); `omai report` refuses stale scores and marks legacy ones.
 - Cluster-bootstrap 95% intervals by content are computed by the scorer and shown in the headline.
 - Report provenance paths are redacted (no personal paths).
+- Scorer 0.6 verifies the exact inference input documents against the dataset manifest and disk, and
+  writes a score manifest covering scoring code, schema, ledger, predictions, dataset files and outputs.
+  `omai report --publication` refuses a run unless both score and inference-input provenance verify.
 - One experiment may feed several circumscribed publications (one finding / figure each), all generated
   by `omai report` from the same run directories; headline rows are never merged across splits.
 

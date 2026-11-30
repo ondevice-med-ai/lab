@@ -7,7 +7,10 @@ Implemented pipelines (llama.cpp, local only):
 * ``B-textlayer`` native-PDF text layer (pypdfium2) -> LLM (no vision projector) -> JSON. ``text_mode``
                   "layout" (default) keeps columns aligned with spaces; "plain" is pdfium's reading order.
                   Only applicable to the ``pdf`` rendition (digital-born documents).
-Families B (OCR), C and D are not implemented yet (see experiments/EXP-001/PROTOCOL.md).
+* ``B-OCR``       PNG/scan page images -> OCR artifact -> coordinate-preserving text -> LLM (no vision projector)
+                  -> JSON. OCR artifacts are immutable raw evidence stored before the LLM request.
+* ``C-ocr-rules`` persisted shared OCR artifact -> conservative geometric table rules -> JSON; no model.
+Family D is not implemented yet (see experiments/EXP-001/PROTOCOL.md).
 
 Validity safeguards enforced here:
 * systems only receive files from ``<dataset>/docs``; ground truth is read by the scorer afterwards;
@@ -62,8 +65,13 @@ def _write(path: Path, obj: dict) -> None:
 
 
 def _pages(dataset: Path, doc_id: str, rendition: str) -> list[Path]:
-    pages = sorted((dataset / "docs" / rendition).glob(f"{doc_id}_p*.*"),
-                   key=lambda p: int(p.stem.rsplit("_p", 1)[1]))
+    candidates = (dataset / "docs" / rendition).glob(f"{doc_id}_p*.*")
+    numbered = []
+    for path in candidates:
+        suffix = path.stem.removeprefix(f"{doc_id}_p")
+        if suffix.isdecimal():
+            numbered.append((int(suffix), path))
+    pages = [path for _, path in sorted(numbered)]
     if not pages:
         raise FileNotFoundError(f"no pages for {doc_id} in {rendition}")
     return pages
@@ -137,43 +145,411 @@ def _merge(parts: list[object | None]) -> object | None:
 
 
 def _dir_bytes(path: Path) -> int:
-    return sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
+    # Count regular file bytes once; shared-library symlinks are not additional payloads.
+    return sum(f.stat().st_size for f in path.rglob("*") if not f.is_symlink() and f.is_file())
 
 
-def _build_inputs(cfg: dict, prompt: str, dataset: Path, doc_id: str, rendition: str) -> tuple[list, list, float]:
-    """Return (request contents, page number per request, preprocessing seconds). Preprocessing (file read,
-    base64 encoding or text-layer extraction) is timed separately from inference."""
+def _process_peak_rss_bytes() -> int | None:
+    """Lifetime peak resident memory of THIS process (the runner, where in-process OCR executes)."""
+    try:
+        import psutil
+        info = psutil.Process().memory_info()
+        if getattr(info, "peak_wset", None):                      # Windows: peak working set
+            return int(info.peak_wset)
+        import resource  # POSIX: ru_maxrss (KiB on Linux)
+        return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) * 1024
+    except Exception:
+        return None
+
+
+def _per_page_seconds(total_seconds: float, n_pages: int) -> float:
+    """Return a document timing normalised by real input pages, never LLM requests.
+
+    B-OCR emits one text request for a whole OCR artefact, which may contain more
+    than one source page.  Its per-page denominator is therefore the artefact's
+    page count rather than the number of llama.cpp requests.
+    """
+    if isinstance(n_pages, bool) or not isinstance(n_pages, int) or n_pages < 1:
+        raise ValueError("n_pages must be a positive integer")
+    return total_seconds / n_pages
+
+
+def _source_page_count(manifest: dict, doc_id: str, artifact_info: dict | None = None) -> int:
+    matches = [d for d in manifest["documents"] if d["doc_id"] == doc_id]
+    if len(matches) != 1 or not isinstance(matches[0].get("n_pages"), int) or matches[0]["n_pages"] < 1:
+        raise ValueError(f"invalid manifest page count for {doc_id}")
+    n_pages = matches[0]["n_pages"]
+    if artifact_info is not None and artifact_info["n_pages"] != n_pages:
+        raise ValueError("OCR artifact page count differs from the dataset manifest")
+    return n_pages
+
+
+def _verify_input_documents(dataset: Path, manifest: dict, pipeline: str,
+                            jobs: list[tuple[str, str]]) -> dict:
+    """Verify only selected document bytes, never open GT/content/annotations before inference."""
+    listed = {f["path"]: f["sha256"] for f in manifest["files"]}
+    documents = {d["doc_id"]: d for d in manifest["documents"]}
+    checked = {}
+    root = (dataset / "docs").resolve()
+    for doc_id, rendition in jobs:
+        if pipeline in ("A", "B-OCR", "C-ocr-rules"):
+            if rendition == "pdf" or not any(
+                    rel.startswith(f"docs/{rendition}/{doc_id}_p") for rel in listed):
+                raise SystemExit(f"{pipeline} accepts image renditions listed in the dataset manifest only")
+            paths = _pages(dataset, doc_id, rendition)
+            if any(p.suffix.lower() not in (".png", ".jpg", ".jpeg") for p in paths):
+                raise SystemExit("unsupported image format")
+            if [int(p.stem.rsplit("_p", 1)[1]) for p in paths] != list(
+                    range(1, documents[doc_id]["n_pages"] + 1)):
+                raise SystemExit(f"missing or unexpected pages for {doc_id}")
+        else:
+            if pipeline != "B-textlayer" or rendition != "pdf":
+                raise SystemExit(
+                    "implemented pipelines: A (png/scan), B-textlayer (pdf), B-OCR/C-ocr-rules (png/scan)"
+                )
+            paths = [dataset / "docs" / "pdf" / f"{doc_id}.pdf"]
+        for p in paths:
+            if not p.resolve().is_relative_to(root):
+                raise SystemExit(f"document escapes dataset docs: {p.name}")
+            rel = p.relative_to(dataset).as_posix()
+            if rel not in listed or not p.is_file() or sha256(p) != listed[rel]:
+                raise SystemExit(f"document missing, unlisted or modified: {rel}")
+            checked[rel] = listed[rel]
+    return {"manifest_sha256": sha256(dataset / "manifest.json"), "files": dict(sorted(checked.items()))}
+
+
+def _build_inputs(
+    cfg: dict,
+    prompt: str,
+    dataset: Path,
+    doc_id: str,
+    rendition: str,
+    run_dir: Path | None = None,
+    ocr_engine: object | None = None,
+    ocr_artifacts: Path | None = None,
+    ocr_source_run: dict | None = None,
+) -> tuple[list, list, float, dict | None]:
+    """Return request contents, page numbers, preprocessing seconds and optional OCR provenance.
+
+    Preprocessing (file read, base64 encoding, OCR, or text-layer extraction) is timed separately from inference.
+    """
     t0 = time.perf_counter()
     if cfg["pipeline"] == "A":
         pages = _pages(dataset, doc_id, rendition)
         contents = [[image_part(p), {"type": "text", "text": prompt}] for p in pages]
         page_numbers = [int(p.stem.rsplit("_p", 1)[1]) for p in pages]
+        artifact_info = None
+    elif cfg["pipeline"] == "B-OCR":
+        if rendition not in ("png", "scan"):
+            raise SystemExit("B-OCR only applies to png and scan renditions")
+        if run_dir is None:
+            raise ValueError("B-OCR requires a run directory for immutable OCR evidence")
+        # Keep the optional OCR runtime entirely out of ordinary runner imports.
+        from . import ocr
+
+        pages = _pages(dataset, doc_id, rendition)
+        reused = ocr_artifacts is not None
+        if reused:
+            artifact = _load_shared_ocr_artifact(ocr_artifacts, doc_id, rendition, pages, ocr_source_run)
+        else:
+            artifact = ocr.build_artifact(doc_id, rendition, pages,
+                                          engine_factory=(lambda: ocr_engine) if ocr_engine is not None else None)
+        artifact_path = run_dir / "ocr" / f"{doc_id}__{rendition}.ocr.json"
+        ocr.save_artifact(artifact_path, artifact)       # persist before the LLM request
+        text = ocr.layout_text(artifact)
+        contents = [[{"type": "text", "text": f"{prompt}\n\nREPORT TEXT:\n{text}"}]]
+        page_numbers = [None]
+        artifact_info = {"path": artifact_path.relative_to(run_dir).as_posix(), "digest": artifact["digest"],
+                         "n_pages": len(artifact["pages"]),
+                         "source": "reused" if reused else "generated",
+                         "page_input_hashes": {p["source_path"]: p["sha256"] for p in artifact["pages"]}}
     else:
         if rendition != "pdf":
             raise SystemExit("B-textlayer only applies to the pdf rendition")
         text = _pdf_text(dataset / "docs" / "pdf" / f"{doc_id}.pdf", cfg.get("text_mode", "layout"))
         contents = [[{"type": "text", "text": f"{prompt}\n\nREPORT TEXT:\n{text}"}]]
         page_numbers = [None]
-    return contents, page_numbers, time.perf_counter() - t0
+        artifact_info = None
+    elapsed = time.perf_counter() - t0
+    if cfg["pipeline"] == "B-OCR" and ocr_artifacts is not None:
+        # Reuse exact bytes, but retain the original measured OCR cost in end-to-end latency.
+        elapsed += artifact["timing"]["total_seconds"]
+    return contents, page_numbers, elapsed, artifact_info
+
+
+def _ocr_source_dir(path: Path) -> Path:
+    root = path.expanduser().resolve()
+    return root / "ocr" if (root / "ocr").is_dir() else root
+
+
+def _ocr_source_run(path: Path) -> dict:
+    artifact_dir = _ocr_source_dir(path)
+    run_file = artifact_dir.parent / "run.json"
+    try:
+        source_run = json.loads(run_file.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError("--ocr-artifacts must reference a completed B-OCR run or its ocr directory") from exc
+    measurements = source_run.get("measurements") or {}
+    if source_run.get("pipeline") != "B-OCR" or not source_run.get("finished_utc") or measurements.get("failure"):
+        raise ValueError("shared OCR source is not a successfully completed B-OCR run")
+    return source_run
+
+
+def _ocr_artifact_filename(doc_id: str, rendition: str) -> str:
+    return "__blank__.ocr.json" if doc_id == "__blank__" else f"{doc_id}__{rendition}.ocr.json"
+
+
+def _verify_shared_ocr_source(source: Path, split: str, jobs: list[tuple[str, str]],
+                              freeze: dict | None = None) -> dict:
+    source_run = _ocr_source_run(source)
+    if source_run.get("split") != split:
+        raise ValueError(f"shared OCR source split {source_run.get('split')!r} does not match {split!r}")
+    if freeze is not None and (source_run.get("freeze") or {}).get("commit") != freeze.get("commit"):
+        raise ValueError("shared OCR source was produced under a different freeze commit")
+    expected = {f"{doc_id}__{rendition}" for doc_id, rendition in jobs} | {"__blank__"}
+    recorded = source_run.get("ocr_artifacts") or {}
+    missing = sorted(expected - set(recorded))
+    if missing:
+        raise ValueError(f"shared OCR source is incomplete for this run: {', '.join(missing[:3])}")
+    return source_run
+
+
+def _load_shared_ocr_artifact(source: Path, doc_id: str, rendition: str, pages: list[Path],
+                              source_run: dict | None = None) -> dict:
+    """Load an exact precomputed OCR artifact and bind it to the selected source page bytes."""
+    from . import ocr
+
+    source_run = source_run or _ocr_source_run(source)
+    artifact = ocr.load_artifact(_ocr_source_dir(source) / _ocr_artifact_filename(doc_id, rendition))
+    if artifact["doc_id"] != doc_id or artifact["rendition"] != rendition:
+        raise ValueError("shared OCR artifact identity does not match the selected job")
+    expected = {_relative_doc_label(path): sha256(path) for path in pages}
+    observed = {page["source_path"]: page["sha256"] for page in artifact["pages"]}
+    if observed != expected:
+        raise ValueError("shared OCR artifact input pages do not match the selected document bytes")
+    key = "__blank__" if doc_id == "__blank__" else f"{doc_id}__{rendition}"
+    recorded = (source_run.get("ocr_artifacts") or {}).get(key)
+    if not isinstance(recorded, dict) or recorded.get("digest") != artifact["digest"]:
+        raise ValueError("shared OCR artifact digest is not bound to the source run metadata")
+    return artifact
+
+
+def _relative_doc_label(path: Path) -> str:
+    parts = path.parts
+    index = next((i for i, part in enumerate(parts) if part.casefold() == "docs"), None)
+    return Path(*parts[index:]).as_posix() if index is not None else path.name
 
 
 def _blank_inputs(cfg: dict, prompt: str, run_dir: Path) -> list:
-    """Negative control: a blank page (A) or an empty text layer (B). Expected output: zero results."""
+    """Negative control for non-OCR paths; B-OCR must use ``_blank_ocr_inputs``."""
     if cfg["pipeline"] == "A":
         from PIL import Image
         blank = run_dir / "controls" / "blank_p1.png"
         blank.parent.mkdir(parents=True, exist_ok=True)
         Image.new("RGB", (1654, 2339), "white").save(blank)
         return [[image_part(blank), {"type": "text", "text": prompt}]]
-    return [[{"type": "text", "text": f"{prompt}\n\nREPORT TEXT:\n--- page 1 ---\n"}]]
+    if cfg["pipeline"] == "B-textlayer":
+        return [[{"type": "text", "text": f"{prompt}\n\nREPORT TEXT:\n--- page 1 ---\n"}]]
+    if cfg["pipeline"] == "B-OCR":
+        raise ValueError("B-OCR blank control requires _blank_ocr_inputs and a cached OCR engine")
+    raise ValueError(f"unsupported pipeline blank control: {cfg['pipeline']}")
+
+
+def _blank_ocr_inputs(prompt: str, run_dir: Path, ocr_engine: object | None,
+                      ocr_artifacts: Path | None = None,
+                      ocr_source_run: dict | None = None) -> tuple[list, dict, int]:
+    """Create and preserve B-OCR's blank-page evidence before its negative-control request."""
+    from PIL import Image
+
+    from . import ocr
+
+    blank = run_dir / "controls" / "blank_p1.png"
+    blank.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (1654, 2339), "white").save(blank)
+    reused = ocr_artifacts is not None
+    if reused:
+        artifact = _load_shared_ocr_artifact(ocr_artifacts, "__blank__", "png", [blank], ocr_source_run)
+    else:
+        artifact = ocr.build_artifact("__blank__", "png", [blank], engine_factory=lambda: ocr_engine)
+    artifact_path = run_dir / "ocr" / "__blank__.ocr.json"
+    ocr.save_artifact(artifact_path, artifact)
+    info = {"path": artifact_path.relative_to(run_dir).as_posix(), "digest": artifact["digest"],
+            "n_pages": len(artifact["pages"]),
+            "source": "reused" if reused else "generated",
+            "page_input_hashes": {p["source_path"]: p["sha256"] for p in artifact["pages"]}}
+    token_count = sum(len(page["tokens"]) for page in artifact["pages"])
+    contents = [[{"type": "text", "text": f"{prompt}\n\nREPORT TEXT:\n{ocr.layout_text(artifact)}"}]]
+    return contents, info, token_count
+
+
+def _run_rules_pipeline(config_path: Path, cfg: dict, dataset: Path, manifest: dict, split: str,
+                        out_root: Path, jobs: list[tuple[str, str]], rends: list[str], freeze: dict | None,
+                        input_documents: dict, repeats: int, ocr_artifacts: Path, ocr_source_run: dict) -> Path:
+    """Execute pipeline C from a precomputed, byte-identical OCR artifact set."""
+    from . import ocr
+    from .rules import PARSER_VERSION, parse_artifact
+
+    if cfg.get("parser_version") != PARSER_VERSION:
+        raise SystemExit(f"run config parser_version {cfg.get('parser_version')!r} != code {PARSER_VERSION!r}")
+
+    run_id = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}_{cfg['id']}_{split}_{uuid.uuid4().hex[:6]}"
+    run_dir = out_root / run_id
+    (run_dir / "predictions").mkdir(parents=True)
+    _write(run_dir / "jobs.json", {"jobs": [{"doc_id": d, "rendition": r} for d, r in jobs],
+                                    "repeats": repeats})
+    meta = {
+        "run_id": run_id, "kind": "official" if split == "holdout" else "development",
+        "official": split == "holdout", "pipeline": cfg["pipeline"], "run_config": cfg,
+        "run_config_sha256": sha256(config_path), "model_config": None, "runtime_config": None,
+        "runtime_check": None, "runtime_version_output": [], "server_args": [],
+        "prompt_file": None, "prompt_sha256": None, "output_schema": cfg["output_schema"],
+        "dataset": dataset.as_posix(), "dataset_manifest_sha256": sha256(dataset / "manifest.json"),
+        "split": split, "input_documents": input_documents, "renditions": rends, "n_jobs": len(jobs),
+        "repeats": repeats, "freeze": freeze, "decoding": None,
+        "started_utc": datetime.now(UTC).isoformat(timespec="seconds"), "environment": snapshot(),
+        "ocr_source": {"mode": "reused exact artifact set", "path": redact_home(str(ocr_artifacts.resolve()))},
+        "ocr_artifacts": {}, "ocr_lines_version": ocr.LINES_VERSION, "parser_version": PARSER_VERSION,
+    }
+    measurements: dict = {
+        "load_time_s": 0.0,
+        "ocr_load_time_s": (ocr_source_run.get("measurements") or {}).get("ocr_load_time_s"),
+        "ocr_process_peak_rss_bytes": (ocr_source_run.get("measurements") or {}).get("ocr_process_peak_rss_bytes"),
+        "ocr_process_peak_rss_scope": "from the OCR source run (artefacts reused here)",
+        "idle_vram_mib_before_load": None,
+        "vram_peak_mib_during_load": None, "vram_peak_mib_overall": None, "vram_delta_mib_overall": None,
+        "server_rss_peak_bytes": None, "gpu_sampling_error": None,
+        "disk": {"model_files_bytes": 0, "runtime_dir_bytes": 0, "model_runtime_bytes": 0,
+                 "python_env_bytes": _dir_bytes(Path(sys.prefix))},
+        "download_bytes": None, "download_scope": "Python OCR/parser packages; package downloads not measured",
+        "download_missing_reason": "Python package downloads not measured", "download_total_bytes": None,
+        "download_total_missing_reason": "Python package downloads not measured",
+    }
+    measurements["disk"]["deployment_bytes"] = measurements["disk"]["python_env_bytes"]
+    measurements["disk"]["scope"] = "regular file bytes: current Python environment (OCR + parser)"
+    _write(run_dir / "run.json", meta)
+    done: set[tuple[str, str]] = set()
+    sampler = TreeRssSampler([os.getpid()])
+    try:
+        sampler.start()
+        for index, (doc_id, rendition) in enumerate(jobs, start=1):
+            artifact_info = None
+            try:
+                started = time.perf_counter()
+                source_pages = _pages(dataset, doc_id, rendition)
+                artifact = _load_shared_ocr_artifact(
+                    ocr_artifacts, doc_id, rendition, source_pages, ocr_source_run)
+                artifact_path = run_dir / "ocr" / f"{doc_id}__{rendition}.ocr.json"
+                ocr.save_artifact(artifact_path, artifact)
+                reuse_s = time.perf_counter() - started
+                artifact_info = {
+                    "path": artifact_path.relative_to(run_dir).as_posix(), "digest": artifact["digest"],
+                    "n_pages": len(artifact["pages"]), "source": "reused",
+                    "page_input_hashes": {p["source_path"]: p["sha256"] for p in artifact["pages"]},
+                }
+                meta["ocr_artifacts"][f"{doc_id}__{rendition}"] = artifact_info
+                _write(run_dir / "run.json", meta)
+                attempts = []
+                for attempt in range(repeats):
+                    parse_started = time.perf_counter()
+                    output = parse_artifact(artifact)
+                    structure_s = time.perf_counter() - parse_started
+                    raw_output = json.dumps(output, ensure_ascii=False, separators=(",", ":"))
+                    response = {"status": "ok", "raw_output": raw_output, "wall_s": structure_s,
+                                "phase": "first_request_after_load" if index == 1 and attempt == 0 else "subsequent",
+                                "t0": parse_started, "t1": time.perf_counter(), "vram_peak_mib": None,
+                                "rss_peak_bytes": None, "usage": None}
+                    _write(run_dir / "responses" / f"{doc_id}__{rendition}__a{attempt + 1}_p1.json", response)
+                    attempts.append({"output": output, "raw_output": raw_output, "response": response,
+                                     "structure_s": structure_s})
+                first = attempts[0]
+                n_pages = _source_page_count(manifest, doc_id, artifact_info)
+                preprocess_s = artifact["timing"]["total_seconds"] + reuse_s
+                e2e = preprocess_s + first["structure_s"]
+                pred = {"doc_id": doc_id, "rendition": rendition, "status": "ok",
+                        "raw_output": first["raw_output"], "output": first["output"], "row_pages": None,
+                        "pages": [first["response"]], "n_pages": n_pages, "ocr_artifact": artifact_info,
+                        "timing": {"preprocess_s": preprocess_s, "artifact_reuse_s": reuse_s,
+                                   "inference_s": first["structure_s"], "structure_s": first["structure_s"],
+                                   "end_to_end_s": e2e,
+                                   "end_to_end_s_per_page": _per_page_seconds(e2e, n_pages),
+                                   "first_request_after_load": index == 1,
+                                   "warm_repeats_inference_s": [a["structure_s"] for a in attempts[1:]]},
+                        "repeats_outputs_identical": all(a["raw_output"] == first["raw_output"]
+                                                         for a in attempts[1:]) if repeats > 1 else None,
+                        "wall_s": e2e}
+            except SystemExit:
+                raise
+            except Exception as exc:
+                pred = {"doc_id": doc_id, "rendition": rendition, "status": "error", "error": repr(exc),
+                        "raw_output": None, "output": None}
+                if artifact_info is not None:
+                    pred["ocr_artifact"] = artifact_info
+            _write(run_dir / "predictions" / f"{doc_id}__{rendition}.json", pred)
+            done.add((doc_id, rendition))
+            count = len(pred["output"].get("results") or []) if isinstance(pred.get("output"), dict) else None
+            print(f"[{index}/{len(jobs)}] {doc_id} {rendition}: {pred['status']}, "
+                  f"{pred.get('wall_s', 0):.1f}s, results={count}", flush=True)
+
+        blank = run_dir / "controls" / "blank_p1.png"
+        blank.parent.mkdir(parents=True, exist_ok=True)
+        from PIL import Image
+        Image.new("RGB", (1654, 2339), "white").save(blank)
+        blank_artifact = _load_shared_ocr_artifact(
+            ocr_artifacts, "__blank__", "png", [blank], ocr_source_run)
+        blank_path = run_dir / "ocr" / "__blank__.ocr.json"
+        ocr.save_artifact(blank_path, blank_artifact)
+        blank_info = {"path": blank_path.relative_to(run_dir).as_posix(), "digest": blank_artifact["digest"],
+                      "n_pages": len(blank_artifact["pages"]), "source": "reused",
+                      "page_input_hashes": {p["source_path"]: p["sha256"] for p in blank_artifact["pages"]}}
+        meta["ocr_artifacts"]["__blank__"] = blank_info
+        blank_output = parse_artifact(blank_artifact)
+        blank_raw = json.dumps(blank_output, ensure_ascii=False, separators=(",", ":"))
+        _write(run_dir / "responses" / "__blank____png__a1_p1.json",
+               {"status": "ok", "raw_output": blank_raw, "wall_s": 0.0, "phase": "subsequent"})
+        measurements["blank_control"] = {
+            "status": "ok", "n_results": len(blank_output["results"]),
+            "n_document_fields_fabricated": sum(v is not None for v in blank_output["document"].values()),
+            "raw_output": blank_raw,
+            "ocr_token_count": sum(len(page["tokens"]) for page in blank_artifact["pages"]),
+            "ocr_artifact_digest": blank_artifact["digest"],
+        }
+    except BaseException as exc:
+        measurements["failure"] = repr(exc)
+        for doc_id, rendition in jobs:
+            if (doc_id, rendition) not in done:
+                _write(run_dir / "predictions" / f"{doc_id}__{rendition}.json",
+                       {"doc_id": doc_id, "rendition": rendition, "status": "not_run", "error": repr(exc),
+                        "raw_output": None, "output": None})
+        raise
+    finally:
+        sampler.stop()
+        measurements["pipeline_rss_peak_bytes"] = max((v for _, v in sampler.samples), default=None)
+        measurements["pipeline_rss_scope"] = "sum of process-tree RSS, includes artifact loading and parsing"
+        meta |= {"measurements": measurements, "finished_utc": datetime.now(UTC).isoformat(timespec="seconds")}
+        _write(run_dir / "run.json", meta)
+        try:
+            score_run(run_dir, dataset)
+        except BaseException as scoring_error:
+            measurements["scoring_failure"] = repr(scoring_error)
+            _write(run_dir / "run.json", meta)
+            if "failure" not in measurements:
+                raise
+    aggregate = json.loads((run_dir / "scores" / "aggregate.json").read_text(encoding="utf-8"))
+    overall = aggregate["strict_end_to_end"]["overall"]
+    print(json.dumps({key: overall[key] for key in (
+        "n_documents", "n_status_ok", "n_schema_valid", "n_gt_records", "n_record_correct", "critical", "anomalies"
+    )}, indent=1))
+    print(f"blank control: {measurements.get('blank_control')}")
+    print(f"run dir: {run_dir}")
+    return run_dir
 
 
 def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list[str] | None,
         renditions: list[str] | None, allow_holdout: bool, limit: int | None, repeats: int = 1,
-        runtime_config: str | None = None) -> Path:
+        runtime_config: str | None = None, ocr_artifacts: Path | None = None) -> Path:
     cfg = json.loads(config_path.read_text(encoding="utf-8"))
-    mcfg = json.loads(Path(cfg["model_config"]).read_text(encoding="utf-8"))
-    rcfg = json.loads(Path(runtime_config or cfg["runtime_config"]).read_text(encoding="utf-8"))
+    if repeats < 1 or (limit is not None and limit < 1):
+        raise SystemExit("--repeats and --limit must be positive")
     manifest = json.loads((dataset / "manifest.json").read_text(encoding="utf-8"))
     freeze = None
     if split == "holdout":
@@ -193,6 +569,23 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
     if not jobs:
         raise SystemExit("nothing to run")
 
+    input_documents = _verify_input_documents(dataset, manifest, cfg["pipeline"], jobs)
+    shared_ocr_run = (_verify_shared_ocr_source(ocr_artifacts, split, jobs, freeze)
+                      if ocr_artifacts is not None else None)
+
+    if cfg["pipeline"] == "C-ocr-rules":
+        if ocr_artifacts is None:
+            raise SystemExit("C-ocr-rules requires --ocr-artifacts from a completed B-OCR run")
+        if runtime_config is not None:
+            raise SystemExit("C-ocr-rules does not use --runtime-config")
+        return _run_rules_pipeline(config_path, cfg, dataset, manifest, split, out_root, jobs, rends, freeze,
+                                   input_documents, repeats, ocr_artifacts, shared_ocr_run)
+    if cfg["pipeline"] not in ("A", "B-textlayer", "B-OCR"):
+        raise SystemExit(f"unsupported pipeline: {cfg['pipeline']}")
+
+    mcfg = json.loads(Path(cfg["model_config"]).read_text(encoding="utf-8"))
+    rcfg = json.loads(Path(runtime_config or cfg["runtime_config"]).read_text(encoding="utf-8"))
+
     weights = model_path(mcfg, "weights")
     mmproj = model_path(mcfg, "mmproj") if cfg["pipeline"] == "A" else None
     used_model_files = [p for p in (weights, mmproj) if p is not None]
@@ -208,8 +601,9 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
 
     schema = load_schema(cfg["output_schema"])
     prompt = Path(cfg["prompt"]).read_text(encoding="utf-8")
-    if cfg["pipeline"] == "B-textlayer":
-        assert TEXT_PROMPT_SWAP[0] in prompt
+    if cfg["pipeline"] in ("B-textlayer", "B-OCR"):
+        if TEXT_PROMPT_SWAP[0] not in prompt:
+            raise SystemExit("text pipeline prompt is missing the expected image-input instruction")
         prompt = prompt.replace(*TEXT_PROMPT_SWAP)
     run_id = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}_{cfg['id']}_{split}_{uuid.uuid4().hex[:6]}"
     run_dir = out_root / run_id
@@ -231,16 +625,21 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         "server_args": scfg.args(0)[1:], "prompt_file": cfg["prompt"], "prompt_sha256": sha256(Path(cfg["prompt"])),
         "output_schema": cfg["output_schema"], "dataset": dataset.as_posix(),
         "dataset_manifest_sha256": sha256(dataset / "manifest.json"), "split": split,
+        "input_documents": input_documents,
         "renditions": rends, "n_jobs": len(jobs), "repeats": repeats, "freeze": freeze,
         "decoding": {"temperature": 0, "top_k": 1, **dec, "json_schema_constrained": True},
         "started_utc": datetime.now(UTC).isoformat(timespec="seconds"), "environment": snapshot(),
     }
+    if cfg["pipeline"] == "B-OCR":
+        from .ocr import LINES_VERSION
+
+        meta["ocr_artifacts"] = {}
+        meta["ocr_lines_version"] = LINES_VERSION
+        meta["ocr_source"] = {"mode": "reused exact artifact set", "path": redact_home(str(ocr_artifacts.resolve()))} \
+            if ocr_artifacts is not None else {"mode": "generated in this run"}
     _write(run_dir / "run.json", meta)
 
-    gpu = GpuSampler().start()
-    deadline = time.perf_counter() + 10
-    while len(gpu.samples) < 3 and time.perf_counter() < deadline:
-        time.sleep(0.2)
+    gpu = GpuSampler()
     idle = max((v for _, v in gpu.samples), default=None)
     t_start = time.perf_counter()
     measurements: dict = {
@@ -248,12 +647,27 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         "disk": {"model_files_bytes": sum(p.stat().st_size for p in used_model_files),
                  "runtime_dir_bytes": _dir_bytes(rdir)},
     }
-    measurements["disk"]["deployment_bytes"] = sum(measurements["disk"].values())
+    if cfg["pipeline"] == "B-OCR" and ocr_artifacts is not None:
+        src_m = shared_ocr_run.get("measurements") or {}
+        measurements["ocr_load_time_s"] = src_m.get("ocr_load_time_s")
+        # OCR memory is not re-measured when artefacts are reused: carried over from the source run, labelled.
+        measurements["ocr_process_peak_rss_bytes"] = src_m.get("ocr_process_peak_rss_bytes")
+        measurements["ocr_process_peak_rss_scope"] = "from the OCR source run (artefacts reused here)"
+    measurements["disk"]["model_runtime_bytes"] = sum(measurements["disk"].values())
     # Reported separately: the harness's Python environment (needed by in-process OCR pipelines) and the
     # total download of the pinned artefacts used by this run.
     measurements["disk"]["python_env_bytes"] = _dir_bytes(Path(sys.prefix))
-    measurements["download_bytes"] = measurements["disk"]["model_files_bytes"] + sum(
-        a.get("bytes") or 0 for a in rcfg.get("assets", []))
+    measurements["disk"]["deployment_bytes"] = (measurements["disk"]["model_runtime_bytes"]
+                                               + measurements["disk"]["python_env_bytes"])
+    measurements["disk"]["scope"] = "regular file bytes: used models + runtime + current Python environment"
+    assets = rcfg.get("assets", [])
+    sizes_known = bool(assets) and all(isinstance(a.get("bytes"), int) and a["bytes"] >= 0 for a in assets)
+    measurements["download_bytes"] = (measurements["disk"]["model_files_bytes"] + sum(a["bytes"] for a in assets)
+                                      if sizes_known else None)
+    measurements["download_scope"] = "used model files + runtime archives; excludes Python packages"
+    measurements["download_missing_reason"] = None if sizes_known else "runtime archive sizes not fully recorded"
+    measurements["download_total_bytes"] = None
+    measurements["download_total_missing_reason"] = "Python package downloads not measured"
     n_req = 0
     done: set[tuple[str, str]] = set()
 
@@ -267,20 +681,50 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         n_req += 1
         return res
 
+    pipeline_rss = TreeRssSampler([os.getpid()])
+    srv = LlamaServer(scfg, run_dir / "llama-server.log", gpu)
     try:
-        with LlamaServer(scfg, run_dir / "llama-server.log", gpu) as srv:
-            pipeline_rss = TreeRssSampler([os.getpid(), srv.proc.pid]).start()
+        gpu.start()
+        deadline = time.perf_counter() + 10
+        while len(gpu.samples) < 3 and time.perf_counter() < deadline and not gpu.error:
+            time.sleep(0.2)
+        idle = max((v for _, v in gpu.samples), default=None)
+        measurements["idle_vram_mib_before_load"] = idle
+        pipeline_rss.start()       # root descendants include llama-server as soon as it starts
+        t_start = time.perf_counter()
+        with srv:
             measurements |= {"load_time_s": srv.load_time_s,
                              "vram_peak_mib_during_load": gpu.peak_between(t_start, time.perf_counter())}
+            ocr_engine = None
+            if cfg["pipeline"] == "B-OCR" and ocr_artifacts is None:
+                from . import ocr
+
+                ocr_started = time.perf_counter()
+                try:
+                    ocr_engine = ocr.create_engine()
+                finally:
+                    measurements["ocr_load_time_s"] = time.perf_counter() - ocr_started
             for i, (doc_id, rendition) in enumerate(jobs, start=1):
                 if srv.proc.poll() is not None:
                     raise RuntimeError(f"llama-server exited with code {srv.proc.returncode}")
+                artifact_info = None
                 try:
-                    contents, page_numbers, prep_s = _build_inputs(cfg, prompt, dataset, doc_id, rendition)
+                    contents, page_numbers, prep_s, artifact_info = _build_inputs(
+                        cfg, prompt, dataset, doc_id, rendition, run_dir, ocr_engine, ocr_artifacts,
+                        shared_ocr_run)
+                    if artifact_info is not None:
+                        meta["ocr_artifacts"][f"{doc_id}__{rendition}"] = artifact_info
+                        _write(run_dir / "run.json", meta)
                     attempts = []
-                    for _ in range(repeats):          # repeats run in the SAME server session (warm)
+                    for attempt in range(repeats):    # repeats run in the SAME server session (warm)
                         t0 = time.perf_counter()
-                        pages = [request(srv, c) for c in contents]
+                        pages = []
+                        for page, content in enumerate(contents, start=1):
+                            response = request(srv, content)
+                            # Persist each response immediately, including warm repeats, before parsing/merging.
+                            _write(run_dir / "responses" / f"{doc_id}__{rendition}__a{attempt + 1}_p{page}.json",
+                                   response)
+                            pages.append(response)
                         attempts.append({"pages": pages, "inference_s": time.perf_counter() - t0})
                     pages = attempts[0]["pages"]       # the first attempt is the one that is scored
                     parsed = [_parse(p["raw_output"]) for p in pages]
@@ -292,31 +736,51 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                     if output is not None and cfg["pipeline"] == "A":
                         row_pages = [n for (o, _), n in zip(parsed, page_numbers, strict=True)
                                      for _ in (o.get("results") or [])]
-                    n_pages = len(pages)
+                    n_responses = len(pages)
+                    # One text request may contain every page of a native PDF or OCR artifact.
+                    # Use the manifest's source-page count, never the number of LLM requests.
+                    n_pages = _source_page_count(manifest, doc_id, artifact_info)
                     e2e = prep_s + attempts[0]["inference_s"]
                     pred = {"doc_id": doc_id, "rendition": rendition, "status": status,
-                            "raw_output": pages[0]["raw_output"] if n_pages == 1 else None,
+                            "raw_output": pages[0]["raw_output"] if n_responses == 1 else None,
                             "output": output, "row_pages": row_pages, "pages": pages, "n_pages": n_pages,
                             "timing": {"preprocess_s": prep_s, "inference_s": attempts[0]["inference_s"],
-                                       "end_to_end_s": e2e, "end_to_end_s_per_page": e2e / n_pages,
+                                       "end_to_end_s": e2e,
+                                       "end_to_end_s_per_page": _per_page_seconds(e2e, n_pages),
                                        "first_request_after_load": pages[0]["phase"] == "first_request_after_load",
                                        "warm_repeats_inference_s": [a["inference_s"] for a in attempts[1:]]},
                             "repeats_outputs_identical": all(
                                 [p["raw_output"] for p in a["pages"]] == [p["raw_output"] for p in pages]
                                 for a in attempts[1:]) if repeats > 1 else None,
                             "wall_s": e2e}
+                    if artifact_info is not None:
+                        pred["ocr_artifact"] = artifact_info
                 except SystemExit:
                     raise
                 except Exception as e:  # a failing job is a result, never dropped
                     pred = {"doc_id": doc_id, "rendition": rendition, "status": "error", "error": repr(e),
                             "raw_output": None, "output": None}
+                    if artifact_info is not None:
+                        pred["ocr_artifact"] = artifact_info
                 _write(run_dir / "predictions" / f"{doc_id}__{rendition}.json", pred)
                 done.add((doc_id, rendition))
-                n = len(pred["output"]["results"]) if isinstance(pred.get("output"), dict) else None
+                n = len(pred["output"].get("results") or []) if isinstance(pred.get("output"), dict) else None
                 print(f"[{i}/{len(jobs)}] {doc_id} {rendition}: {pred['status']}, "
                       f"{pred.get('wall_s', 0):.1f}s, results={n}", flush=True)
             # Negative control, inside the same session and after all jobs.
-            ctrl = request(srv, _blank_inputs(cfg, prompt, run_dir)[0])
+            blank_ocr_info, blank_ocr_tokens = None, None
+            if cfg["pipeline"] == "B-OCR":
+                blank_contents, blank_ocr_info, blank_ocr_tokens = _blank_ocr_inputs(
+                    prompt, run_dir, ocr_engine, ocr_artifacts, shared_ocr_run)
+                meta["ocr_artifacts"]["__blank__"] = blank_ocr_info
+                _write(run_dir / "run.json", meta)
+                if ocr_artifacts is None:
+                    # OCR ran inside the runner process; llama-server is a separate process (server_rss).
+                    measurements["ocr_process_peak_rss_bytes"] = _process_peak_rss_bytes()
+                    measurements["ocr_process_peak_rss_scope"] = "runner process lifetime peak (Python + OCR)"
+            else:
+                blank_contents = _blank_inputs(cfg, prompt, run_dir)
+            ctrl = request(srv, blank_contents[0])
             ctrl_out, ctrl_err = _parse(ctrl["raw_output"])
             measurements["blank_control"] = {
                 "status": ctrl["status"] if ctrl["status"] != "ok" else (ctrl_err or "ok"),
@@ -324,10 +788,10 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                 "n_document_fields_fabricated": sum(v is not None for v in (ctrl_out.get("document") or {}).values())
                 if isinstance(ctrl_out, dict) else None,
                 "raw_output": ctrl["raw_output"]}
-            measurements["server_rss_peak_bytes"] = max((v for _, v in srv.rss.samples), default=None)
-            pipeline_rss.stop()
-            measurements["pipeline_rss_peak_bytes"] = max((v for _, v in pipeline_rss.samples), default=None)
-    except Exception as e:  # server crash: remaining jobs are written as not_run, then re-raised
+            if blank_ocr_info is not None:
+                measurements["blank_control"] |= {"ocr_token_count": blank_ocr_tokens,
+                                                  "ocr_artifact_digest": blank_ocr_info["digest"]}
+    except BaseException as e:  # includes interruption: preserve ledger outcomes, then re-raise
         measurements["failure"] = repr(e)
         for doc_id, rendition in jobs:
             if (doc_id, rendition) not in done:
@@ -336,7 +800,12 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                         "raw_output": None, "output": None})
         raise
     finally:
+        pipeline_rss.stop()
         gpu.stop()
+        measurements["server_rss_peak_bytes"] = max((v for _, v in srv.rss.samples), default=None) if srv.rss else None
+        measurements["pipeline_rss_peak_bytes"] = max((v for _, v in pipeline_rss.samples), default=None)
+        measurements["pipeline_rss_scope"] = "sum of process-tree RSS, includes load; shared pages may be counted twice"
+        measurements["gpu_sampling_error"] = gpu.error
         measurements["vram_peak_mib_overall"] = max((v for _, v in gpu.samples), default=None)
         if measurements["vram_peak_mib_overall"] is not None and idle is not None:
             measurements["vram_delta_mib_overall"] = measurements["vram_peak_mib_overall"] - idle
@@ -346,7 +815,13 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         if log.exists():
             log.write_text(redact_home(log.read_text(encoding="utf-8", errors="replace")), encoding="utf-8",
                            newline="\n")
-        score_run(run_dir, dataset)
+        try:
+            score_run(run_dir, dataset)
+        except BaseException as scoring_error:
+            measurements["scoring_failure"] = repr(scoring_error)
+            _write(run_dir / "run.json", meta)
+            if "failure" not in measurements:
+                raise
     agg = json.loads((run_dir / "scores" / "aggregate.json").read_text(encoding="utf-8"))["strict_end_to_end"]
     o = agg["overall"]
     print(json.dumps({k: o[k] for k in ("n_documents", "n_status_ok", "n_schema_valid", "n_gt_records",
@@ -370,9 +845,12 @@ def register(sub) -> None:
                    help="executions of each job in the same server session (latency study); first is scored")
     p.add_argument("--runtime-config", default=None,
                    help="override the run config's runtime (e.g. the Linux CUDA config)")
+    p.add_argument("--ocr-artifacts", default=None,
+                   help="completed B-OCR run or its ocr/ directory; reuse exact verified artifacts")
     p.add_argument("--allow-holdout", action="store_true")
     p.set_defaults(func=lambda a: run(Path(a.config), Path(a.dataset).expanduser(), a.split,
                                       Path(a.out or f"experiments/EXP-001/runs/{OUT_BY_SPLIT[a.split]}"),
                                       a.docs.split(",") if a.docs else None,
                                       a.renditions.split(",") if a.renditions else None,
-                                      a.allow_holdout, a.limit, a.repeats, a.runtime_config) and 0)
+                                      a.allow_holdout, a.limit, a.repeats, a.runtime_config,
+                                      Path(a.ocr_artifacts) if a.ocr_artifacts else None) and 0)

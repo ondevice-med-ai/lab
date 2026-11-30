@@ -1,6 +1,6 @@
 # ADR-0005 - Scoring: alignment, normalisation, error taxonomy
 
-Status: accepted (2026-11-25), revised twice on 2026-11-26 after two review rounds. Scorer version 0.4.0.
+Status: accepted (2026-11-25), revised on 2026-11-26. Current scorer version 0.6.0.
 History: 0.1.0 (initial), 0.2.0 (+ anomaly subset, ADR-0007), 0.3.0 (identity-only alignment, extended
 critical taxonomy, full-fidelity metrics, job ledger, conservative dates, see
 `docs/review/2026-11-26_response-to-reviews.md`), 0.4.0 (inclusive/exclusive bounds distinguished,
@@ -11,8 +11,9 @@ core vs row exact, two-level anomaly detection, recorded score inputs; see
 Per document, predicted rows are aligned one-to-one to GT rows using identity and context only:
 1. name tier: exact normalised name (NFKC, casefold, alphanumerics and `%`) > catalogue alias > fuzzy
    name (difflib ratio >= 0.85);
-2. + 0.05 if the predicted panel equals the GT panel (disambiguates serum vs urine "Glucose");
-3. - 0.01 x |relative position difference| (tie-breaker for repeated names).
+2. matching panel within the same tier (disambiguates serum vs urine "Glucose");
+3. name similarity, then relative row-position distance within the same tier/context.
+This ordering is lexicographic: context can never promote a fuzzy match above an exact name or alias.
 Greedy assignment, ties by GT order. Values, units and ranges play no role, so a result placed under the
 wrong context is detected as an error instead of being silently re-aligned. Unmatched predictions are
 **duplicates** (name of a matched row) or **hallucinated**.
@@ -24,10 +25,14 @@ wrong context is detected as an error instead of being silently re-aligned. Unma
 Declared normalisation, identical for GT and prediction (`scoring/normalize.py`):
 - values: comparator + Decimal (`5.0` == `5`, `1,250` == `1250`); qualitative casefold, `neg` = `negative`;
 - units: notation only (`x10³/µL` == `10^3/uL` == `K/uL` == `10*3/uL`; `µ`/`u`/`mc`; `sec`/`s`); no conversions;
-- ranges: parsed bounds (`(4.0-11.0)` == `4 to 11`; `<200` == upper bound 200; trailing unit tokens ignored);
+- ranges: parsed bounds (`(4.0-11.0)` == `4 to 11`; `<200` == upper bound 200); explicit trailing units
+  are preserved. An appended unit can match an omitted range unit only when both row-unit fields
+  independently agree with it. Arbitrary trailing text is never discarded;
   inclusive and exclusive bounds are different (`>60` != `>=60`, `<200` != `<=200`); two-sided intervals
   are inclusive;
-- flags: semantic code H/L/HH/LL/A (`High` == `H`, `L*` == `LL`); unknown strings never match;
+- flags: presence and exact text first, then semantic code H/L/HH/LL/A (`High` == `H`, `L*` == `LL`).
+  An invented `Normal` on an unflagged row is fabricated; an explicitly printed `Normal` copied verbatim
+  is exact. Unknown strings do not become known semantic flags;
 - dates: equivalent only if the prediction parses **unambiguously** to the GT date.
 
 ## Record levels

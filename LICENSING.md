@@ -18,6 +18,8 @@ Suggested attribution for CC BY material: "ondevice-med-ai contributors, <title>
 | Qwen3.5-4B (GGUF by Unsloth) | pipeline A/B model | Apache-2.0 | huggingface.co/Qwen/Qwen3.5-4B, huggingface.co/unsloth/Qwen3.5-4B-GGUF |
 | llama.cpp | inference runtime | MIT | github.com/ggml-org/llama.cpp |
 | reportlab, pypdfium2, Pillow, numpy, jsonschema, psutil, matplotlib | core Python deps | BSD / Apache-2.0 / MIT-CMU / BSD / MIT / BSD / PSF-compatible | PyPI |
+| RapidOCR 3.10.0 + bundled OCR models | B-OCR baseline (optional dependency) | Apache-2.0; bundled model licences recorded upstream | github.com/RapidAI/RapidOCR |
+| ONNX Runtime 1.32.0 | local CPU OCR runtime (optional dependency) | MIT | github.com/microsoft/onnxruntime |
 | Docling (planned) | pipeline B/C | MIT | github.com/docling-project/docling |
 | PaddleOCR (planned) | pipeline B/C | Apache-2.0 | github.com/PaddlePaddle/PaddleOCR |
 | GritWorks synthetic lab report sample (external smoke test; downloaded by script, not redistributed) | evaluation only | CC BY 4.0, attribution "GritWorks (gritworks.ai)"; logos excluded | huggingface.co/datasets/Gritworks/synthetic-lab-report-ocr-sample |

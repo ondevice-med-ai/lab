@@ -1,4 +1,5 @@
-"""omai report: strict reconciled headline, split separation, staleness, no overwrite, palette limit, old runs."""
+"""omai report: strict reconciled headline, split separation, staleness, no overwrite, palette limit, old runs,
+provenance levels, publication mode."""
 
 from __future__ import annotations
 
@@ -8,13 +9,14 @@ from pathlib import Path
 
 import pytest
 
-from omai.report import build_report
+from omai.report import build_report, load_run
 
 OLD_RUN = Path("experiments/EXP-001/runs/feasibility/20261125T144406Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_848e7d")
 DEV_RUN = next(Path("experiments/EXP-001/runs/dev").glob("*_A-qwen3.5-4b_dev_*"))
 
 
-def _fake_run(tmp: Path, name: str, rendition_ok: dict[str, bool], split: str = "dev") -> Path:
+def _fake_run(tmp: Path, name: str, rendition_ok: dict[str, bool], split: str = "dev",
+              n_clusters: int = 6) -> Path:
     d = tmp / name
     (d / "predictions").mkdir(parents=True)
     (d / "scores").mkdir()
@@ -36,7 +38,8 @@ def _fake_run(tmp: Path, name: str, rendition_ok: dict[str, bool], split: str = 
         (d / "predictions" / f"{p['doc_id']}__{p['rendition']}.json").write_text(json.dumps(p), encoding="utf-8")
     (d / "scores" / "documents.jsonl").write_text("\n".join(json.dumps(x) for x in docs), encoding="utf-8")
     agg = {"by": {"layout_id": {"L1": {"n_record_correct": 9, "n_gt_records": 10}}},
-           "uncertainty": {"by_rendition": {r: {"ci95": [0.8, 0.95]} for r in rendition_ok}}}
+           "uncertainty": {"by_rendition": {r: {"ci95": [0.8, 0.95], "n_clusters": n_clusters}
+                                           for r in rendition_ok}}}
     (d / "scores" / "aggregate.json").write_text(json.dumps(agg), encoding="utf-8")
     run = {"run_id": f"2026_{name}", "pipeline": "A", "run_config": {"id": name}, "model_config": {"id": "m"},
            "measurements": {"load_time_s": 5.0, "vram_peak_mib_overall": 3000, "vram_delta_mib_overall": 2900,
@@ -48,7 +51,7 @@ def _fake_run(tmp: Path, name: str, rendition_ok: dict[str, bool], split: str = 
 
 def test_headline_is_strict_and_reconciles(tmp_path):
     a = _fake_run(tmp_path, "A-x", {"png": True, "scan": False})          # scan output schema-invalid
-    tables = build_report([a], tmp_path / "out", "t", "c")
+    tables = build_report([a], tmp_path / "out", "t", "c", allow_legacy=True)
     for f in ("results.json", "results.csv", "figure.png", "report.md", "report.html"):
         assert (tmp_path / "out" / f).exists()
     rows = {r["rendition"]: r for r in tables["headline"]}
@@ -62,10 +65,16 @@ def test_headline_is_strict_and_reconciles(tmp_path):
     assert cost["median_s_per_page"] == 5.0 and cost["median_decode_tok_s"] == 61.0
 
 
+def test_no_interval_is_shown_with_too_few_contents(tmp_path):
+    a = _fake_run(tmp_path, "A-x", {"png": True}, n_clusters=2)
+    row = build_report([a], tmp_path / "out", "t", "c", allow_legacy=True)["headline"][0]
+    assert row["correct_pct_ci"] == "90.0" and "[" not in row["correct_pct_ci"]
+
+
 def test_splits_are_never_merged(tmp_path):
     dev = _fake_run(tmp_path, "A-dev", {"png": True}, split="dev")
     hold = _fake_run(tmp_path, "A-hold", {"png": True}, split="holdout")
-    tables = build_report([dev, hold], tmp_path / "out", "t", "c")
+    tables = build_report([dev, hold], tmp_path / "out", "t", "c", allow_legacy=True)
     assert {(r["configuration"], r["split"]) for r in tables["headline"]} == {("A-dev", "dev"), ("A-hold", "holdout")}
     assert "mixes splits" in (tmp_path / "out" / "report.md").read_text(encoding="utf-8")
 
@@ -74,37 +83,149 @@ def test_refuses_existing_dir_and_too_many_configurations(tmp_path):
     a = _fake_run(tmp_path, "A-x", {"png": True})
     (tmp_path / "exists").mkdir()
     with pytest.raises(SystemExit):
-        build_report([a], tmp_path / "exists", "t", "c")
+        build_report([a], tmp_path / "exists", "t", "c", allow_legacy=True)
     runs = [_fake_run(tmp_path, f"A-{i}", {"png": True}) for i in range(9)]
     with pytest.raises(ValueError):
-        build_report(runs, tmp_path / "out9", "t", "c")
+        build_report(runs, tmp_path / "out9", "t", "c", allow_legacy=True)
 
 
-def test_stale_scores_are_refused(tmp_path):
+def _scored_copy(tmp_path: Path, dataset: Path = Path("datasets/labsynth/v0.2")) -> Path:
     from omai.scoring.cli import score_run
     run = tmp_path / "run"
     shutil.copytree(DEV_RUN, run)
-    score_run(run, Path("datasets/labsynth/v0.2"))
-    build_report([run], tmp_path / "ok", "t", "c")                        # fresh scores are accepted
-    pred = next((run / "predictions").glob("*.json"))
-    pred.write_text(pred.read_text(encoding="utf-8").replace('"status": "ok"', '"status": "error"', 1),
-                    encoding="utf-8")
-    with pytest.raises(SystemExit, match="stale"):
-        build_report([run], tmp_path / "stale", "t", "c")
+    score_run(run, dataset)
+    return run
+
+
+@pytest.mark.parametrize("tamper", ["prediction", "documents", "run_json", "aggregate"])
+def test_report_refuses_any_break_in_the_provenance_chain(tmp_path, tamper):
+    run = _scored_copy(tmp_path)
+    assert build_report([run], tmp_path / "ok", "t", "c")["details"][0]["scores_verified"].startswith("yes")
+    target = {"prediction": next((run / "predictions").glob("*.json")),
+              "documents": run / "scores" / "documents.jsonl", "run_json": run / "run.json",
+              "aggregate": run / "scores" / "aggregate.json"}[tamper]
+    target.write_text(target.read_text(encoding="utf-8").replace("0", "1", 1), encoding="utf-8")
+    with pytest.raises(SystemExit, match="unverifiable scores"):
+        build_report([run], tmp_path / "out", "t", "c")
+
+
+def test_report_refuses_scores_whose_ground_truth_was_modified(tmp_path):
+    ds = tmp_path / "dataset"
+    shutil.copytree("datasets/labsynth/v0.2", ds, ignore=shutil.ignore_patterns("docs"))
+    run = _scored_copy(tmp_path, ds)
+    used = json.loads((run / "jobs.json").read_text(encoding="utf-8"))["jobs"][0]["doc_id"]
+    gt = ds / "gt" / f"{used}.json"                     # a ground-truth file actually read by the scorer
+    gt.write_text(gt.read_text(encoding="utf-8").replace('"value": "', '"value": "9', 1), encoding="utf-8")
+    with pytest.raises(SystemExit, match="unverifiable scores"):
+        build_report([run], tmp_path / "out", "t", "c")
+
+
+def test_scorer_refuses_unversioned_mismatched_or_modified_datasets(tmp_path):
+    from omai.scoring.cli import score_run
+    run = tmp_path / "run"
+    shutil.copytree(DEV_RUN, run)
+    no_manifest = tmp_path / "no_manifest"
+    shutil.copytree("datasets/labsynth/v0.2/gt", no_manifest / "gt")
+    with pytest.raises(SystemExit, match="no manifest.json"):
+        score_run(run, no_manifest)
+    other = tmp_path / "other"
+    shutil.copytree("datasets/labsynth/v0.2", other, ignore=shutil.ignore_patterns("docs"))
+    (other / "manifest.json").write_text((other / "manifest.json").read_text(encoding="utf-8") + " ",
+                                         encoding="utf-8")
+    with pytest.raises(SystemExit, match="differs from the one recorded by the run"):
+        score_run(run, other)
+    modified = tmp_path / "modified"
+    shutil.copytree("datasets/labsynth/v0.2", modified, ignore=shutil.ignore_patterns("docs"))
+    run_meta = run / "run.json"
+    gt_name = next(iter(__import__("json").loads((run / "jobs.json").read_text())["jobs"]))["doc_id"]
+    gt = modified / "gt" / f"{gt_name}.json"
+    gt.write_text(gt.read_text(encoding="utf-8").replace('"value": "', '"value": "9', 1), encoding="utf-8")
+    assert run_meta.exists()
+    with pytest.raises(SystemExit, match="modified ground truth"):
+        score_run(run, modified)
 
 
 def test_old_run_shows_na(tmp_path):
     old = tmp_path / "old"
     shutil.copytree(OLD_RUN, old)
-    tables = build_report([old], tmp_path / "out", "t", "c")
+    tables = build_report([old], tmp_path / "out", "t", "c", allow_legacy=True)
     assert tables["cost"][0]["median_s_per_page"] is None
     assert tables["headline"][0]["full_fidelity_pct"] is None
-    assert tables["details"][0]["scores_verified"] == "legacy"
+    assert tables["details"][0]["scores_verified"].startswith("legacy")
     assert "n/a" in (tmp_path / "out" / "report.md").read_text(encoding="utf-8")
 
 
 def test_report_provenance_has_no_personal_paths(tmp_path):
     a = _fake_run(tmp_path, "A-x", {"png": True})
-    build_report([a.resolve()], tmp_path / "out", "t", "c")
+    build_report([a.resolve()], tmp_path / "out", "t", "c", allow_legacy=True)
     text = (tmp_path / "out" / "results.json").read_text(encoding="utf-8")
     assert str(Path.home()) not in text and str(Path.home()).replace("\\", "/") not in text
+
+
+def test_load_run_forwards_dataset_override_to_score_verification(tmp_path, monkeypatch):
+    run = _fake_run(tmp_path, "A-x", {"png": True})
+    dataset = tmp_path / "dataset"
+    dataset.mkdir()
+    received = {}
+
+    def verify(run_dir, *, allow_legacy, dataset):
+        received.update(run_dir=run_dir, allow_legacy=allow_legacy, dataset=dataset)
+        return None
+
+    monkeypatch.setattr("omai.report.verify_scores", verify)
+    load_run(run, allow_legacy=True, dataset=dataset)
+    assert received == {"run_dir": run, "allow_legacy": True, "dataset": dataset}
+
+
+# --------------------------------------------------------------------------- new: provenance levels
+
+def test_report_default_requires_score_manifests(tmp_path):
+    """Without --allow-legacy, report refuses runs without score manifests."""
+    a = _fake_run(tmp_path, "A-x", {"png": True})
+    with pytest.raises(SystemExit, match="allow-legacy"):
+        build_report([a], tmp_path / "out", "t", "c")
+
+
+def test_scored_run_shows_scores_only_provenance(tmp_path):
+    """A properly scored run without input_documents shows 'scores only' provenance."""
+    run = _scored_copy(tmp_path)
+    tables = build_report([run], tmp_path / "out", "t", "c")
+    det = tables["details"][0]
+    assert det["scores_verified"].startswith("yes")
+    assert "scores only" in det["scores_verified"]
+    assert det["input_docs_verified"] == "not recorded"
+
+
+def test_publication_requires_full_provenance(tmp_path):
+    """--publication refuses runs without end-to-end verified provenance."""
+    a = _fake_run(tmp_path, "A-x", {"png": True})
+    # Even with allow_legacy, publication requires verified provenance
+    with pytest.raises(SystemExit, match="publication"):
+        build_report([a], tmp_path / "out", "t", "c", publication=True, allow_legacy=True)
+
+
+def test_publication_refuses_scores_only(tmp_path):
+    """--publication refuses properly scored runs that lack input document verification."""
+    run = _scored_copy(tmp_path)
+    with pytest.raises(SystemExit, match="publication.*input document"):
+        build_report([run], tmp_path / "out", "t", "c", publication=True)
+
+
+def test_results_json_includes_provenance_verification(tmp_path):
+    """results.json includes provenance_verification metadata."""
+    a = _fake_run(tmp_path, "A-x", {"png": True})
+    build_report([a], tmp_path / "out", "t", "c", allow_legacy=True)
+    results = json.loads((tmp_path / "out" / "results.json").read_text(encoding="utf-8"))
+    assert "provenance_verification" in results
+    pv = results["provenance_verification"][0]
+    assert pv["scores_verified"] is False  # fake run has no manifest
+    assert pv["publication_eligible"] is False
+
+
+def test_cost_row_handles_new_disk_fields(tmp_path):
+    """Cost table includes model_runtime_gb when present, None when absent."""
+    a = _fake_run(tmp_path, "A-x", {"png": True})
+    tables = build_report([a], tmp_path / "out", "t", "c", allow_legacy=True)
+    cost = tables["cost"][0]
+    assert cost["model_runtime_gb"] is None  # fake run doesn't have model_runtime_bytes
+    assert cost["deployment_gb"] is not None

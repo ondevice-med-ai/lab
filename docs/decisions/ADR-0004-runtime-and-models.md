@@ -17,7 +17,9 @@ Status: accepted (2026-11-25)
 - **Runtime integrity:** `omai fetch-runtime` verifies the archives (sha256), checks every extracted file
   against them and writes a manifest; every run re-hashes all runtime files and records `--version`.
 - **Linux:** `configs/runtime-llamacpp-b12686-linux-cuda-12.8-x64.json` (GitHub-published digests,
-  `.tar.gz` extracted with tarfile `filter="data"`); untested by the maintainers.
+  `.tar.gz` extracted with tarfile `filter="data"`). WSL2 Ubuntu 22.04 verified tests, rebuild
+  and runtime integrity, but inference needs glibc >= 2.38 (Ubuntu 24.04+); Linux inference
+  remains unverified. See the runbook for the recorded limitation.
 
 ## Verified facts (2026-11-25)
 | | Gemma 4 E2B-it | Qwen3.5-4B |
@@ -30,7 +32,7 @@ Status: accepted (2026-11-25)
 | Loads on RTX 4050 6 GB with ctx 16k | yes, peak device VRAM 3,273 MiB | yes, 4,355 MiB |
 | llama.cpp vision support | listed in multimodal.md | not listed by name, works in practice (smoke) |
 
-Soma states it ships Gemma 4 E2B as a ~2.6 GB download; no Unsloth GGUF has that size (Q3_K_M is
+Soma (https://somalab.app/, a third-party app) states it ships Gemma 4 E2B as a ~2.6 GB download; no Unsloth GGUF has that size (Q3_K_M is
 2.54 GB). Their format/runtime is unknown; this says nothing about extraction quality.
 
 ## Alternatives

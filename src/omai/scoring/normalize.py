@@ -138,6 +138,7 @@ class Range:
     low: Decimal | None
     high: Decimal | None
     text: str | None          # qualitative reference ("negative") when not numeric
+    unit: str | None = None   # explicit unit printed with the range, if any
     # Inclusive/exclusive bounds are part of the printed meaning: ">60" != ">=60", "<200" != "<=200".
     # Two-sided intervals ("4.0 - 11.0", "4 to 11") are inclusive on both ends.
     low_inclusive: bool = True
@@ -146,26 +147,37 @@ class Range:
 
 _RANGE_TWO = re.compile(rf"^(?P<lo>{_NUM})\s*(?:-|to)\s*(?P<hi>{_NUM})$")
 _RANGE_ONE = re.compile(rf"^(?P<op><=|>=|<|>|upto|lessthan|greaterthan)\s*(?P<v>{_NUM})$")
+_RANGE_UNIT = re.compile(
+    r"^(?:(?:[a-zµμ]+|%)(?:[*/][a-zµμ0-9.^]+)*|(?:x)?10(?:\^|\*|e)?\d{1,2}/(?:ul|l|mm3))$"
+)
 
 
 def parse_range(s: str | None) -> Range | None:
-    """Parsed bounds. Trailing unit tokens (e.g. '4.0 - 11.0 g/dL', '< 200 mg/dL') are ignored for
-    bound comparison; the strict level still records the difference."""
+    """Parse bounds and an optional, syntactically valid trailing unit.
+
+    Free-form suffixes are retained as qualitative text rather than silently removed:
+    ``4 - 11 not applicable`` is not an interval.  Unit-less and explicitly-unit
+    intervals are compared only by :func:`ranges_equivalent`, where row-unit context
+    is available.
+    """
     t = text_key(s)
     if t is None:
         return None
     t = t.strip("()[] ").removeprefix("ref:").removeprefix("reference:").strip()
     t = t.replace("≤", "<=").replace("≥", ">=")
-    r = _parse_bounds(t)
+    body, unit = _split_range_unit(t)
+    r = _parse_bounds(body)
     if r is not None:
-        return r
-    tokens = t.split()
-    while len(tokens) > 1 and re.search(r"[a-z%/^*µ]", tokens[-1]):
-        tokens.pop()
-        r = _parse_bounds(" ".join(tokens).strip("()[] "))
-        if r is not None:
-            return r
+        return Range(r.low, r.high, r.text, unit, r.low_inclusive, r.high_inclusive)
     return Range(None, None, _QUAL_SYNONYMS.get(t, t))
+
+
+def _split_range_unit(t: str) -> tuple[str, str | None]:
+    """Return a range body and one validated unit token, never an arbitrary suffix."""
+    body, separator, suffix = t.rpartition(" ")
+    if separator and _RANGE_UNIT.fullmatch(suffix):
+        return body.strip("()[] "), unit_key(suffix)
+    return t, None
 
 
 def _parse_bounds(t: str) -> Range | None:
@@ -181,6 +193,28 @@ def _parse_bounds(t: str) -> Range | None:
             return Range(None, v, None, high_inclusive=op in ("<=", "upto"))
         return Range(v, None, None, low_inclusive=op == ">=")
     return None
+
+
+def ranges_equivalent(a: Range | None, b: Range | None, gt_row_unit: str | None = None,
+                      pred_row_unit: str | None = None) -> bool:
+    """Compare ranges without losing their units.
+
+    Equal explicit units are required when both ranges carry a unit.  A unit-less
+    range can equal a range with a unit only when that unit is independently
+    verified by matching unit fields on the aligned row.
+    """
+    if a is None or b is None:
+        return a is b
+    if (a.low, a.high, a.text, a.low_inclusive, a.high_inclusive) != (
+            b.low, b.high, b.text, b.low_inclusive, b.high_inclusive):
+        return False
+    if a.unit == b.unit:
+        return True
+    if a.unit is None or b.unit is None:
+        explicit_unit = a.unit or b.unit
+        gt_unit, pred_unit = unit_key(gt_row_unit), unit_key(pred_row_unit)
+        return explicit_unit is not None and gt_unit == pred_unit == explicit_unit
+    return False
 
 
 # --------------------------------------------------------------------------- flags

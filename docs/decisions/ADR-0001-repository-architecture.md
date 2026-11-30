@@ -22,8 +22,8 @@ up-front implementation of the whole roadmap.
 - **Runtimes and weights stay outside git**, in the user cache (`~/.cache/huggingface`,
   `~/.cache/ondevice-med-ai/runtimes`), pinned by release/revision and verified by sha256.
 - **Python 3.12** (not 3.13): broadest wheel availability for PaddlePaddle/Docling/torch on Windows.
-- **Hatchling + uv**; ruff for lint; pytest for tests. No CI yet (repository is local/private);
-  add GitHub Actions running `pytest` + `synth-verify` when the repository is published.
+- **Hatchling + uv**; ruff for lint; pytest for tests. GitHub Actions is configured for
+  Windows and Linux (lint, tests, dataset verification); remote execution awaits publication.
 
 ## Alternatives considered
 - Separate repositories per experiment: rejected (duplication of scorer/data contracts).

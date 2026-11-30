@@ -42,14 +42,15 @@ The owner prefers reusing established third-party work over custom builds where 
    bit-identical rebuild (`synth-verify`), per-split contact sheets.
 
 v0.2: 16 contents, 64 documents, 1,744 GT rows, 80 anomaly instances (20 anomalies x 4 layouts).
-v0.1 remains in the repository as an internal engineering pilot (used by the first feasibility
-smoke); its generator is preserved at git tag `labsynth-v0.1`, and the current code refuses to
-rebuild it.
+v0.1 is retained in git history/tag `labsynth-v0.1` as an internal engineering pilot (used by
+the first feasibility smoke), not in the current dataset directory. The current generator
+refuses to rebuild it.
 
 ## Known limitations
 - Primary analytes are independent: profiles can be clinically unusual (e.g. low haemoglobin with
   normal MCV) though never arithmetically inconsistent. Acceptable for a transcription benchmark.
 - One example laboratory's intervals, not sex/age specific.
 - English only, printed only, mild synthetic scans, pilot size.
-- Clinical plausibility has been checked by rules, not by a clinician; a clinician review of a
-  sample is required before publication (open item).
+- Clinical plausibility has been checked by rules, not by a clinician. Per the owner's
+  2026-11-26 decision, experiments may proceed with the explicit label "not clinically
+  reviewed"; clinician contributions are invited before or after publication.

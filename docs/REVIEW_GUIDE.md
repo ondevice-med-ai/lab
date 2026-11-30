@@ -1,4 +1,4 @@
-# Review guide (state on 2026-11-26, before any official run)
+# Review guide (state on 2026-11-30, before any official run)
 
 Review rounds and responses: `docs/review/2026-11-26_response-to-reviews.md`,
 `docs/review/2026-11-26_response-to-reviews-round-2.md`.
@@ -25,7 +25,8 @@ Suggested order, with what to check and how to verify it yourself.
   `content.py` (generation, anomaly injection), `coherence.py` (QA rules), `layouts.py`, `render.py`.
 
 ## 3. Scoring (30 min)
-- `src/omai/scoring/normalize.py`, `score.py`, `cli.py`; tests in `tests/test_scoring.py`
+- `src/omai/scoring/normalize.py`, `score.py`, `cli.py`, `provenance.py`; tests in
+  `tests/test_scoring.py` and `tests/test_provenance.py`
   (each test injects a known error and asserts its classification).
 - Verify: `uv run pytest -q`.
 
@@ -40,7 +41,8 @@ v0.2 smokes: `reports/2026-11-25_feasibility-smoke-A-v0.2/` (generated from the 
 run directories dated 20261125T14*Z).
 
 ## Known gaps and open items
-1. Pipelines B-OCR (Docling/PaddleOCR/RapidOCR), C and D are not implemented; A and B-textlayer are.
+1. Pipelines A, B-textlayer, B-OCR and C-ocr-rules are runnable; D is deferred. Official runs wait for
+   the shared-OCR dev check, human review and freeze.
 2. Clinician review of a sample of labsynth v0.2 reports is required before publication.
 3. True cold-disk load time is not measured (model files may be in the OS cache).
 4. labsynth v0.1 was removed from the main branch (kept at tag `labsynth-v0.1`). Its blobs remain in the
@@ -53,4 +55,7 @@ run directories dated 20261125T14*Z).
    dev-phase decision before freezing.
 8. B-textlayer results depend strongly on the text extraction mode (layout vs plain); layout is the
    default and is recorded in each run config.
+9. B-OCR persists a validated, hashed RapidOCR 3.10/ONNX Runtime artefact and passed a real local dev run.
+   C consumes that identical artefact. Both read the same skew-corrected lines (`ocr-lines-0.2`); before/after
+   dev evidence for that fix is in ADR-0009. The OCR engine is fixed for EXP-001 (no error-driven selection).
 10. eGFR reference printed as ">60" (better ">=60"): queued for labsynth v0.3 with the clinician review.

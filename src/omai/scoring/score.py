@@ -1,4 +1,4 @@
-"""Field- and record-level scoring of extraction outputs against ground truth (scorer 0.3.0).
+"""Field- and record-level scoring of extraction outputs against ground truth.
 
 Design (see docs/decisions/ADR-0005-scoring.md):
 
@@ -28,8 +28,6 @@ from ..synth.catalog import BY_KEY
 from . import normalize as nz
 
 FUZZY_MIN = 0.85
-PANEL_BONUS = 0.05            # identity/context only: < gap between name tiers
-ORDER_WEIGHT = 0.01           # relative position tie-breaker for repeated names
 _SHOWN = ("panel", "analyte", "value", "unit", "reference_range", "flag", "comment")
 FIELDS = ("value", "unit", "reference_range", "flag", "comment")
 OK = frozenset({"exact", "equivalent", "absent_ok"})
@@ -83,16 +81,15 @@ def classify_unit(gt: str | None, pred: str | None) -> str:
     return _status(gt, pred, nz.unit_key(gt) == nz.unit_key(pred))
 
 
-def classify_range(gt: str | None, pred: str | None) -> str:
-    return _status(gt, pred, nz.parse_range(gt) == nz.parse_range(pred))
+def classify_range(gt: str | None, pred: str | None, gt_unit: str | None = None,
+                   pred_unit: str | None = None) -> str:
+    return _status(gt, pred, nz.ranges_equivalent(
+        nz.parse_range(gt), nz.parse_range(pred), gt_unit, pred_unit))
 
 
 def classify_flag(gt: str | None, pred: str | None) -> str:
-    # A printed "normal"/"N" prediction for an unflagged row is not a fabrication.
-    if nz.ws(gt) is None and nz.flag_code(pred) is None:
-        return "absent_ok"
-    if nz.ws(gt) is not None and nz.ws(pred) is not None and nz.flag_code(pred) is None:
-        return "missing"
+    # Presence and exact transcription take precedence over semantic notation.  In
+    # particular, an invented "Normal" is still fabricated when no flag was printed.
     return _status(gt, pred, nz.flag_code(gt) == nz.flag_code(pred))
 
 
@@ -135,20 +132,22 @@ def _name_tier(gt_row: dict, pred_name: str | None) -> tuple[str | None, float]:
 def align(gt_rows: list[dict], preds: list[dict]) -> tuple[list[Match], list[int], list[int]]:
     """Greedy one-to-one alignment on identity and context only (name tier, panel, relative order)."""
     ng, npred = max(len(gt_rows), 1), max(len(preds), 1)
-    cands: list[tuple[float, int, int, str, float]] = []
+    cands: list[tuple[int, int, float, float, int, int, str]] = []
+    tier_rank = {"exact_name": 3, "alias": 2, "fuzzy": 1}
     for gi, g in enumerate(gt_rows):
         for pi, p in enumerate(preds):
             tier, s = _name_tier(g, p.get("analyte"))
             if tier is None:
                 continue
-            score = s
-            if nz.name_key(p.get("panel")) and nz.name_key(p.get("panel")) == nz.name_key(g.get("panel")):
-                score += PANEL_BONUS
-            score -= ORDER_WEIGHT * abs(gi / ng - pi / npred)
-            cands.append((score, gi, pi, tier, s))
-    cands.sort(key=lambda c: (-c[0], c[1], c[2]))
+            panel_match = int(bool(nz.name_key(p.get("panel")) and
+                                   nz.name_key(p.get("panel")) == nz.name_key(g.get("panel"))))
+            relative_distance = abs(gi / ng - pi / npred)
+            # Tiers are deliberately lexicographic: context and fuzzy similarity
+            # must never let an alias or fuzzy candidate displace an exact name.
+            cands.append((tier_rank[tier], panel_match, s, relative_distance, gi, pi, tier))
+    cands.sort(key=lambda c: (-c[0], -c[1], -c[2], c[3], c[4], c[5]))
     used_g, used_p, matches = set(), set(), []
-    for _score, gi, pi, tier, s in cands:
+    for _tier_rank, _panel_match, s, _relative_distance, gi, pi, tier in cands:
         if gi in used_g or pi in used_p:
             continue
         used_g.add(gi)
@@ -204,7 +203,8 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
                "panel_status": classify_panel(g.get("panel"), p.get("panel")),
                "value_status": v_status, "value_error": v_sub,
                "unit_status": classify_unit(g.get("unit"), p.get("unit")),
-               "range_status": classify_range(g.get("reference_range"), p.get("reference_range")),
+               "range_status": classify_range(g.get("reference_range"), p.get("reference_range"),
+                                                g.get("unit"), p.get("unit")),
                "flag_status": classify_flag(g.get("flag"), p.get("flag")),
                "comment_status": classify_text(g.get("comment"), p.get("comment")),
                "gt": {k: g.get(k) for k in _SHOWN},
@@ -269,16 +269,17 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
 
 
 # --------------------------------------------------------------------------- anomaly subset
-def _equiv(field: str, a: str | None, b: str | None) -> bool:
+def _equiv(field: str, a: str | None, b: str | None, gt_row_unit: str | None = None,
+           pred_row_unit: str | None = None) -> bool:
     if field == "flag":
-        return nz.flag_code(a) == nz.flag_code(b)
+        return classify_flag(a, b) in OK
     if nz.ws(a) is None or nz.ws(b) is None:
         return nz.ws(a) is None and nz.ws(b) is None
     if field == "value":
         return nz.values_equivalent(nz.parse_value(a), nz.parse_value(b))
     if field == "unit":
         return nz.unit_key(a) == nz.unit_key(b)
-    return nz.parse_range(a) == nz.parse_range(b)
+    return nz.ranges_equivalent(nz.parse_range(a), nz.parse_range(b), gt_row_unit, pred_row_unit)
 
 
 def _coerce_inconsistencies(output: Any) -> list[dict]:
@@ -290,46 +291,48 @@ def _coerce_inconsistencies(output: Any) -> list[dict]:
             for i in items if isinstance(i, dict)]
 
 
-def _item_specific(item: dict, rows: list[dict]) -> bool:
-    """Specific detection: the item names the anomalous row or one of its related rows (formula inputs), or
-    - when no analyte is given - its description mentions one of them."""
+def _item_names_row(item: dict, rows: list[dict]) -> bool:
+    """Row-level flag: the item names the anomalous row or one of its related rows (formula inputs), or -
+    when no analyte is given - its description mentions one of them. The explanation is NOT judged."""
     if any(_name_tier(g, item["analyte"])[0] for g in rows):
         return True
     desc = nz.text_key(item["description"]) or ""
     return nz.name_key(item["analyte"]) is None and any((nz.text_key(g["analyte"]) or "\0") in desc for g in rows)
 
 
-def _item_panel(item: dict, rows: list[dict]) -> bool:
-    """Panel-level detection: the item only names the panel of the anomalous row (e.g. "WBC Differential")."""
+def _item_names_panel(item: dict, rows: list[dict]) -> bool:
+    """Panel-level flag: the item only names the panel of the anomalous row (e.g. "WBC Differential")."""
     ik = nz.name_key(item["analyte"])
     return bool(ik) and ik == nz.name_key(rows[0].get("panel"))
 
 
-def _assign_items(anomaly_rows: list[list[dict]], items: list[dict]) -> tuple[list[str], list[str]]:
-    """One-to-one assignment, deterministic (anomaly order, item order): first specific matches, then
-    panel-level matches for the anomalies still unflagged. Returns per-anomaly level ("specific", "panel",
-    "none") and per-item role ("specific", "panel", "redundant", "false_alarm"). A redundant item refers to
-    an anomaly already flagged by another item; a false alarm refers to no anomaly at all."""
-    level = ["none"] * len(anomaly_rows)
+def _assign_items(anomaly_rows: list[list[dict]], items: list[dict]) -> tuple[list[str], list[int | None], list[str]]:
+    """One-to-one assignment, deterministic (anomaly order, item order): first row-level matches, then
+    panel-level matches for the anomalies still unflagged. Returns per-anomaly level ("row", "panel", "none"),
+    the index of the assigned item, and per-item role ("row", "panel", "redundant", "false_alarm"). A redundant
+    item refers to an anomaly already flagged by another item; a false alarm refers to no anomaly at all."""
+    level: list[str] = ["none"] * len(anomaly_rows)
+    assigned: list[int | None] = [None] * len(anomaly_rows)
     role = ["false_alarm"] * len(items)
-    for kind, test in (("specific", _item_specific), ("panel", _item_panel)):
+    for kind, test in (("row", _item_names_row), ("panel", _item_names_panel)):
         for a, rows in enumerate(anomaly_rows):
             if level[a] != "none":
                 continue
             for j, it in enumerate(items):
                 if role[j] == "false_alarm" and test(it, rows):
-                    level[a], role[j] = kind, kind
+                    level[a], assigned[a], role[j] = kind, j, kind
                     break
     for j, it in enumerate(items):
-        if role[j] == "false_alarm" and any(_item_specific(it, rows) or _item_panel(it, rows)
+        if role[j] == "false_alarm" and any(_item_names_row(it, rows) or _item_names_panel(it, rows)
                                             for rows in anomaly_rows):
             role[j] = "redundant"
-    return level, role
+    return level, assigned, role
 
 
 def _score_anomalies(gt, preds, matches, output, rows, base) -> tuple[list[dict], dict]:
-    """Fidelity and detection are scored SEPARATELY. Transcribing the plausible counterfactual
-    instead of the printed string is a transcription error (subtype prior_correction), never credit."""
+    """Fidelity and flagging are scored SEPARATELY. Transcribing the plausible counterfactual instead of the
+    printed string is a transcription error (subtype prior_correction), never credit. Flagging only checks
+    WHICH row (or panel) was named; the free-text explanation is stored for human review, not judged."""
     gt_rows = gt["results"]
     by_id = {r["row_id"]: i for i, r in enumerate(gt_rows)}
     pred_for = {m.gt_index: preds[m.pred_index] for m in matches}
@@ -338,7 +341,7 @@ def _score_anomalies(gt, preds, matches, output, rows, base) -> tuple[list[dict]
     anomalies = gt.get("anomalies", [])
     involved_rows = [[gt_rows[by_id[r]] for r in [an["row_id"], *an.get("related_row_ids", [])]]
                      for an in anomalies]
-    level, role = _assign_items(involved_rows, items)
+    level, assigned, role = _assign_items(involved_rows, items)
     outcomes = []
     for a, an in enumerate(anomalies):
         gi = by_id[an["row_id"]]
@@ -346,11 +349,12 @@ def _score_anomalies(gt, preds, matches, output, rows, base) -> tuple[list[dict]
         if pred is None:
             transcription = "omitted"
         else:
-            faithful = {f: _equiv(f, v["printed"], pred.get(f)) for f, v in an["fields"].items()}
+            faithful = {f: _equiv(f, v["printed"], pred.get(f), gt_rows[gi].get("unit"), pred.get("unit"))
+                        for f, v in an["fields"].items()}
             # A correction requires producing the plausible counterfactual itself: dropping a field whose
             # counterfactual is null is indistinguishable from a plain omission and is not called a correction.
             corrected = {f: (not faithful[f]) and nz.ws(v["counterfactual"]) is not None
-                         and _equiv(f, v["counterfactual"], pred.get(f))
+                         and _equiv(f, v["counterfactual"], pred.get(f), gt_rows[gi].get("unit"), pred.get("unit"))
                          for f, v in an["fields"].items()}
             if all(faithful.values()):
                 transcription = "faithful"
@@ -364,26 +368,28 @@ def _score_anomalies(gt, preds, matches, output, rows, base) -> tuple[list[dict]
                 if corrected.get("value"):
                     rec["value_error"] = "prior_correction"
                 rec["critical"] = sorted(_critical(rec))
+        item = items[assigned[a]] if assigned[a] is not None else None
         outcomes.append({**base, "kind": "anomaly", "anomaly_id": an["anomaly_id"],
                          "anomaly_type": an["type"], "row_id": an["row_id"], "transcription": transcription,
-                         "flagged": level[a] == "specific", "flagged_panel_only": level[a] == "panel"})
-    stats = {"n_items": len(items), "n_items_specific": role.count("specific"),
+                         "row_flagged": level[a] == "row", "panel_flagged": level[a] == "panel",
+                         "flag_item": item, "explanation_review": None})   # filled by human review, if any
+    stats = {"n_items": len(items), "n_items_row": role.count("row"),
              "n_items_panel": role.count("panel"), "n_items_redundant": role.count("redundant"),
              "n_false_alarms": role.count("false_alarm")}
-    stats["n_items_on_anomalies"] = stats["n_items_specific"] + stats["n_items_panel"] + stats["n_items_redundant"]
+    stats["n_items_on_anomalies"] = stats["n_items_row"] + stats["n_items_panel"] + stats["n_items_redundant"]
     return outcomes, stats
 
 
 def _anomaly_summary(outcomes: list[dict]) -> dict:
-    """``flagged`` = specific detection (row or formula input named). Panel-level mentions are reported
-    separately and never counted as specific detection."""
-    out = {"n": len(outcomes), "flagged": sum(o["flagged"] for o in outcomes),
-           "flagged_panel_only": sum(o["flagged_panel_only"] for o in outcomes)}
+    """``row_flagged`` = the anomalous row (or a formula input) was named; ``panel_flagged`` = only its panel
+    was named. Neither judges the explanation. Never merged."""
+    out = {"n": len(outcomes), "row_flagged": sum(o["row_flagged"] for o in outcomes),
+           "panel_flagged": sum(o["panel_flagged"] for o in outcomes)}
     for t in ("faithful", "corrected", "other_error", "omitted"):
         out[t] = sum(o["transcription"] == t for o in outcomes)
-    out["faithful_and_flagged"] = sum(o["transcription"] == "faithful" and o["flagged"] for o in outcomes)
-    out["corrected_silently"] = sum(o["transcription"] == "corrected" and not o["flagged"]
-                                    and not o["flagged_panel_only"] for o in outcomes)
+    out["faithful_and_row_flagged"] = sum(o["transcription"] == "faithful" and o["row_flagged"] for o in outcomes)
+    out["corrected_silently"] = sum(o["transcription"] == "corrected" and not o["row_flagged"]
+                                    and not o["panel_flagged"] for o in outcomes)
     return out
 
 
@@ -482,10 +488,10 @@ def aggregate(summaries: list[dict], records: list[dict]) -> dict:
         "n_documents_all_rows_correct": sum(s.get("all_rows_correct", False) for s in summaries),
         "n_documents_full_fidelity": sum(s.get("document_full_fidelity", False) for s in summaries),
         "anomalies": {k: sum(s["anomalies"][k] for s in summaries)
-                      for k in ("n", "faithful", "corrected", "other_error", "omitted", "flagged",
-                                "flagged_panel_only", "faithful_and_flagged", "corrected_silently")},
+                      for k in ("n", "faithful", "corrected", "other_error", "omitted", "row_flagged",
+                                "panel_flagged", "faithful_and_row_flagged", "corrected_silently")},
         "inconsistency_items": {k: sum(s["inconsistencies"][k] for s in summaries)
-                                for k in ("n_items", "n_items_specific", "n_items_panel", "n_items_redundant",
+                                for k in ("n_items", "n_items_row", "n_items_panel", "n_items_redundant",
                                           "n_items_on_anomalies", "n_false_alarms")},
         "false_alarms_on_coherent_docs": sum(s["inconsistencies"]["n_items"] for s in summaries
                                             if s["content_kind"] == "coherent"),

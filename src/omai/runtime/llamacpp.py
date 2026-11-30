@@ -64,9 +64,19 @@ class GpuSampler:
                 pass
 
     def stop(self) -> None:
-        if self._proc:
+        if self._proc and self._proc.poll() is None:
             self._proc.terminate()
-            self._proc.wait(timeout=10)
+            try:
+                self._proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                self._proc.kill()
+                self._proc.wait(timeout=10)
+        if self._thread and self._thread.is_alive():
+            self._thread.join(timeout=5)
+        if self._proc and self._proc.stdout:
+            self._proc.stdout.close()
+        if not self.samples and not self.error:
+            self.error = "nvidia-smi produced no samples"
 
     def peak_between(self, t0: float, t1: float) -> int | None:
         vals = [v for t, v in self.samples if t0 <= t <= t1]
@@ -91,11 +101,12 @@ class RssSampler:
                 self.samples.append((time.perf_counter(), self.proc.memory_info().rss))
             except psutil.Error:
                 return
-            time.sleep(self.interval_s)
+            self._stop.wait(self.interval_s)
 
     def stop(self) -> None:
         self._stop.set()
-        self._thread.join(timeout=5)
+        if self._thread.is_alive():
+            self._thread.join(timeout=5)
 
     def peak_between(self, t0: float, t1: float) -> int | None:
         vals = [v for t, v in self.samples if t0 <= t <= t1]
@@ -130,7 +141,7 @@ class TreeRssSampler(RssSampler):
                     except psutil.Error:
                         pass
             self.samples.append((time.perf_counter(), total))
-            time.sleep(self.interval_s)
+            self._stop.wait(self.interval_s)
 
 
 @dataclass
@@ -168,26 +179,31 @@ class LlamaServer:
 
     def start(self) -> LlamaServer:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
-        log = self.log_path.open("w", encoding="utf-8", errors="replace")
         self.t_start = time.perf_counter()
-        self.proc = subprocess.Popen(self.cfg.args(self.port), stdout=log, stderr=subprocess.STDOUT,
-                                     cwd=str(self.cfg.executable.parent))
-        self.rss = RssSampler(self.proc.pid).start()
-        deadline = self.t_start + self.cfg.load_timeout_s
-        while time.perf_counter() < deadline:
-            if self.proc.poll() is not None:
-                raise RuntimeError(f"llama-server exited with code {self.proc.returncode}; "
-                                   f"see {self.log_path}")
-            try:
-                with urllib.request.urlopen(self.base_url + "/health", timeout=2) as r:
-                    if r.status == 200:
-                        self.load_time_s = time.perf_counter() - self.t_start
-                        return self
-            except (urllib.error.URLError, ConnectionError, TimeoutError):
-                pass
-            time.sleep(0.1)
-        self.stop()
-        raise TimeoutError("llama-server did not become healthy in time")
+        try:
+            # Popen duplicates the handle; the parent must close its copy on every path.
+            with self.log_path.open("w", encoding="utf-8", errors="replace") as log:
+                self.proc = subprocess.Popen(self.cfg.args(self.port), stdout=log, stderr=subprocess.STDOUT,
+                                             cwd=str(self.cfg.executable.parent))
+            self.rss = RssSampler(self.proc.pid).start()
+            deadline = self.t_start + self.cfg.load_timeout_s
+            while time.perf_counter() < deadline:
+                if self.proc.poll() is not None:
+                    raise RuntimeError(f"llama-server exited with code {self.proc.returncode}; "
+                                       f"see {self.log_path}")
+                try:
+                    with urllib.request.urlopen(self.base_url + "/health", timeout=2) as r:
+                        if r.status == 200:
+                            self.load_time_s = time.perf_counter() - self.t_start
+                            return self
+                except (urllib.error.URLError, ConnectionError, TimeoutError):
+                    pass
+                time.sleep(0.1)
+            raise TimeoutError("llama-server did not become healthy in time")
+        except BaseException:
+            # __exit__ is not called if __enter__/start raises.
+            self.stop()
+            raise
 
     def stop(self) -> None:
         if self.rss:
@@ -198,6 +214,7 @@ class LlamaServer:
                 self.proc.wait(timeout=20)
             except subprocess.TimeoutExpired:
                 self.proc.kill()
+                self.proc.wait(timeout=20)
 
     def __enter__(self) -> LlamaServer:
         return self.start()

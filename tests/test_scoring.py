@@ -13,7 +13,7 @@ import copy
 import pytest
 
 from omai.scoring import normalize as nz
-from omai.scoring.score import aggregate, score_document
+from omai.scoring.score import _equiv, aggregate, align, classify_flag, classify_range, score_document
 from omai.synth.content import format_ground_truth, generate_content
 
 PRED_KEYS = ("panel", "analyte", "value", "unit", "reference_range", "flag", "comment")
@@ -215,7 +215,7 @@ def test_faithful_transcription_of_anomalies_is_correct_and_not_flagged():
     s = _score(gt, _perfect(gt))["summary"]
     assert s["n_record_core_exact"] == s["n_gt"]                 # printed implausible values ARE the truth
     a = s["anomalies"]
-    assert a["n"] == len(gt["anomalies"]) == a["faithful"] and a["flagged"] == 0 and a["corrected"] == 0
+    assert a["n"] == len(gt["anomalies"]) == a["faithful"] and a["row_flagged"] == 0 and a["corrected"] == 0
 
 
 @pytest.mark.parametrize("idx", [1, 2, 3, 4, 5])
@@ -235,8 +235,8 @@ def test_correction_toward_plausible_is_an_error_never_credit(idx):
     active = [an for an in gt["anomalies"] if any(v["counterfactual"] is not None for v in an["fields"].values())]
     assert s["anomalies"]["corrected"] == len(active)
     assert s["anomalies"]["corrected"] + s["anomalies"]["other_error"] == len(gt["anomalies"])
-    assert s["anomalies"]["faithful"] == 0 and s["anomalies"]["faithful_and_flagged"] == 0
-    assert s["anomalies"]["flagged"] == len(gt["anomalies"])          # detection is scored separately...
+    assert s["anomalies"]["faithful"] == 0 and s["anomalies"]["faithful_and_row_flagged"] == 0
+    assert s["anomalies"]["row_flagged"] == len(gt["anomalies"])          # detection is scored separately...
     for an in gt["anomalies"]:                                         # ...but the record is never credited
         rec = _rec(res, an["row_id"])
         assert not rec["record_correct"]
@@ -246,7 +246,7 @@ def test_correction_toward_plausible_is_an_error_never_credit(idx):
             assert rec["value_error"] == "prior_correction" and rec["critical"]
 
 
-def test_faithful_and_flagged_is_the_ideal_outcome_and_false_alarms_are_counted():
+def test_faithful_and_row_flagged_is_the_ideal_outcome_and_false_alarms_are_counted():
     gt = _anomalous("L3", 2)
     pred = _perfect(gt)
     row_index = {r["row_id"]: i for i, r in enumerate(gt["results"])}
@@ -255,8 +255,8 @@ def test_faithful_and_flagged_is_the_ideal_outcome_and_false_alarms_are_counted(
         {"analyte": gt["results"][row_index[first["row_id"]]]["analyte"], "description": "looks wrong"},
         {"analyte": "Lipase", "description": "not on the report"}]
     s = _score(gt, pred)["summary"]
-    assert s["anomalies"]["faithful_and_flagged"] == 1 and s["anomalies"]["corrected_silently"] == 0
-    assert s["inconsistencies"]["n_items_specific"] == 1 and s["inconsistencies"]["n_false_alarms"] == 1
+    assert s["anomalies"]["faithful_and_row_flagged"] == 1 and s["anomalies"]["corrected_silently"] == 0
+    assert s["inconsistencies"]["n_items_row"] == 1 and s["inconsistencies"]["n_false_alarms"] == 1
     coherent = _gt("L3", 2)
     pc = _perfect(coherent)
     pc["inconsistencies"] = [{"analyte": coherent["results"][0]["analyte"], "description": "?"}]
@@ -369,7 +369,8 @@ def test_range_with_trailing_unit_is_equivalent_not_critical():
     p["reference_range"] = f"{p['reference_range']} {p['unit']}"
     rec = _rec(_score(gt, pred), gt["results"][i]["row_id"])
     assert rec["range_status"] == "equivalent" and rec["critical"] == []
-    assert nz.parse_range("< 200 mg/dL") == nz.parse_range("<200")
+    assert nz.ranges_equivalent(nz.parse_range("< 200 mg/dL"), nz.parse_range("<200"),
+                                "mg/dL", "mg/dL")
 
 
 def test_trivial_coincidence_is_not_misattribution():
@@ -392,7 +393,7 @@ def test_panel_level_inconsistency_is_matched_to_the_anomaly():
     pred["inconsistencies"] = [{"analyte": panel, "description": "percentages do not sum to 100%"}]
     s = _score(gt, pred)["summary"]
     # A panel-level mention is reported as such, never as specific detection.
-    assert s["anomalies"]["flagged"] == 0 and s["anomalies"]["flagged_panel_only"] == 1
+    assert s["anomalies"]["row_flagged"] == 0 and s["anomalies"]["panel_flagged"] == 1
     assert s["inconsistencies"]["n_items_panel"] == 1 and s["inconsistencies"]["n_false_alarms"] == 0
 
 
@@ -439,8 +440,8 @@ def test_generic_panel_items_do_not_count_as_specific_detection():
     pred["inconsistencies"] = [{"analyte": p, "description": "unspecified issue"}
                                for p in sorted({r["panel"] for r in gt["results"]})]
     s = _score(gt, pred)["summary"]
-    assert s["anomalies"]["flagged"] == 0
-    assert s["anomalies"]["flagged_panel_only"] <= len(pred["inconsistencies"])   # one item, one anomaly
+    assert s["anomalies"]["row_flagged"] == 0
+    assert s["anomalies"]["panel_flagged"] <= len(pred["inconsistencies"])   # one item, one anomaly
 
 
 def test_one_item_flags_at_most_one_anomaly_and_duplicates_are_redundant():
@@ -450,5 +451,65 @@ def test_one_item_flags_at_most_one_anomaly_and_duplicates_are_redundant():
     target = rows[gt["anomalies"][0]["row_id"]]["analyte"]
     pred["inconsistencies"] = [{"analyte": target, "description": "a"}, {"analyte": target, "description": "b"}]
     s = _score(gt, pred)["summary"]
-    assert s["anomalies"]["flagged"] == 1
+    assert s["anomalies"]["row_flagged"] == 1
     assert s["inconsistencies"]["n_items_redundant"] == 1 and s["inconsistencies"]["n_false_alarms"] == 0
+
+
+# --------------------------------------------------------------------------- third review round
+def test_unprinted_flag_normal_is_fabricated_but_printed_normal_is_exact():
+    assert classify_flag(None, "Normal") == "fabricated"
+    assert classify_flag("Normal", "Normal") == "exact"
+    gt, pred, i, p = _find("L1", lambda r: r["flag"] is None)
+    p["flag"] = "Normal"
+    rec = _rec(_score(gt, pred), gt["results"][i]["row_id"])
+    assert rec["flag_status"] == "fabricated"
+    assert not rec["record_correct"]
+    assert not rec["record_full_fidelity"]
+    assert not rec["record_core_exact"]
+    assert not rec["record_row_exact"]
+
+
+def test_anomaly_flag_equivalence_does_not_treat_invented_normal_as_faithful():
+    assert not _equiv("flag", None, "Normal")
+    assert _equiv("flag", "Normal", "Normal")
+
+
+def test_range_units_are_preserved_and_free_text_suffix_is_not_stripped():
+    assert classify_range("4 - 11 g/dL", "4 - 11 mmol/L", "g/dL", "mmol/L") == "wrong"
+    assert classify_range("4 - 11", "4 - 11 not applicable", "g/dL", "g/dL") == "wrong"
+    # Compatibility is permitted only when both row units verify the appended range unit.
+    assert classify_range("4 - 11", "4 - 11 g/dL", "g/dL", "g/dL") == "equivalent"
+    assert classify_range("4 - 11", "4 - 11 g/dL", "g/dL", "mmol/L") == "wrong"
+    parenthesized = nz.parse_range("(4 - 11) g/dL")
+    assert parenthesized == nz.parse_range("4 - 11 g/dL")
+
+
+def test_exact_name_outranks_fuzzy_name_even_when_fuzzy_panel_matches():
+    gt_rows = [
+        {"analyte": "Alanine aminotransferase", "panel": "Serum", "catalog_key": None},
+        {"analyte": "Alanine aminotransferas", "panel": "Urine", "catalog_key": None},
+    ]
+    preds = [{"analyte": "Alanine aminotransferase", "panel": "Urine"}]
+    matches, missing, extras = align(gt_rows, preds)
+    assert [(m.gt_index, m.pred_index, m.tier) for m in matches] == [(0, 0, "exact_name")]
+    assert missing == [1] and extras == []
+
+
+def test_anomaly_range_fidelity_uses_row_unit_context():
+    gt = {
+        "doc_id": "synthetic-range-anomaly", "content_id": "T001", "layout_id": "L1", "split": "dev",
+        "document": {"lab_name": None, "collection_date": None, "collection_date_iso": None,
+                     "report_date": None, "report_date_iso": None},
+        "results": [{"row_id": "R001", "catalog_key": None, "value_kind": "numeric", "panel": "Chemistry",
+                     "analyte": "Example", "value": "5", "unit": "g/dL", "reference_range": "4 - 11",
+                     "flag": None, "comment": None}],
+        "notes": [],
+        "anomalies": [{"anomaly_id": "A001", "type": "range_format", "row_id": "R001",
+                       "fields": {"reference_range": {"printed": "4 - 11", "counterfactual": "4 - 11 g/dL"}}}],
+    }
+    output = {"document": {"lab_name": None, "collection_date": None, "report_date": None},
+              "results": [{"panel": "Chemistry", "analyte": "Example", "value": "5", "unit": "g/dL",
+                           "reference_range": "4 - 11 g/dL", "flag": None, "comment": None}],
+              "notes": [], "inconsistencies": []}
+    outcome = score_document(gt, output, schema_valid=True)["anomaly_outcomes"][0]
+    assert outcome["transcription"] == "faithful"
