@@ -1,6 +1,6 @@
 {
- "scorer_version": "0.6.0",
- "scorer_code_sha256": "feb4564fb96b774ebb43cdb879ab2d689b536aaf4a6340ea1c0a9f6e9ccbabfc",
+ "scorer_version": "0.7.0",
+ "scorer_code_sha256": "3e7b7f36d19b1f1a9a6150ddd29b984a669621c054079d76356286c61244088e",
  "output_schema": "extraction-0.2",
  "schema_sha256": "8f62b7ac7bc9b1f03fbd8b09eb7274b7c65616553ffc29571a6ba5af92e1aef6",
  "dataset": {
@@ -37,9 +37,9 @@
  "artifacts": {},
  "outputs": {
   "records.jsonl": "26263362ce41c1ab52c729bf3cae64be3412e20361ddb8d5c80c183285974363",
-  "documents.jsonl": "2a19a52f28a596577d422312ffd0a4787b44d4d71051713392079ed8cc29ba2c",
+  "documents.jsonl": "5e844c75258f8887359a9f7d8b26f3032475658b5755d52f6577b361027b0df9",
   "anomalies.jsonl": "cc935ba0a7290e886732663dfdfe188bc80154c2060fc9d36a19b38e6c5a9807",
-  "aggregate.json": "c23815887e1a896db75520d83f26e96f70f14025950e2c41274d022cb3f9ee77"
+  "aggregate.json": "0fd8a165c921fb38642aa0f035c19ef7813228994b0f61fc068a0e672921b9a8"
  },
  "input_documents": null
 }

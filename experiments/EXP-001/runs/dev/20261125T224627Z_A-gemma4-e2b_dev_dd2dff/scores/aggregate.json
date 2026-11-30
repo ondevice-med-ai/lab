@@ -1,5 +1,5 @@
 {
-  "scorer_version": "0.6.0",
+  "scorer_version": "0.7.0",
   "output_schema": "extraction-0.2",
   "dataset_dir": "<repo>/datasets/labsynth/v0.2",
   "n_planned_jobs": 6,
@@ -78,7 +78,10 @@
         "range_missing": 0,
         "range_fabricated": 2,
         "misattribution": 0,
-        "context_wrong": 0
+        "context_wrong": 0,
+        "analyte_wrong": 0,
+        "row_omitted": 0,
+        "row_fabricated": 0
       },
       "n_records_with_critical": 3,
       "critical_per_100_gt_records": {
@@ -91,7 +94,10 @@
         "range_missing": 0.0,
         "range_fabricated": 1.1560693641618498,
         "misattribution": 0.0,
-        "context_wrong": 0.0
+        "context_wrong": 0.0,
+        "analyte_wrong": 0.0,
+        "row_omitted": 0.0,
+        "row_fabricated": 0.0
       },
       "page_traceability": {
         "n_checked": 173,
@@ -198,7 +204,10 @@
           "range_missing": 0,
           "range_fabricated": 2,
           "misattribution": 0,
-          "context_wrong": 0
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 0,
+          "row_fabricated": 0
         },
         "n_records_with_critical": 3,
         "critical_per_100_gt_records": {
@@ -211,7 +220,10 @@
           "range_missing": 0.0,
           "range_fabricated": 1.1560693641618498,
           "misattribution": 0.0,
-          "context_wrong": 0.0
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.0,
+          "row_fabricated": 0.0
         },
         "page_traceability": {
           "n_checked": 173,
@@ -312,7 +324,10 @@
           "range_missing": 0,
           "range_fabricated": 2,
           "misattribution": 0,
-          "context_wrong": 0
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 0,
+          "row_fabricated": 0
         },
         "n_records_with_critical": 3,
         "critical_per_100_gt_records": {
@@ -325,7 +340,10 @@
           "range_missing": 0.0,
           "range_fabricated": 3.508771929824561,
           "misattribution": 0.0,
-          "context_wrong": 0.0
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.0,
+          "row_fabricated": 0.0
         },
         "page_traceability": {
           "n_checked": 57,
@@ -423,7 +441,10 @@
           "range_missing": 0,
           "range_fabricated": 0,
           "misattribution": 0,
-          "context_wrong": 0
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 0,
+          "row_fabricated": 0
         },
         "n_records_with_critical": 0,
         "critical_per_100_gt_records": {
@@ -436,7 +457,10 @@
           "range_missing": 0.0,
           "range_fabricated": 0.0,
           "misattribution": 0.0,
-          "context_wrong": 0.0
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.0,
+          "row_fabricated": 0.0
         },
         "page_traceability": {
           "n_checked": 30,
@@ -533,7 +557,10 @@
           "range_missing": 0,
           "range_fabricated": 0,
           "misattribution": 0,
-          "context_wrong": 0
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 0,
+          "row_fabricated": 0
         },
         "n_records_with_critical": 0,
         "critical_per_100_gt_records": {
@@ -546,7 +573,10 @@
           "range_missing": 0.0,
           "range_fabricated": 0.0,
           "misattribution": 0.0,
-          "context_wrong": 0.0
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.0,
+          "row_fabricated": 0.0
         },
         "page_traceability": {
           "n_checked": 56,
@@ -644,7 +674,10 @@
           "range_missing": 0,
           "range_fabricated": 0,
           "misattribution": 0,
-          "context_wrong": 0
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 0,
+          "row_fabricated": 0
         },
         "n_records_with_critical": 0,
         "critical_per_100_gt_records": {
@@ -657,7 +690,10 @@
           "range_missing": 0.0,
           "range_fabricated": 0.0,
           "misattribution": 0.0,
-          "context_wrong": 0.0
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.0,
+          "row_fabricated": 0.0
         },
         "page_traceability": {
           "n_checked": 30,
@@ -763,7 +799,10 @@
           "range_missing": 0,
           "range_fabricated": 2,
           "misattribution": 0,
-          "context_wrong": 0
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 0,
+          "row_fabricated": 0
         },
         "n_records_with_critical": 3,
         "critical_per_100_gt_records": {
@@ -776,7 +815,10 @@
           "range_missing": 0.0,
           "range_fabricated": 1.1560693641618498,
           "misattribution": 0.0,
-          "context_wrong": 0.0
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.0,
+          "row_fabricated": 0.0
         },
         "page_traceability": {
           "n_checked": 173,
@@ -876,7 +918,10 @@
           "range_missing": 0,
           "range_fabricated": 0,
           "misattribution": 0,
-          "context_wrong": 0
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 0,
+          "row_fabricated": 0
         },
         "n_records_with_critical": 0,
         "critical_per_100_gt_records": {
@@ -889,7 +934,10 @@
           "range_missing": 0.0,
           "range_fabricated": 0.0,
           "misattribution": 0.0,
-          "context_wrong": 0.0
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.0,
+          "row_fabricated": 0.0
         },
         "page_traceability": {
           "n_checked": 56,
@@ -993,7 +1041,10 @@
           "range_missing": 0,
           "range_fabricated": 2,
           "misattribution": 0,
-          "context_wrong": 0
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 0,
+          "row_fabricated": 0
         },
         "n_records_with_critical": 3,
         "critical_per_100_gt_records": {
@@ -1006,7 +1057,10 @@
           "range_missing": 0.0,
           "range_fabricated": 1.7094017094017093,
           "misattribution": 0.0,
-          "context_wrong": 0.0
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.0,
+          "row_fabricated": 0.0
         },
         "page_traceability": {
           "n_checked": 117,
@@ -1113,7 +1167,10 @@
         "range_missing": 0,
         "range_fabricated": 2,
         "misattribution": 0,
-        "context_wrong": 0
+        "context_wrong": 0,
+        "analyte_wrong": 0,
+        "row_omitted": 0,
+        "row_fabricated": 0
       },
       "n_records_with_critical": 3,
       "critical_per_100_gt_records": {
@@ -1126,7 +1183,10 @@
         "range_missing": 0.0,
         "range_fabricated": 1.1560693641618498,
         "misattribution": 0.0,
-        "context_wrong": 0.0
+        "context_wrong": 0.0,
+        "analyte_wrong": 0.0,
+        "row_omitted": 0.0,
+        "row_fabricated": 0.0
       },
       "page_traceability": {
         "n_checked": 173,
