@@ -173,10 +173,17 @@ def parse_range(s: str | None) -> Range | None:
 
 
 def _split_range_unit(t: str) -> tuple[str, str | None]:
-    """Return a range body and one validated unit token, never an arbitrary suffix."""
-    body, separator, suffix = t.rpartition(" ")
-    if separator and _RANGE_UNIT.fullmatch(suffix):
-        return body.strip("()[] "), unit_key(suffix)
+    """Return a range body and one validated trailing unit, never an arbitrary suffix.
+
+    The unit may span up to three tokens ("x 10^3/uL"); the longest suffix whose space-free form is a
+    valid unit AND whose remaining prefix is a complete bounds expression wins."""
+    tokens = t.split(" ")
+    for k in (3, 2, 1):
+        if len(tokens) <= k:
+            continue
+        body, suffix = " ".join(tokens[:-k]).strip("()[] "), "".join(tokens[-k:])
+        if _RANGE_UNIT.fullmatch(suffix) and _parse_bounds(body) is not None:
+            return body, unit_key(suffix)
     return t, None
 
 
@@ -254,15 +261,15 @@ def parse_dates(s: str | None) -> set[str]:
     t = ws(s)
     if t is None:
         return set()
-    m = _DATE_TOKEN.search(t)
-    if not m:
-        return set()
-    token = m.group(0)
+    # Every date token counts: a string with two different dates denotes more than one date and can
+    # therefore never be an unambiguous match (e.g. "2026-01-02 / 2026-03-04").
     out = set()
-    for fmt in _DATE_FORMATS:
-        try:
-            out.add(dt.datetime.strptime(token.title() if "%b" in fmt or "%B" in fmt else token,
-                                         fmt).date().isoformat())
-        except ValueError:
-            pass
+    for m in _DATE_TOKEN.finditer(t):
+        token = m.group(0)
+        for fmt in _DATE_FORMATS:
+            try:
+                out.add(dt.datetime.strptime(token.title() if "%b" in fmt or "%B" in fmt else token,
+                                             fmt).date().isoformat())
+            except ValueError:
+                pass
     return out

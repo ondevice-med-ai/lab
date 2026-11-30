@@ -6,6 +6,7 @@ recorded as null together with the reason, never guessed.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import platform
 import shutil
@@ -18,7 +19,8 @@ from pathlib import Path
 import psutil
 
 PACKAGES = ("omai", "reportlab", "pypdfium2", "pillow", "numpy", "jsonschema", "psutil",
-            "matplotlib", "docling", "paddleocr", "paddlepaddle", "rapidocr", "torch")
+            "matplotlib", "docling", "paddleocr", "paddlepaddle", "rapidocr", "torch", "onnxruntime",
+            "pyclipper", "shapely", "pyyaml")
 
 
 def _run(cmd: list[str]) -> tuple[str | None, str | None]:
@@ -41,6 +43,7 @@ def _cpu_name() -> str | None:
 
 
 def snapshot(repo_dir: Path | None = None) -> dict:
+    repo = repo_dir or Path(__file__).resolve().parents[2]
     vm = psutil.virtual_memory()
     gpu_out, gpu_err = _run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total,"
                              "pstate,power.limit", "--format=csv,noheader,nounits"])
@@ -56,8 +59,22 @@ def snapshot(repo_dir: Path | None = None) -> dict:
             pkgs[p] = version(p)
         except PackageNotFoundError:
             pkgs[p] = None
-    commit, cerr = _run(["git", "-C", str(repo_dir or Path.cwd()), "rev-parse", "HEAD"])
-    dirty, _ = _run(["git", "-C", str(repo_dir or Path.cwd()), "status", "--porcelain"])
+    try:
+        pkgs["opencv-python"] = version("opencv-python")
+    except PackageNotFoundError:
+        try:
+            pkgs["opencv-python-headless"] = version("opencv-python-headless")
+        except PackageNotFoundError:
+            pkgs["opencv-python"] = None
+    lock = repo / "uv.lock"
+    uv_lock_sha256 = hashlib.sha256(lock.read_bytes()).hexdigest() if lock.is_file() else None
+    try:
+        battery = psutil.sensors_battery()
+    except (AttributeError, NotImplementedError, OSError):
+        battery = None
+    power_plugged = None if battery is None else getattr(battery, "power_plugged", None)
+    commit, cerr = _run(["git", "-C", str(repo), "rev-parse", "HEAD"])
+    dirty, _ = _run(["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=no"])
     return {
         "captured_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         "os": {"system": platform.system(), "release": platform.release(),
@@ -69,6 +86,8 @@ def snapshot(repo_dir: Path | None = None) -> dict:
         "python": {"version": platform.python_version(), "implementation":
                    platform.python_implementation(), "executable": sys.executable},
         "packages": pkgs,
+        "uv_lock_sha256": uv_lock_sha256,
+        "power_plugged": power_plugged,
         "git": {"commit": commit, "dirty": bool(dirty) if commit else None, "error": cerr},
     }
 

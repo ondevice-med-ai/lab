@@ -63,7 +63,15 @@ def _gt_pages(guard: DatasetGuard, doc_id: str) -> dict[str, int] | None:
 def planned_jobs(run_dir: Path) -> list[tuple[str, str]]:
     ledger = run_dir / "jobs.json"
     if ledger.exists():
-        return [(j["doc_id"], j["rendition"]) for j in json.loads(ledger.read_text(encoding="utf-8"))["jobs"]]
+        jobs = [(j["doc_id"], j["rendition"]) for j in json.loads(ledger.read_text(encoding="utf-8"))["jobs"]]
+        if len(set(jobs)) != len(jobs):
+            raise SystemExit(f"{ledger}: duplicate jobs in the ledger")
+        # Every prediction file must belong to the ledger: unplanned files would silently enter cost tables.
+        planned = {f"{d}__{r}.json" for d, r in jobs}
+        extra = sorted(f.name for f in (run_dir / "predictions").glob("*.json") if f.name not in planned)
+        if extra:
+            raise SystemExit(f"{run_dir}: prediction files not in the ledger: {', '.join(extra[:3])}")
+        return jobs
     # Runs predating the ledger: the prediction files are the only record of what was planned.
     jobs = []
     for f in sorted((run_dir / "predictions").glob("*.json")):
@@ -104,12 +112,22 @@ def score_run(run_dir: Path, dataset_dir: Path, *, allow_legacy: bool = False) -
     schema_name = run_meta.get("output_schema", "extraction-0.1")
     schema = load_schema(schema_name)
     summaries, records, anomalies, gts = [], [], [], {}
+    if not (run_dir / "jobs.json").exists() and not allow_legacy:
+        raise SystemExit(f"{run_dir} has no jobs.json ledger; pass --allow-legacy for runs that predate it")
+    if not run_meta.get("split") and not allow_legacy:
+        raise SystemExit(f"{run_dir}/run.json records no split; pass --allow-legacy for old runs")
     for doc_id, rendition in planned_jobs(run_dir):
         f = run_dir / "predictions" / f"{doc_id}__{rendition}.json"
         pred = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"status": "missing", "output": None}
+        if f.exists() and (pred.get("doc_id"), pred.get("rendition")) != (doc_id, rendition):
+            raise SystemExit(f"{f.name}: identity {pred.get('doc_id')}/{pred.get('rendition')} "
+                             "differs from its ledger key")
         if doc_id not in gts:
             gts[doc_id] = json.loads(guard.read(f"gt/{doc_id}.json").read_text(encoding="utf-8"))
         gt = gts[doc_id]
+        # One run = one split: mixed or mislabelled splits would pool intervals and anomaly tables.
+        if run_meta.get("split") and gt.get("split") != run_meta["split"]:
+            raise SystemExit(f"{doc_id} is split {gt.get('split')!r} but the run is {run_meta['split']!r}")
         output = pred.get("output")
         errs = schema_errors(output, schema) if output is not None else ["no parsed output"]
         res = score_document(gt, output, schema_valid=not errs, status=pred.get("status", "ok"),

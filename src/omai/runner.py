@@ -21,6 +21,7 @@ Validity safeguards enforced here:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -42,26 +43,64 @@ TEXT_PROMPT_SWAP = ("Extract the test results printed on the attached laboratory
                     "Extract the test results printed on the laboratory report whose text is given below.")
 
 
+REPO = Path(__file__).resolve().parents[2]        # repository that contains this code (not the cwd)
+
+
 def _git(*args: str) -> str | None:
     try:
-        return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True,
+                              check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return None
 
 
-def _freeze_check() -> dict:
-    dirty = _git("status", "--porcelain")
+def _freeze_check(defining_files: list[Path]) -> dict:
+    """Holdout lock: tracked files unchanged, an annotated ``exp001-freeze-*`` tag on HEAD, and every file that
+    defines the run (configs, prompt, dataset manifest) tracked in that commit. Untracked files are allowed:
+    run outputs written by earlier holdout runs are results, not configuration."""
+    dirty = _git("status", "--porcelain", "--untracked-files=no")
     tags = [t for t in (_git("tag", "--points-at", "HEAD") or "").split() if t.startswith("exp001-freeze-")]
-    if dirty or not tags:
-        raise SystemExit("holdout runs require a clean git tree and an 'exp001-freeze-*' tag on HEAD "
-                         f"(dirty={bool(dirty)}, freeze tags={tags})")
-    return {"freeze_tags": tags, "commit": _git("rev-parse", "HEAD")}
+    annotated = [t for t in tags if _git("cat-file", "-t", t) == "tag"]
+    if dirty or not annotated:
+        raise SystemExit("holdout runs require unchanged tracked files and an annotated 'exp001-freeze-*' tag on "
+                         f"HEAD (dirty={bool(dirty)}, freeze tags={tags}, annotated={annotated})")
+    for f in defining_files:
+        try:
+            rel = f.resolve().relative_to(REPO).as_posix()
+        except ValueError:
+            raise SystemExit(f"holdout runs only use files inside the frozen repository: {f}") from None
+        if _git("ls-files", "--error-unmatch", rel) is None:
+            raise SystemExit(f"holdout runs only use files tracked in the freeze commit: {rel}")
+    return {"freeze_tags": annotated, "commit": _git("rev-parse", "HEAD"),
+            "tag_objects": {t: _git("rev-parse", t) for t in annotated}}
+
+
+class _BlankUnavailable(Exception):
+    """The OCR source run has no blank-page artefact (recorded as a failed control, not a failed run)."""
+
+
+def _refuse_second_official_run(out_root: Path, config_id: str, commit: str | None) -> None:
+    """One pass per configuration and freeze: any earlier official run (finished or not) blocks a repeat."""
+    for meta_file in sorted(out_root.glob("*/run.json")) if out_root.exists() else []:
+        try:
+            meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            meta = {}
+        same_config = (meta.get("run_config") or {}).get("id") == config_id
+        if meta.get("official") and same_config and (meta.get("freeze") or {}).get("commit") == commit:
+            raise SystemExit(f"{config_id} already has an official run under this freeze ({meta_file.parent.name}); "
+                             "a repeat requires a new freeze tag and must be reported")
 
 
 def _write(path: Path, obj: dict) -> None:
+    """Atomic write (temp file + fsync + replace): a crash never leaves a truncated run.json or prediction."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(redact_home(json.dumps(obj, indent=2, ensure_ascii=False)) + "\n", encoding="utf-8",
-                    newline="\n")
+    tmp = path.with_name(f".{path.name}.tmp")
+    with tmp.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(redact_home(json.dumps(obj, indent=2, ensure_ascii=False)) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
 
 
 def _pages(dataset: Path, doc_id: str, rendition: str) -> list[Path]:
@@ -147,6 +186,22 @@ def _merge(parts: list[object | None]) -> object | None:
 def _dir_bytes(path: Path) -> int:
     # Count regular file bytes once; shared-library symlinks are not additional payloads.
     return sum(f.stat().st_size for f in path.rglob("*") if not f.is_symlink() and f.is_file())
+
+
+def _page_skews(artifact: dict) -> list[float | None]:
+    """Estimated skew per page (degrees), recorded so that line grouping can be audited afterwards."""
+    from . import ocr
+    return [round(ocr.page_skew_deg(p), 3) if "tokens" in p else None for p in artifact["pages"]]
+
+
+def _ocr_model_bytes() -> int | None:
+    """Bytes of the ONNX models bundled with the installed OCR engine (None if it is not installed)."""
+    import importlib.util
+    spec = importlib.util.find_spec("rapidocr")
+    if spec is None or not spec.submodule_search_locations:
+        return None
+    return sum(f.stat().st_size for loc in spec.submodule_search_locations for f in Path(loc).rglob("*.onnx")
+               if f.is_file() and not f.is_symlink())
 
 
 def _process_peak_rss_bytes() -> int | None:
@@ -240,8 +295,8 @@ def _build_inputs(
         page_numbers = [int(p.stem.rsplit("_p", 1)[1]) for p in pages]
         artifact_info = None
     elif cfg["pipeline"] == "B-OCR":
-        if rendition not in ("png", "scan"):
-            raise SystemExit("B-OCR only applies to png and scan renditions")
+        if rendition == "pdf":       # any image rendition in the manifest (png, scan, GritWorks lowlight)
+            raise SystemExit("B-OCR applies to image renditions, not to the native PDF")
         if run_dir is None:
             raise ValueError("B-OCR requires a run directory for immutable OCR evidence")
         # Keep the optional OCR runtime entirely out of ordinary runner imports.
@@ -262,7 +317,8 @@ def _build_inputs(
         artifact_info = {"path": artifact_path.relative_to(run_dir).as_posix(), "digest": artifact["digest"],
                          "n_pages": len(artifact["pages"]),
                          "source": "reused" if reused else "generated",
-                         "page_input_hashes": {p["source_path"]: p["sha256"] for p in artifact["pages"]}}
+                         "page_input_hashes": {p["source_path"]: p["sha256"] for p in artifact["pages"]},
+                         "page_skew_deg": _page_skews(artifact)}
     else:
         if rendition != "pdf":
             raise SystemExit("B-textlayer only applies to the pdf rendition")
@@ -289,9 +345,10 @@ def _ocr_source_run(path: Path) -> dict:
         source_run = json.loads(run_file.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError("--ocr-artifacts must reference a completed B-OCR run or its ocr directory") from exc
-    measurements = source_run.get("measurements") or {}
-    if source_run.get("pipeline") != "B-OCR" or not source_run.get("finished_utc") or measurements.get("failure"):
-        raise ValueError("shared OCR source is not a successfully completed B-OCR run")
+    # A source interrupted part-way (server crash) still ends with finished_utc; its missing artefacts become
+    # per-job failures in every consumer, so all families keep the same job set and denominators.
+    if source_run.get("pipeline") != "B-OCR" or not source_run.get("finished_utc"):
+        raise ValueError("shared OCR source is not a finished B-OCR run")
     return source_run
 
 
@@ -306,11 +363,22 @@ def _verify_shared_ocr_source(source: Path, split: str, jobs: list[tuple[str, st
         raise ValueError(f"shared OCR source split {source_run.get('split')!r} does not match {split!r}")
     if freeze is not None and (source_run.get("freeze") or {}).get("commit") != freeze.get("commit"):
         raise ValueError("shared OCR source was produced under a different freeze commit")
-    expected = {f"{doc_id}__{rendition}" for doc_id, rendition in jobs} | {"__blank__"}
-    recorded = source_run.get("ocr_artifacts") or {}
-    missing = sorted(expected - set(recorded))
-    if missing:
-        raise ValueError(f"shared OCR source is incomplete for this run: {', '.join(missing[:3])}")
+    from .ocr import LINES_VERSION
+    if source_run.get("ocr_lines_version", LINES_VERSION) != LINES_VERSION:
+        raise ValueError(f"shared OCR source used line grouping {source_run.get('ocr_lines_version')}, "
+                         f"this code uses {LINES_VERSION}")
+    expected = {f"{doc_id}__{rendition}" for doc_id, rendition in jobs}
+    recorded = set(source_run.get("ocr_artifacts") or {})
+    ledger = _ocr_source_dir(source).parent / "jobs.json"
+    planned = ({f"{j['doc_id']}__{j['rendition']}" for j in json.loads(ledger.read_text(encoding="utf-8"))["jobs"]}
+               if ledger.exists() else recorded)
+    not_planned = sorted(expected - planned)
+    if not_planned:
+        raise ValueError(f"shared OCR source is incomplete for this run (jobs it never planned): "
+                         f"{', '.join(not_planned[:3])}")
+    # Planned by the source but without an artefact (an OCR or infrastructure failure there): the consumer
+    # runs and records those jobs as failures instead of refusing the whole run.
+    source_run["_unavailable_artifacts"] = sorted((expected | {"__blank__"}) - recorded)
     return source_run
 
 
@@ -406,8 +474,9 @@ def _run_rules_pipeline(config_path: Path, cfg: dict, dataset: Path, manifest: d
         "dataset": dataset.as_posix(), "dataset_manifest_sha256": sha256(dataset / "manifest.json"),
         "split": split, "input_documents": input_documents, "renditions": rends, "n_jobs": len(jobs),
         "repeats": repeats, "freeze": freeze, "decoding": None,
-        "started_utc": datetime.now(UTC).isoformat(timespec="seconds"), "environment": snapshot(),
-        "ocr_source": {"mode": "reused exact artifact set", "path": redact_home(str(ocr_artifacts.resolve()))},
+        "started_utc": datetime.now(UTC).isoformat(timespec="seconds"), "environment": snapshot(REPO),
+        "ocr_source": {"mode": "reused exact artifact set", "path": redact_home(str(ocr_artifacts.resolve())),
+                       "unavailable_artifacts": ocr_source_run.get("_unavailable_artifacts", [])},
         "ocr_artifacts": {}, "ocr_lines_version": ocr.LINES_VERSION, "parser_version": PARSER_VERSION,
     }
     measurements: dict = {
@@ -419,13 +488,14 @@ def _run_rules_pipeline(config_path: Path, cfg: dict, dataset: Path, manifest: d
         "vram_peak_mib_during_load": None, "vram_peak_mib_overall": None, "vram_delta_mib_overall": None,
         "server_rss_peak_bytes": None, "gpu_sampling_error": None,
         "disk": {"model_files_bytes": 0, "runtime_dir_bytes": 0, "model_runtime_bytes": 0,
-                 "python_env_bytes": _dir_bytes(Path(sys.prefix))},
+                 "ocr_model_bytes": _ocr_model_bytes(), "python_env_bytes": _dir_bytes(Path(sys.prefix))},
         "download_bytes": None, "download_scope": "Python OCR/parser packages; package downloads not measured",
         "download_missing_reason": "Python package downloads not measured", "download_total_bytes": None,
         "download_total_missing_reason": "Python package downloads not measured",
     }
-    measurements["disk"]["deployment_bytes"] = measurements["disk"]["python_env_bytes"]
-    measurements["disk"]["scope"] = "regular file bytes: current Python environment (OCR + parser)"
+    measurements["disk"]["deployment_bytes"] = measurements["disk"]["ocr_model_bytes"]
+    measurements["disk"]["scope"] = ("deployment = OCR models (the parser is a few kB of code); python_env_bytes "
+                                     "is the harness environment, reported separately")
     _write(run_dir / "run.json", meta)
     done: set[tuple[str, str]] = set()
     sampler = TreeRssSampler([os.getpid()])
@@ -445,6 +515,7 @@ def _run_rules_pipeline(config_path: Path, cfg: dict, dataset: Path, manifest: d
                     "path": artifact_path.relative_to(run_dir).as_posix(), "digest": artifact["digest"],
                     "n_pages": len(artifact["pages"]), "source": "reused",
                     "page_input_hashes": {p["source_path"]: p["sha256"] for p in artifact["pages"]},
+                    "page_skew_deg": _page_skews(artifact),
                 }
                 meta["ocr_artifacts"][f"{doc_id}__{rendition}"] = artifact_info
                 _write(run_dir / "run.json", meta)
@@ -490,6 +561,9 @@ def _run_rules_pipeline(config_path: Path, cfg: dict, dataset: Path, manifest: d
             print(f"[{index}/{len(jobs)}] {doc_id} {rendition}: {pred['status']}, "
                   f"{pred.get('wall_s', 0):.1f}s, results={count}", flush=True)
 
+        if "__blank__" in ocr_source_run.get("_unavailable_artifacts", []):
+            # The source has no blank OCR: record the control as failed instead of aborting finished jobs.
+            raise _BlankUnavailable()
         blank = run_dir / "controls" / "blank_p1.png"
         blank.parent.mkdir(parents=True, exist_ok=True)
         from PIL import Image
@@ -513,6 +587,8 @@ def _run_rules_pipeline(config_path: Path, cfg: dict, dataset: Path, manifest: d
             "ocr_token_count": sum(len(page["tokens"]) for page in blank_artifact["pages"]),
             "ocr_artifact_digest": blank_artifact["digest"],
         }
+    except _BlankUnavailable:
+        measurements["blank_control"] = {"status": "error", "error": "blank OCR artefact unavailable in the source run"}
     except BaseException as exc:
         measurements["failure"] = repr(exc)
         for doc_id, rendition in jobs:
@@ -558,7 +634,15 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         if docs or limit or renditions or repeats != 1:
             raise SystemExit("holdout runs are complete runs only: --docs, --limit, --renditions and --repeats "
                              "are not allowed (see PROTOCOL section 5)")
-        freeze = _freeze_check()
+        defining = [config_path, dataset / "manifest.json"]
+        if cfg["pipeline"] != "C-ocr-rules":
+            defining += [Path(cfg["prompt"]), Path(cfg["model_config"]), Path(runtime_config or cfg["runtime_config"])]
+        freeze = _freeze_check(defining)
+        official_root = REPO / "experiments" / "EXP-001" / "runs" / "official"
+        if out_root.resolve() != official_root.resolve():
+            raise SystemExit(f"holdout runs write only to {official_root.relative_to(REPO).as_posix()} "
+                             "(one place, so that every attempt is visible)")
+        _refuse_second_official_run(out_root, cfg["id"], freeze["commit"])
     selected = [d for d in manifest["documents"] if d["split"] == split and (not docs or d["doc_id"] in docs)]
     if docs and len(selected) != len(set(docs)):
         raise SystemExit(f"some requested documents are not in split {split}")
@@ -628,14 +712,15 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         "input_documents": input_documents,
         "renditions": rends, "n_jobs": len(jobs), "repeats": repeats, "freeze": freeze,
         "decoding": {"temperature": 0, "top_k": 1, **dec, "json_schema_constrained": True},
-        "started_utc": datetime.now(UTC).isoformat(timespec="seconds"), "environment": snapshot(),
+        "started_utc": datetime.now(UTC).isoformat(timespec="seconds"), "environment": snapshot(REPO),
     }
     if cfg["pipeline"] == "B-OCR":
         from .ocr import LINES_VERSION
 
         meta["ocr_artifacts"] = {}
         meta["ocr_lines_version"] = LINES_VERSION
-        meta["ocr_source"] = {"mode": "reused exact artifact set", "path": redact_home(str(ocr_artifacts.resolve()))} \
+        meta["ocr_source"] = {"mode": "reused exact artifact set", "path": redact_home(str(ocr_artifacts.resolve())),
+                              "unavailable_artifacts": shared_ocr_run.get("_unavailable_artifacts", [])} \
             if ocr_artifacts is not None else {"mode": "generated in this run"}
     _write(run_dir / "run.json", meta)
 
@@ -654,12 +739,14 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         measurements["ocr_process_peak_rss_bytes"] = src_m.get("ocr_process_peak_rss_bytes")
         measurements["ocr_process_peak_rss_scope"] = "from the OCR source run (artefacts reused here)"
     measurements["disk"]["model_runtime_bytes"] = sum(measurements["disk"].values())
-    # Reported separately: the harness's Python environment (needed by in-process OCR pipelines) and the
-    # total download of the pinned artefacts used by this run.
+    # Deployment = what the pipeline itself needs (models + runtime, + OCR models for B-OCR). The Python
+    # environment depends on what happens to be installed, so it is reported separately and never added.
+    measurements["disk"]["ocr_model_bytes"] = _ocr_model_bytes() if cfg["pipeline"] == "B-OCR" else 0
     measurements["disk"]["python_env_bytes"] = _dir_bytes(Path(sys.prefix))
     measurements["disk"]["deployment_bytes"] = (measurements["disk"]["model_runtime_bytes"]
-                                               + measurements["disk"]["python_env_bytes"])
-    measurements["disk"]["scope"] = "regular file bytes: used models + runtime + current Python environment"
+                                               + (measurements["disk"]["ocr_model_bytes"] or 0))
+    measurements["disk"]["scope"] = ("deployment = used model files + runtime directory (+ OCR models for B-OCR); "
+                                     "python_env_bytes is the harness environment, reported separately")
     assets = rcfg.get("assets", [])
     sizes_known = bool(assets) and all(isinstance(a.get("bytes"), int) and a["bytes"] >= 0 for a in assets)
     measurements["download_bytes"] = (measurements["disk"]["model_files_bytes"] + sum(a["bytes"] for a in assets)
@@ -755,6 +842,9 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                             "wall_s": e2e}
                     if artifact_info is not None:
                         pred["ocr_artifact"] = artifact_info
+                    if cfg["pipeline"] in ("B-textlayer", "B-OCR"):     # the exact text the model received
+                        pred["input_text_sha256"] = hashlib.sha256(
+                            contents[0][0]["text"].encode("utf-8")).hexdigest()
                 except SystemExit:
                     raise
                 except Exception as e:  # a failing job is a result, never dropped
@@ -769,7 +859,11 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                       f"{pred.get('wall_s', 0):.1f}s, results={n}", flush=True)
             # Negative control, inside the same session and after all jobs.
             blank_ocr_info, blank_ocr_tokens = None, None
-            if cfg["pipeline"] == "B-OCR":
+            if cfg["pipeline"] == "B-OCR" and ocr_artifacts is not None \
+                    and "__blank__" in shared_ocr_run.get("_unavailable_artifacts", []):
+                measurements["blank_control"] = {"status": "error",
+                                                 "error": "blank OCR artefact unavailable in the source run"}
+            elif cfg["pipeline"] == "B-OCR":
                 blank_contents, blank_ocr_info, blank_ocr_tokens = _blank_ocr_inputs(
                     prompt, run_dir, ocr_engine, ocr_artifacts, shared_ocr_run)
                 meta["ocr_artifacts"]["__blank__"] = blank_ocr_info
@@ -780,14 +874,16 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                     measurements["ocr_process_peak_rss_scope"] = "runner process lifetime peak (Python + OCR)"
             else:
                 blank_contents = _blank_inputs(cfg, prompt, run_dir)
-            ctrl = request(srv, blank_contents[0])
-            ctrl_out, ctrl_err = _parse(ctrl["raw_output"])
-            measurements["blank_control"] = {
-                "status": ctrl["status"] if ctrl["status"] != "ok" else (ctrl_err or "ok"),
-                "n_results": len(ctrl_out.get("results") or []) if isinstance(ctrl_out, dict) else None,
-                "n_document_fields_fabricated": sum(v is not None for v in (ctrl_out.get("document") or {}).values())
-                if isinstance(ctrl_out, dict) else None,
-                "raw_output": ctrl["raw_output"]}
+            if "blank_control" not in measurements:
+                ctrl = request(srv, blank_contents[0])
+                ctrl_out, ctrl_err = _parse(ctrl["raw_output"])
+                measurements["blank_control"] = {
+                    "status": ctrl["status"] if ctrl["status"] != "ok" else (ctrl_err or "ok"),
+                    "n_results": len(ctrl_out.get("results") or []) if isinstance(ctrl_out, dict) else None,
+                    "n_document_fields_fabricated": sum(
+                        v is not None for v in (ctrl_out.get("document") or {}).values())
+                    if isinstance(ctrl_out, dict) else None,
+                    "raw_output": ctrl["raw_output"]}
             if blank_ocr_info is not None:
                 measurements["blank_control"] |= {"ocr_token_count": blank_ocr_tokens,
                                                   "ocr_artifact_digest": blank_ocr_info["digest"]}

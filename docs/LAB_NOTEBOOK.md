@@ -2,6 +2,38 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-11-30 (evening) - Internal review: scorer 0.7, holdout lock, OCR sharing, costs
+
+Three independent read-only reviews (scorer and provenance; pipelines and measurements; methodology and
+coherence) of commit `a55cfcb`. Each finding was checked against the code before acting. None found an
+information leak or a repair or retry advantage; inputs, prompt and decoding are equivalent across families.
+
+Changed
+- Scorer 0.7: printed rows omitted (`row_omitted`) and invented rows (`row_fabricated`) are critical errors, so
+  abstaining is no longer cheaper than emitting an empty field; flag errors reported next to critical ones;
+  close but distinct analyte names (another known analyte, different digits) never fuzzy-match; an analyte name
+  printed twice needs the panel for row-level flag credit; a string with two dates is ambiguous; range units
+  with inner spaces; one split per run; prediction files outside the ledger refused; the published anomaly
+  table is strict (failed or schema-invalid jobs earn no credit).
+- Provenance: inputs must be exactly the documents of the planned jobs; OCR runs must declare an artefact for
+  every job with an output and for the blank control; every report writes a manifest binding `report.py`, the
+  score manifests and each output.
+- Holdout lock: git runs on the repository that contains the code; annotated freeze tag; configs, prompt and
+  dataset manifest must be tracked files of the freeze commit; untracked run outputs no longer block the next
+  holdout run; one official run per configuration and freeze, also checked by `report --publication`.
+- OCR sharing: line-grouping version checked between source and consumer; a failed source job becomes a failed
+  consumer job instead of blocking the run; small out-of-page boxes clamped; skew per page recorded.
+- Costs: deployment = models + runtime + OCR models (Python environment reported separately); failed jobs and
+  truncated requests shown next to latency medians; atomic writes of run metadata and predictions; OCR stack
+  versions, `uv.lock` hash and AC power recorded; hash of the exact text sent to text models.
+- C rules 0.3 (L4 decorations, see ADR-0009); columns C does not attempt are shown as n/a.
+- B-OCR and C accept any image rendition, so the GritWorks check (png, lowlight) covers them too.
+- Documentation: targeted prompting for inconsistency detection disclosed; warm-cache load times, run-order and
+  thermal limits, family asymmetries and failure policy stated in the protocol; stale references fixed.
+
+Not changed (declared instead): single global skew per page (labsynth rotates up to 1.5 deg); a composed
+per-family RAM figure (generating and reusing runs are labelled instead); GPU clocks and temperature.
+
 ## 2026-11-30 (end) - History curated before publication
 
 Process notes that are not part of the method or the results were removed from the whole local history

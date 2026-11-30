@@ -226,8 +226,10 @@ def test_correction_toward_plausible_is_an_error_never_credit(idx):
     for an in gt["anomalies"]:
         for f, v in an["fields"].items():
             pred["results"][row_index[an["row_id"]]][f] = v["counterfactual"]
+    # The panel is named too: an analyte printed in two panels (serum and urine Glucose) needs it.
     pred["inconsistencies"] = [{"analyte": gt["results"][row_index[an["row_id"]]]["analyte"],
-                                "description": "corrected"} for an in gt["anomalies"]]
+                                "description": f"{gt['results'][row_index[an['row_id']]]['panel']}: corrected"}
+                               for an in gt["anomalies"]]
     res = _score(gt, pred)
     s = res["summary"]
     # A correction = producing a non-null counterfactual; removing a field whose counterfactual is null
@@ -513,3 +515,75 @@ def test_anomaly_range_fidelity_uses_row_unit_context():
               "notes": [], "inconsistencies": []}
     outcome = score_document(gt, output, schema_valid=True)["anomaly_outcomes"][0]
     assert outcome["transcription"] == "faithful"
+
+
+# --------------------------------------------------------------------------- review 2026-11-30 regressions
+def test_omitted_and_invented_rows_are_critical_and_flag_errors_are_counted():
+    gt = _gt()
+    pred = _perfect(gt)
+    dropped = pred["results"].pop(0)
+    pred["results"].append({**dropped, "analyte": "Zinc Protoporphyrin", "panel": None})   # never printed
+    flagged = next(r for r in pred["results"] if r["flag"] is None)
+    flagged["flag"] = "H"                                                                  # invented flag
+    s = _score(gt, pred)["summary"]
+    assert s["critical"]["row_omitted"] == 1 and s["critical"]["row_fabricated"] == 1
+    assert s["flag_errors"]["fabricated"] == 1
+
+
+def test_close_but_distinct_names_never_align():
+    gt = _gt()
+    gt["results"][0] = {**gt["results"][0], "analyte": "Vitamin D", "catalog_key": None}
+    pred = _perfect(gt)
+    pred["results"][0]["analyte"] = "Vitamin D2"
+    s = _score(gt, pred)["summary"]
+    assert s["n_omitted"] == 1 and s["n_hallucinated"] == 1
+
+
+def _anomaly_on_duplicated_name() -> tuple[dict, dict]:
+    """First generated anomalous content (deterministic search) with an anomaly on a name printed twice."""
+    for idx in range(1, 30):
+        gt = _anomalous("L2", idx)
+        names = [nz.name_key(r["analyte"]) for r in gt["results"]]
+        for an in gt["anomalies"]:
+            row = next(r for r in gt["results"] if r["row_id"] == an["row_id"])
+            if names.count(nz.name_key(row["analyte"])) > 1:
+                return gt, row
+    raise AssertionError("no generated content has an anomaly on a duplicated analyte name")
+
+
+def test_duplicate_analyte_name_needs_the_panel_for_row_level_credit():
+    gt, row = _anomaly_on_duplicated_name()
+    pred = _perfect(gt)
+    pred["inconsistencies"] = [{"analyte": row["analyte"], "description": "inconsistent"}]
+    s_bare = _score(gt, pred)["summary"]["anomalies"]["row_flagged"]
+    pred["inconsistencies"] = [{"analyte": row["analyte"], "description": f"{row['panel']}: inconsistent"}]
+    s_panel = _score(gt, pred)["summary"]["anomalies"]["row_flagged"]
+    assert s_panel == s_bare + 1
+
+
+def test_conflicting_dates_are_never_equivalent():
+    assert nz.parse_dates("2026-01-02 / 2026-03-04") == {"2026-01-02", "2026-03-04"}
+    assert nz.parse_dates("2026-01-02") == {"2026-01-02"}
+
+
+def test_range_units_with_inner_spaces_are_parsed():
+    a, b = nz.parse_range("4 - 11 x10^3/uL"), nz.parse_range("4 - 11 x 10^3/uL")
+    assert (a.low, a.high, a.unit) == (b.low, b.high, b.unit) and a.unit is not None
+
+
+def test_fuzzy_names_are_aligned_but_never_correct():
+    gt = _gt()
+    gt["results"][0] = {**gt["results"][0], "analyte": "Vitamin D", "catalog_key": None}
+    pred = _perfect(gt)
+    pred["results"][0]["analyte"] = "Vitamin C"            # not a catalogue name, same digits, ratio > 0.85
+    res = _score(gt, pred)
+    rec = next(r for r in res["records"] if r.get("row_id") == gt["results"][0]["row_id"])
+    assert rec["kind"] == "matched" and not rec["record_correct"] and "analyte_wrong" in rec["critical"]
+
+
+def test_duplicate_rows_are_fabricated_rows():
+    gt = _gt()
+    pred = _perfect(gt)
+    pred["results"].append(dict(pred["results"][0]))
+    s = _score(gt, pred)["summary"]
+    assert s["n_duplicate"] == 1 and s["critical"]["row_fabricated"] == 1

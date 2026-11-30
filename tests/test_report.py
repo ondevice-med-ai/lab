@@ -229,3 +229,76 @@ def test_cost_row_handles_new_disk_fields(tmp_path):
     cost = tables["cost"][0]
     assert cost["model_runtime_gb"] is None  # fake run doesn't have model_runtime_bytes
     assert cost["deployment_gb"] is not None
+
+
+def test_report_marks_unattempted_c_fields_and_counts_cost_exclusions(tmp_path):
+    c = _fake_run(tmp_path, "C-x", {"png": True})
+    run_path = c / "run.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    run["pipeline"] = "C-ocr-rules"
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+    pred_path = next((c / "predictions").glob("*.json"))
+    pred = json.loads(pred_path.read_text(encoding="utf-8"))
+    pred["pages"][0]["finish_reason"] = "length"
+    pred_path.write_text(json.dumps(pred), encoding="utf-8")
+    failed = {**pred, "doc_id": "failed-L1", "status": "timeout"}
+    (c / "predictions" / "failed-L1__png.json").write_text(json.dumps(failed), encoding="utf-8")
+    docs = [json.loads(x) for x in (c / "scores" / "documents.jsonl").read_text(encoding="utf-8").splitlines()]
+    anomaly = {"n": 1, "row_flagged": 1, "panel_flagged": 0, "faithful": 1, "corrected": 0,
+               "other_error": 0, "omitted": 0, "faithful_and_row_flagged": 1, "corrected_silently": 0}
+    items = {"n_items": 1, "n_items_row": 1, "n_items_panel": 0, "n_items_redundant": 0,
+             "n_false_alarms": 0, "n_items_on_anomalies": 1}
+    docs.append({**docs[0], "doc_id": "X001-L1", "content_id": "X001", "content_kind": "anomalous",
+                 "anomalies": anomaly, "inconsistencies": items})
+    (c / "scores" / "documents.jsonl").write_text("\n".join(json.dumps(d) for d in docs), encoding="utf-8")
+    tables = build_report([c], tmp_path / "out", "t", "c", allow_legacy=True)
+    anomalies = tables["anomalies"][0]
+    assert anomalies["row_flagged"] is None and anomalies["panel_flagged"] is None
+    assert anomalies["faithful_and_row_flagged"] is None and anomalies["corrected_silently"] == 0
+    assert anomalies["items_row"] is None and anomalies["false_alarms_coherent"] is None
+    assert tables["details"][0]["comment_ok_pct"] is None
+    assert tables["cost"][0]["jobs_not_ok"] == 1 and tables["cost"][0]["requests_truncated"] == 2
+    assert "n/a = not attempted by design (C extracts result rows only)." in (tmp_path / "out" / "report.md").read_text(
+        encoding="utf-8"
+    )
+
+
+def test_anomaly_table_is_strict_and_report_has_a_manifest(tmp_path):
+    a = _fake_run(tmp_path, "A-x", {"png": True})
+    docs = [json.loads(x) for x in (a / "scores" / "documents.jsonl").read_text(encoding="utf-8").splitlines()]
+    anomalies = {"n": 2, "row_flagged": 2, "panel_flagged": 0, "faithful": 2, "corrected": 0, "other_error": 0,
+                 "omitted": 0, "faithful_and_row_flagged": 2, "corrected_silently": 0}
+    items = {"n_items": 2, "n_items_row": 2, "n_items_panel": 0, "n_items_redundant": 0, "n_false_alarms": 0,
+             "n_items_on_anomalies": 2}
+    for ok in (True, False):                     # same credit claimed by a valid and an invalid job
+        docs.append({**docs[0], "doc_id": f"X00{int(ok)}-L1", "content_id": f"X00{int(ok)}",
+                     "content_kind": "anomalous", "schema_valid": ok, "anomalies": anomalies,
+                     "inconsistencies": items})
+    (a / "scores" / "documents.jsonl").write_text("\n".join(json.dumps(d) for d in docs), encoding="utf-8")
+    row = build_report([a], tmp_path / "out", "t", "c", allow_legacy=True)["anomalies"][0]
+    assert row["n"] == 4 and row["row_flagged"] == 2 and row["faithful"] == 2 and row["omitted"] == 2
+    m = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))
+    assert m["report_code"]["file"] == "report.py" and "results.json" in m["outputs"]
+
+
+def test_publication_accepts_one_official_run_per_configuration_and_freeze():
+    from omai.report import _check_official_runs
+
+    def r(cid, commit):
+        return {"run": {"official": True, "run_config": {"id": cid}, "freeze": {"commit": commit}}}
+    _check_official_runs([r("A-x", "c1"), r("B-x", "c1")])
+    with pytest.raises(SystemExit, match="different or missing freeze"):
+        _check_official_runs([r("A-x", "c1"), r("B-x", "c2")])
+    with pytest.raises(SystemExit, match="more than one official run"):
+        _check_official_runs([r("A-x", "c1"), r("A-x", "c1")])
+
+
+def test_publication_requires_identical_ocr_across_ocr_families():
+    from omai.report import _check_shared_ocr
+
+    def r(rid, pipeline, digest):
+        return {"run": {"run_id": rid, "pipeline": pipeline, "split": "holdout", "ocr_lines_version": "v",
+                        "ocr_artifacts": {"C007-L1__scan": {"digest": digest}}}}
+    _check_shared_ocr([r("b", "B-OCR", "d1"), r("c", "C-ocr-rules", "d1")])
+    with pytest.raises(SystemExit, match="did not read the same OCR"):
+        _check_shared_ocr([r("b", "B-OCR", "d1"), r("c", "C-ocr-rules", "d2")])

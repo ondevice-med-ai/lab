@@ -11,7 +11,7 @@ import re
 
 from .ocr import text_lines
 
-PARSER_VERSION = "ocr-rules-0.2"   # 0.2: shared skew-corrected lines (ocr-lines-0.2)
+PARSER_VERSION = "ocr-rules-0.3"   # 0.3: decorated footers and ">>" comment lines (0.2: skew-corrected lines)
 
 _HEADER_NAMES = {
     "analyte": ("test", "analyte"),
@@ -54,7 +54,11 @@ def _cells(items: list[dict], positions: dict[str, float]) -> dict[str, str | No
     for item in items:
         index = next((i for i, boundary in enumerate(boundaries) if item["xc"] < boundary), len(ordered) - 1)
         grouped[ordered[index][0]].append(item)
-    return {field: (_text(items) or None) for field, items in grouped.items() if not field.startswith("__ignore")}
+    out = {field: (_text(items) or None) for field, items in grouped.items() if not field.startswith("__ignore")}
+    for field in ("analyte", "value"):        # ornaments only ("* * *" around a heading) are not content
+        if out.get(field) and not re.search(r"[A-Za-z0-9]", out[field]):
+            out[field] = None
+    return out
 
 
 def _looks_like_value(value: str) -> bool:
@@ -84,8 +88,12 @@ def parse_artifact(artifact: dict) -> dict:
         in_notes = False
         for tokens in text_lines(page):
             line = _text(tokens)
-            folded = line.casefold()
-            if not line or any(folded.startswith(prefix) for prefix in _FOOTER_PREFIXES):
+            # Decorations around a line ("*** END OF REPORT ***", ">> comment") do not change what it is.
+            folded = re.sub(r"^[^a-z0-9(%]+|[^a-z0-9)%.]+$", "", line.casefold())
+            if not folded or any(folded.startswith(prefix) for prefix in _FOOTER_PREFIXES):
+                continue
+            if line.lstrip().startswith(">>"):          # LIS-style row comment marker: never a panel or a row
+                notes.append(line)
                 continue
             if header := _header_positions(tokens):
                 positions = header
@@ -107,8 +115,9 @@ def parse_artifact(artifact: dict) -> dict:
             analyte, value = cells.get("analyte"), cells.get("value")
             populated_non_name = [cells.get(k) for k in ("value", "flag", "unit", "reference_range")]
             if analyte and not any(populated_non_name):
-                if not analyte.casefold().startswith(("note", "comment")):
-                    panel = analyte
+                heading = re.sub(r"^[^A-Za-z0-9(]+|[^A-Za-z0-9)%]+$", "", analyte)
+                if heading and not heading.casefold().startswith(("note", "comment")):
+                    panel = heading
                 continue
             if not analyte or not value or not _looks_like_value(value):
                 continue

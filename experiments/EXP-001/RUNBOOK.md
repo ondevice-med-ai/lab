@@ -67,7 +67,12 @@ uv run omai run --config experiments/EXP-001/configs/runs/A-gemma4-e2b.json --sp
 ```
 uv run omai run --config experiments/EXP-001/configs/runs/A-gemma4-e2b.json --dataset ~/.cache/ondevice-med-ai/external/gritworks/omai --split external --renditions png,lowlight
 uv run omai run --config experiments/EXP-001/configs/runs/A-qwen3.5-4b.json --dataset ~/.cache/ondevice-med-ai/external/gritworks/omai --split external --renditions png,lowlight
+uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/B-ocr-gemma4-e2b.json --dataset ~/.cache/ondevice-med-ai/external/gritworks/omai --split external --renditions png,lowlight
+uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/B-ocr-qwen3.5-4b.json --dataset ~/.cache/ondevice-med-ai/external/gritworks/omai --split external --renditions png,lowlight --ocr-artifacts <gritworks-B-OCR-gemma-run-dir>
+uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/C-ocr-rules.json --dataset ~/.cache/ondevice-med-ai/external/gritworks/omai --split external --renditions png,lowlight --ocr-artifacts <gritworks-B-OCR-gemma-run-dir>
 ```
+C's labsynth holdout score is an upper bound for unseen layouts (its rules were developed on the labsynth
+templates); its GritWorks result is reported next to it.
 
 ## 6. Freeze, then official holdout runs (run each configuration once)
 Only after reviewing dev results and committing every change:
@@ -84,9 +89,13 @@ uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/C-ocr-rule
 ```
 Replace the placeholder with the completed first B-OCR run directory. Verify that every B/C document and
 blank-control digest is identical before reporting results.
-The runner refuses the holdout split without `--allow-holdout`, with a dirty tree, or without an
-`exp001-freeze-*` tag on HEAD. Outputs go to `experiments/EXP-001/runs/official/`. Do not re-run a
-holdout configuration to "improve" it; any change requires a new freeze tag and is reported.
+The runner refuses the holdout split without `--allow-holdout`, with modified tracked files, without an
+annotated `exp001-freeze-*` tag on HEAD (`git tag -a`), or when a config, prompt, model/runtime config or
+dataset manifest is outside the repository or not tracked. New run directories (untracked) do not block the
+next run, so the commands above run in sequence without committing in between. A configuration that already
+has an official run under the same freeze is refused. Outputs go to `experiments/EXP-001/runs/official/`;
+commit them after the last run. `omai report --publication` refuses official runs from different freezes or
+two official runs of one configuration.
 
 ## 7. Reports (md + png + html + csv + json, one source)
 ```

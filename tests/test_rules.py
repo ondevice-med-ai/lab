@@ -105,3 +105,19 @@ def test_prose_is_not_accepted_as_value_but_qualitative_result_is():
     ]
     output = parse_artifact(_artifact(tokens))
     assert [row["analyte"] for row in output["results"]] == ["Ketones"]
+
+
+def test_lis_style_decorations_are_headings_comments_and_footers_not_rows():
+    tokens = [
+        _token("TEST", 0.05, 0.10, 0.10), _token("RESULT", 0.38, 0.45, 0.10), _token("FLAG", 0.49, 0.53, 0.10),
+        _token("UNITS", 0.55, 0.60, 0.10), _token("REFERENCE", 0.70, 0.80, 0.10),
+        _token("** * COMPLETE BLOOD COUNT", 0.03, 0.30, 0.16), _token("* * *", 0.39, 0.43, 0.16),
+        _token("WBC", 0.05, 0.09, 0.22), _token("9.4", 0.39, 0.42, 0.22),
+        _token("10*3/uL", 0.55, 0.62, 0.22), _token("4.0-11.0", 0.70, 0.78, 0.22),
+        _token(">> Fasting status not provided.", 0.05, 0.25, 0.28),
+        _token("*** END OF REPORT ***", 0.30, 0.55, 0.34),
+    ]
+    output = parse_artifact(_artifact(tokens))
+    assert [(r["panel"], r["analyte"], r["value"]) for r in output["results"]] == [
+        ("COMPLETE BLOOD COUNT", "WBC", "9.4")]
+    assert output["notes"] == [">> Fasting status not provided."]

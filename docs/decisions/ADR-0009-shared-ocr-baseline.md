@@ -31,6 +31,16 @@ PaddleOCR add considerably larger dependency/runtime surfaces than needed for th
   scans (labsynth scans are rotated by up to 1.5 degrees), shifting values onto the wrong analytes.
 - The engine uses RapidOCR's default bundled models. No comparison with PaddleOCR or Docling was run: the
   choice rests on dependency footprint and the feasibility check below, not on a comparative accuracy test.
+- Reuse checks (2026-11-30): the consumer refuses a source made with a different line-grouping version
+  (`ocr_lines_version`) or, on holdout, under a different freeze commit. A job the source planned but has no
+  artefact for (an OCR or infrastructure failure there) becomes a failed job in the consumer, recorded in
+  `run.json` (`ocr_source.unavailable_artifacts`), instead of blocking the whole run. Detection boxes that cross
+  the page border by up to 2% are clamped (geometry only); further out is a malformed result. The estimated
+  skew of each page is stored next to each artefact reference (`page_skew_deg`) for auditing.
+- C rules `ocr-rules-0.3`: ornament-only cells (`* * *`) are empty, so decorated headings become panels;
+  decorated footers (`*** END OF REPORT ***`) are skipped; LIS-style `>>` comment lines go to notes and never
+  become panels or rows. Dev effect (64 artefacts, lenient): L4 png 95.3 -> 96.3 %, L4 scan 94.9 -> 95.8 %,
+  other layouts unchanged.
 
 ## Evidence
 

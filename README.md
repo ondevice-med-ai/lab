@@ -22,7 +22,7 @@ Four pipeline families are compared on identical synthetic documents:
 
 Protocol: [`experiments/EXP-001/PROTOCOL.md`](experiments/EXP-001/PROTOCOL.md) - Runbook: [`experiments/EXP-001/RUNBOOK.md`](experiments/EXP-001/RUNBOOK.md) - Review guide: [`docs/REVIEW_GUIDE.md`](docs/REVIEW_GUIDE.md) -
 Status: labsynth v0.2 built (cited reference intervals, formula-coherent derived analytes,
-labelled anomaly subset), scorer 0.6 with injected and adversarial regression tests, runner with job ledger,
+labelled anomaly subset), scorer 0.7 with injected and adversarial regression tests, runner with job ledger,
 pipelines A, B-textlayer, B-OCR and conservative C-ocr-rules runnable (batch 1 = A + B-textlayer + B-OCR + C);
 official runs not started. See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
 

@@ -48,10 +48,12 @@ with `printed` and `counterfactual` (pre-injection) strings, rationale, and rela
 - Items are assigned one-to-one (one item flags at most one anomaly, deterministic order); further items
   about an already flagged anomaly are `redundant`; items about no anomaly are false alarms.
 
-## Current naming (scorer 0.6)
+## Current naming (scorer 0.6, localization rule 0.7)
 
 The localization metrics are named `row_flagged` and `panel_flagged`;
 `faithful_and_row_flagged` replaces `faithful_and_flagged`. The matched item is retained as `flag_item`.
+From scorer 0.7, an analyte name printed more than once in the document (serum and urine Glucose)
+earns `row_flagged` only if the item also names the anomalous row's panel (analyte or description).
 These metrics check which row/panel was named, **not** whether the explanation is correct. Empty or
 incorrect explanations cannot support a claim of clinical understanding. Optional human assessments
 belong in a separate review sidecar; do not hand-edit generated scores or their manifests.

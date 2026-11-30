@@ -34,6 +34,10 @@ run.json + jobs.json + responses/*.json + predictions/*.json   (runner; raw, imm
 - Scorer 0.6 verifies the exact inference input documents against the dataset manifest and disk, and
   writes a score manifest covering scoring code, schema, ledger, predictions, dataset files and outputs.
   `omai report --publication` refuses a run unless both score and inference-input provenance verify.
+- Scorer 0.7 requires the recorded inputs to be exactly the documents of the planned jobs, and OCR runs to
+  declare an artefact for every job with an output and for the blank control. Every report writes
+  `manifest.json` with the sha256 of `report.py`, of the score manifests it used and of each output, plus
+  the git commit and whether the tree was dirty.
 - One experiment may feed several circumscribed publications (one finding / figure each), all generated
   by `omai report` from the same run directories; headline rows are never merged across splits.
 

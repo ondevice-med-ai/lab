@@ -21,6 +21,7 @@ Design (see docs/decisions/ADR-0005-scoring.md):
 from __future__ import annotations
 
 import difflib
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -32,7 +33,12 @@ _SHOWN = ("panel", "analyte", "value", "unit", "reference_range", "flag", "comme
 FIELDS = ("value", "unit", "reference_range", "flag", "comment")
 OK = frozenset({"exact", "equivalent", "absent_ok"})
 CRITICAL = ("value_wrong", "value_missing", "unit_wrong", "unit_missing", "unit_fabricated",
-            "range_wrong", "range_missing", "range_fabricated", "misattribution", "context_wrong")
+            "range_wrong", "range_missing", "range_fabricated", "misattribution", "context_wrong",
+            "analyte_wrong", "row_omitted", "row_fabricated")
+# A printed result that disappears (row_omitted) or a result that was never printed (row_fabricated) is as
+# misleading as a wrong value; counting them only as omissions would favour pipelines that abstain over
+# pipelines that emit a row with empty fields (which gets value_missing).
+FLAG_ERRORS = ("missing", "wrong", "fabricated")    # reported next to critical errors, not inside them
 
 
 # --------------------------------------------------------------------------- field classifiers
@@ -116,6 +122,10 @@ class Match:
     name_score: float
 
 
+_KNOWN_NAMES = frozenset(k for e in BY_KEY.values() for a in (e.name_conv, e.name_si, *e.aliases)
+                         if a and (k := nz.name_key(a)))
+
+
 def _name_tier(gt_row: dict, pred_name: str | None) -> tuple[str | None, float]:
     pk = nz.name_key(pred_name)
     if pk is None:
@@ -125,7 +135,12 @@ def _name_tier(gt_row: dict, pred_name: str | None) -> tuple[str | None, float]:
     entry = BY_KEY.get(gt_row.get("catalog_key") or "")
     if entry and pk in {nz.name_key(a) for a in (entry.name_conv, entry.name_si, *entry.aliases) if a}:
         return "alias", 0.95
-    ratio = difflib.SequenceMatcher(None, nz.name_key(gt_row["analyte"]), pk).ratio()
+    gk = nz.name_key(gt_row["analyte"])
+    ratio = difflib.SequenceMatcher(None, gk, pk).ratio()
+    # Typo tolerance only: a name that is itself another known analyte, or that differs in its digits
+    # ("Vitamin D" vs "Vitamin D2", "T3" vs "T4"), is a different analyte, never a fuzzy match.
+    if pk in _KNOWN_NAMES or re.findall(r"\d+", gk) != re.findall(r"\d+", pk):
+        return None, ratio
     return ("fuzzy", ratio) if ratio >= FUZZY_MIN else (None, ratio)
 
 
@@ -210,7 +225,9 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
                "gt": {k: g.get(k) for k in _SHOWN},
                "pred": {k: p.get(k) for k in _SHOWN}}
         rec["context_ok"] = (not rec["context_required"]) or rec["panel_status"] in OK
-        rec["record_correct"] = rec["context_ok"] and all(
+        # Identity is part of the clinical core: a fuzzy-aligned name (typo or a different analyte such as
+        # "Vitamin C" for "Vitamin D") is kept aligned for diagnosis but never counts as correct.
+        rec["record_correct"] = rec["context_ok"] and rec["analyte_status"] != "fuzzy" and all(
             rec[f"{f}_status"] in OK for f in ("value", "unit", "range", "flag"))
         rec["record_full_fidelity"] = rec["record_correct"] and rec["panel_status"] in OK and \
             rec["comment_status"] in OK and rec["analyte_status"] in ("exact", "equivalent")
@@ -228,7 +245,7 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
         g = gt_rows[gi]
         rows.append({**base, "kind": "omitted", "row_id": g["row_id"], "catalog_key": g.get("catalog_key"),
                      "value_kind": g["value_kind"], "record_correct": False, "record_full_fidelity": False,
-                     "record_core_exact": False, "record_row_exact": False, "critical": [],
+                     "record_core_exact": False, "record_row_exact": False, "critical": ["row_omitted"],
                      "gt": {k: g.get(k) for k in _SHOWN}})
 
     matched_names = {nz.name_key(preds[m.pred_index].get("analyte")) for m in matches}
@@ -238,7 +255,8 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
         rows.append({**base, "kind": kind, "row_id": None, "catalog_key": None, "value_kind": None,
                      "record_correct": False, "record_full_fidelity": False, "record_core_exact": False,
                      "record_row_exact": False,
-                     "critical": [], "pred": {k: p.get(k) for k in _SHOWN}})
+                     "critical": ["row_fabricated"],          # duplicate or not: never printed as such
+                     "pred": {k: p.get(k) for k in _SHOWN}})
 
     anomaly_outcomes, inconsistency_stats = _score_anomalies(gt, preds, matches, output, rows, base)
     doc_fields = _score_doc_fields(gt, output)
@@ -257,6 +275,7 @@ def score_document(gt: dict, output: Any, schema_valid: bool, status: str = "ok"
                "n_page_correct": sum(bool(r.get("page_correct")) for r in rows),
                "empty_output": status == "ok" and len(preds) == 0 and n_gt > 0,
                "critical": {c: sum(c in r["critical"] for r in rows) for c in CRITICAL},
+               "flag_errors": {e: sum(r.get("flag_status") == e for r in rows) for e in FLAG_ERRORS},
                "document_fields": doc_fields, "notes": notes,
                "anomalies": _anomaly_summary(anomaly_outcomes), "inconsistencies": inconsistency_stats}
     no_extra = summary["n_hallucinated"] == 0 and summary["n_duplicate"] == 0
@@ -291,11 +310,20 @@ def _coerce_inconsistencies(output: Any) -> list[dict]:
             for i in items if isinstance(i, dict)]
 
 
-def _item_names_row(item: dict, rows: list[dict]) -> bool:
+def _item_names_row(item: dict, rows: list[dict], ambiguous: frozenset[str] = frozenset()) -> bool:
     """Row-level flag: the item names the anomalous row or one of its related rows (formula inputs), or -
-    when no analyte is given - its description mentions one of them. The explanation is NOT judged."""
-    if any(_name_tier(g, item["analyte"])[0] for g in rows):
-        return True
+    when no analyte is given - its description mentions one of them. The explanation is NOT judged.
+    A name printed more than once in the document (e.g. serum and urine Glucose) identifies a row only
+    when the item also names that row's panel (in the analyte field or the description)."""
+    text = (nz.text_key(item["analyte"]) or "") + " " + (nz.text_key(item["description"]) or "")
+    for g in rows:
+        if not _name_tier(g, item["analyte"])[0]:
+            continue
+        if nz.name_key(g["analyte"]) not in ambiguous:
+            return True
+        panel = nz.text_key(g.get("panel"))
+        if panel and panel in text:
+            return True
     desc = nz.text_key(item["description"]) or ""
     return nz.name_key(item["analyte"]) is None and any((nz.text_key(g["analyte"]) or "\0") in desc for g in rows)
 
@@ -306,7 +334,8 @@ def _item_names_panel(item: dict, rows: list[dict]) -> bool:
     return bool(ik) and ik == nz.name_key(rows[0].get("panel"))
 
 
-def _assign_items(anomaly_rows: list[list[dict]], items: list[dict]) -> tuple[list[str], list[int | None], list[str]]:
+def _assign_items(anomaly_rows: list[list[dict]], items: list[dict], ambiguous: frozenset[str] = frozenset()
+                  ) -> tuple[list[str], list[int | None], list[str]]:
     """One-to-one assignment, deterministic (anomaly order, item order): first row-level matches, then
     panel-level matches for the anomalies still unflagged. Returns per-anomaly level ("row", "panel", "none"),
     the index of the assigned item, and per-item role ("row", "panel", "redundant", "false_alarm"). A redundant
@@ -314,7 +343,10 @@ def _assign_items(anomaly_rows: list[list[dict]], items: list[dict]) -> tuple[li
     level: list[str] = ["none"] * len(anomaly_rows)
     assigned: list[int | None] = [None] * len(anomaly_rows)
     role = ["false_alarm"] * len(items)
-    for kind, test in (("row", _item_names_row), ("panel", _item_names_panel)):
+    def names_row(it: dict, rows: list[dict]) -> bool:
+        return _item_names_row(it, rows, ambiguous)
+
+    for kind, test in (("row", names_row), ("panel", _item_names_panel)):
         for a, rows in enumerate(anomaly_rows):
             if level[a] != "none":
                 continue
@@ -323,7 +355,7 @@ def _assign_items(anomaly_rows: list[list[dict]], items: list[dict]) -> tuple[li
                     level[a], assigned[a], role[j] = kind, j, kind
                     break
     for j, it in enumerate(items):
-        if role[j] == "false_alarm" and any(_item_names_row(it, rows) or _item_names_panel(it, rows)
+        if role[j] == "false_alarm" and any(names_row(it, rows) or _item_names_panel(it, rows)
                                             for rows in anomaly_rows):
             role[j] = "redundant"
     return level, assigned, role
@@ -341,7 +373,7 @@ def _score_anomalies(gt, preds, matches, output, rows, base) -> tuple[list[dict]
     anomalies = gt.get("anomalies", [])
     involved_rows = [[gt_rows[by_id[r]] for r in [an["row_id"], *an.get("related_row_ids", [])]]
                      for an in anomalies]
-    level, assigned, role = _assign_items(involved_rows, items)
+    level, assigned, role = _assign_items(involved_rows, items, frozenset(_ambiguous_names(gt_rows)))
     outcomes = []
     for a, an in enumerate(anomalies):
         gi = by_id[an["row_id"]]
@@ -407,6 +439,8 @@ def _critical(rec: dict) -> set[str]:
             out.add(f"{name}_{st}")
     if not rec["context_ok"]:
         out.add("context_wrong")
+    if rec.get("analyte_status") == "fuzzy":
+        out.add("analyte_wrong")
     return out
 
 
@@ -481,7 +515,7 @@ def aggregate(summaries: list[dict], records: list[dict]) -> dict:
         "field_status": field,
         "value_error_types": value_errors,
         "critical": crit,
-        "n_records_with_critical": sum(bool(x["critical"]) for x in matched),
+        "n_records_with_critical": sum(bool(x["critical"]) for x in records),
         "critical_per_100_gt_records": {c: (None if n_gt == 0 else 100 * v / n_gt) for c, v in crit.items()},
         "page_traceability": {"n_checked": n_page,
                               "accuracy": _ratio(sum(s.get("n_page_correct", 0) for s in summaries), n_page)},

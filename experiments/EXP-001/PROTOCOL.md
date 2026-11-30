@@ -76,10 +76,11 @@ Not in this batch: unconstrained decoding, other quantisations (EXP-004), other 
 fine-tuning (only if error analysis justifies it).
 
 ## 4. Measurements
-Quality (ADR-0005, scorer 0.6): detection and correct-record P/R/F1; per-field exact/equivalent/
+Quality (ADR-0005, scorer 0.7): detection and correct-record P/R/F1; per-field exact/equivalent/
 missing/fabricated/wrong (analyte, panel, value, unit, range, flag, comment); **critical error counts**
 (value wrong/missing, unit and range wrong/missing/fabricated, misattribution, wrong context) with
-subtypes; omissions, invented and duplicate rows; record levels clinical core / full fidelity / core
+subtypes, including printed rows omitted (`row_omitted`) and rows never printed (`row_fabricated`);
+flag errors (missing, wrong, fabricated) next to them; omissions, invented and duplicate rows; record levels clinical core / full fidelity / core
 exact / row exact; document fields; notes; schema validity; documents all-rows-correct and full
 fidelity; page traceability (A only: text pipelines and C send the whole document in one request, so their
 rows carry no page); anomaly fidelity and row/panel flag localization; false alarms. Explanations
@@ -90,13 +91,19 @@ Cost (per run, implemented in `omai run`): model load time (server start -> heal
 first document and warm per-document / per-page end-to-end time; preprocessing time; in-session warm
 repeats; prompt and output tokens and decode tok/s; peak device VRAM with idle baseline and delta;
 peak RSS of llama-server and of the whole pipeline process tree (sampled together); model files used,
-runtime directory, Python environment and their combined deployment size; model/runtime download subset
-separately (total download is unknown without package-download accounting); timeouts, OOM and crashes as
-outcomes. Model file size is not reported as memory.
+runtime directory and OCR models, whose sum is the deployment size (the harness Python environment is
+reported separately and never added: its size depends on what happens to be installed); model/runtime download
+subset separately (total download is unknown without package-download accounting); timeouts, OOM and crashes as
+outcomes, with the number of failed jobs and of requests truncated at max_tokens next to the latency medians
+(which use successful jobs only). Model file size is not reported as memory. Runs that reuse OCR artefacts carry
+the OCR time and OCR process peak of the run that produced them, labelled as such.
 
-Load-time caveat: model files may already be in the operating-system file cache (observed load 6-9 s
-cached vs 16.9 s uncached for Gemma). Load times are reported as observed; a controlled cold-disk
-measurement (first run after reboot) is optional and, if done, labelled as such.
+Load-time caveat: the runner hashes every model file just before starting the server, so model files are
+in the operating-system file cache and reported load times are warm-cache, best-case figures (observed 6-9 s
+cached vs 16.9 s uncached for Gemma). A cold-disk measurement (first run after reboot) is optional and, if
+done, labelled as such. Other measurement limits: one laptop, GPU temperature and clocks not controlled
+(AC power is recorded), configurations run one after another; a request that times out on the client may
+keep the single server slot busy, which would slow the next request (timeouts are recorded as failures).
 
 Implemented today: A, B-textlayer, B-OCR (both models configured) and C-ocr-rules. B-textlayer is a
 near-oracle control (digital text, no OCR), not the OCR + LLM family. C consumes an explicitly supplied
@@ -143,19 +150,45 @@ its holdout score is an upper bound for unseen layouts and must be reported next
 present in the local repository and sealed procedurally (runner guard + freeze tag); it must not be
 opened before the freeze.
 
-Threats: synthetic, generator-specific layouts (mitigated by GritWorks external check);
-small n; physiologically incoherent values; mild synthetic scans; single machine; device-level VRAM.
+Family asymmetries that are part of the design: A reads one page per request, so a panel heading printed
+only on page 1 is not visible to A on page 2 (panel accuracy is not in the headline); B and C read the whole
+document. C fills result rows only (document fields, row comments and inconsistencies are "not attempted"),
+and its header words, footers and qualitative-value vocabulary were written for the labsynth templates.
 
-## 8. Feasibility status (2026-11-25, not official)
-Pipeline A smoke on 4 dev pages: both models load in 6 GB, honour the schema, return zero rows
-on a blank page. Gemma: 96.1% correct / 72.4% exact rows, 1 critical (range), median 25.7 s/page,
-peak VRAM 3.3 GB. Qwen: 100% / 96.1%, 0 critical, 38.0 s/page, 4.4 GB.
-Source: `experiments/EXP-001/reports/2026-11-25_feasibility-smoke-A/` (generated).
+Failure policy (holdout): a job that fails is a result and stays in every denominator. If OCR fails on a
+document (no OCR artefact), every OCR family records that job as failed, so they keep the same job set. If
+only the first B-OCR arm's model fails on a document (timeout, invalid JSON), that is that model's result: the
+OCR artefact is valid and the other arms still process it. A run is never repeated to replace a worse one:
+holdout runs write only to `experiments/EXP-001/runs/official/`, a configuration with an official run under
+the current freeze is refused, and a repeat needs a new freeze tag and is reported.
+
+Other declared limits: preprocessing time of runs that reuse OCR artefacts is the stored OCR engine time plus
+their own artefact loading, while the run that creates them also times integrity bookkeeping (hashing, saving);
+the difference is a fraction of a second per document. C drops qualitative values outside its vocabulary
+(e.g. urine colour "Dark Yellow" in labsynth) and can promote a line to a panel heading when OCR loses every
+cell but the analyte.
+
+Threats: synthetic, generator-specific layouts (mitigated by GritWorks external check);
+small n; mild synthetic scans (rotation and noise only: no folds, bleed-through or camera lighting);
+reference intervals of one example laboratory, not stratified by sex or age; single machine;
+device-level VRAM.
+
+Inconsistency detection is measured under targeted prompting: prompt v0.3 lists the kinds of internal
+contradiction to report (flag vs value and range, implausible or tenfold values, unit vs value, values
+that should agree), which are the kinds injected by the generator. Results show whether a model finds
+these contradictions when told what to look for; they do not measure unprompted clinical scrutiny,
+and the explanations are not judged automatically.
+
+## 8. Feasibility status (not official)
+Pipeline A smoke on 4 dev pages: both models load in 6 GB, honour the schema and return zero rows on a
+blank page. The first numbers (`reports/2026-11-25_feasibility-smoke-A/`) were measured on the internal
+labsynth v0.1 pilot and are superseded by `reports/2026-11-25_feasibility-smoke-A-v0.2/` (labsynth v0.2).
+Later development checks of all families are in the lab notebook; none of these is a benchmark result.
 
 ## 9. Open questions
 - Q-open-1: Docling version pin and whether its default OCR on Windows needs torch CUDA or runs
   acceptably on CPU.
-- Q-open-2: PaddleOCR on Windows (paddlepaddle CPU vs GPU wheel) vs RapidOCR (same PP-OCR models
-  via ONNX Runtime) - pick the one that installs reproducibly; document the substitution.
+- Q-open-2 (closed 2026-11-27): RapidOCR 3.10 / ONNX Runtime 1.32, fixed for EXP-001 (ADR-0009).
 - Q-open-3: whether to cap output length or use a compact output format (decode dominates latency).
-- Q-open-4: traceability metric (page/bbox provenance) - contract v0.2?
+- Q-open-4 (closed): page traceability is scored for A (per-page requests); other families send the
+  whole document in one request and report no page (ADR-0005).

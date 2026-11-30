@@ -267,8 +267,9 @@ class TestRunArtifacts:
         artifact_file = run_dir / "ocr" / "doc.ocr.json"
         artifact_file.parent.mkdir(parents=True)
         artifact_file.write_text('{"stored": true}', encoding="utf-8")
-        monkeypatch.setattr("omai.scoring.provenance.load_artifact", lambda path: {"digest": "artifact-digest"})
-        meta = {"ocr_artifacts": {"doc": {"path": "ocr/doc.ocr.json", "digest": "artifact-digest"}}}
+        monkeypatch.setattr("omai.scoring.provenance.load_artifact",
+                            lambda path: {"digest": "artifact-digest", "doc_id": "doc", "rendition": "png"})
+        meta = {"ocr_artifacts": {"doc__png": {"path": "ocr/doc.ocr.json", "digest": "artifact-digest"}}}
         assert _verified_run_artifacts(run_dir, meta) == {
             "ocr/doc.ocr.json": sha256_file(artifact_file),
         }
@@ -402,3 +403,57 @@ class TestPortableResolution:
             pytest.skip("no repo root found")
         resolved = _resolve("<repo>/datasets/labsynth/v0.2")
         assert resolved == root / "datasets" / "labsynth" / "v0.2"
+
+
+# --------------------------------------------------------------------------- completeness (review 2026-11-30)
+class TestCompleteness:
+    def test_inputs_must_cover_every_planned_job(self, tmp_path):
+        ds = _dataset(tmp_path)
+        p2 = ds / "docs/png/doc1_p1.png"
+        p2.write_bytes(b"second page")
+        m = json.loads((ds / "manifest.json").read_text(encoding="utf-8"))
+        m["files"].append({"path": "docs/png/doc1_p1.png", "sha256": sha256_file(p2)})
+        (ds / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
+        input_docs = {"manifest_sha256": sha256_file(ds / "manifest.json"),
+                      "files": {"docs/png/doc0_p1.png": sha256_file(ds / "docs/png/doc0_p1.png")}}
+        run_dir = _run(tmp_path, ds, dataset_manifest_sha256=sha256_file(ds / "manifest.json"),
+                       input_documents=input_docs)
+        (run_dir / "jobs.json").write_text(json.dumps({"jobs": [{"doc_id": "doc0", "rendition": "png"},
+                                                                {"doc_id": "doc1", "rendition": "png"}]}))
+        result = verify_input_documents(run_dir, ds)
+        assert result["verified"] is False
+        assert any("not recorded" in p and "doc1" in p for p in result["problems"])
+
+    def test_ocr_run_must_declare_an_artifact_for_every_ok_job_and_the_blank(self, tmp_path, monkeypatch):
+        run_dir = tmp_path / "run"
+        (run_dir / "predictions").mkdir(parents=True)
+        for d in ("doc0", "doc1"):
+            (run_dir / "predictions" / f"{d}__png.json").write_text(
+                json.dumps({"doc_id": d, "rendition": "png", "status": "ok"}), encoding="utf-8")
+        art = run_dir / "ocr" / "doc0__png.ocr.json"
+        art.parent.mkdir()
+        art.write_text("{}", encoding="utf-8")
+        monkeypatch.setattr("omai.scoring.provenance.load_artifact",
+                            lambda path: {"digest": "d", "doc_id": "doc0", "rendition": "png"})
+        meta = {"pipeline": "C-ocr-rules", "measurements": {"blank_control": {"status": "ok"}},
+                "ocr_artifacts": {"doc0__png": {"path": "ocr/doc0__png.ocr.json", "digest": "d"}}}
+        with pytest.raises(SystemExit, match="not declared.*__blank__.*doc1__png|not declared.*doc1__png"):
+            _verified_run_artifacts(run_dir, meta)
+        with pytest.raises(SystemExit, match="declares no OCR artefacts"):
+            _verified_run_artifacts(run_dir, {"pipeline": "B-OCR"})
+
+
+def test_ocr_label_must_match_the_artefact_it_points_to(tmp_path, monkeypatch):
+    run_dir = tmp_path / "run"
+    art = run_dir / "ocr" / "x.ocr.json"
+    art.parent.mkdir(parents=True)
+    art.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr("omai.scoring.provenance.load_artifact",
+                        lambda path: {"digest": "d", "doc_id": "doc0", "rendition": "png"})
+    meta = {"ocr_artifacts": {"doc1__png": {"path": "ocr/x.ocr.json", "digest": "d"}}}
+    with pytest.raises(SystemExit, match="is the artefact of doc0__png"):
+        _verified_run_artifacts(run_dir, meta)
+    meta = {"ocr_artifacts": {"doc0__png": {"path": "ocr/x.ocr.json", "digest": "d"},
+                              "doc0__png2": {"path": "ocr/x.ocr.json", "digest": "d"}}}
+    with pytest.raises(SystemExit):
+        _verified_run_artifacts(run_dir, meta)

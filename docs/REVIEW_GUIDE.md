@@ -32,7 +32,7 @@ Suggested order, with what to check and how to verify it yourself.
 
 ## 4. Execution (15 min)
 - `src/omai/runner.py` (`omai run`), `src/omai/runtime/llamacpp.py`, `src/omai/fetch.py`,
-  run configs in `experiments/EXP-001/configs/`, prompt `prompts/extract-v0.2.md`.
+  run configs in `experiments/EXP-001/configs/`, prompt `prompts/extract-v0.3.md`.
 - `experiments/EXP-001/RUNBOOK.md`: every command, in order.
 
 ## 5. Results so far (feasibility only, not official)

@@ -93,7 +93,7 @@ def test_scorer_counts_planned_jobs_without_predictions_as_failures(tmp_path):
     from omai.scoring.cli import score_run
     run_dir = tmp_path / "run"
     (run_dir / "predictions").mkdir(parents=True)
-    (run_dir / "run.json").write_text(json.dumps({"output_schema": "extraction-0.2",
+    (run_dir / "run.json").write_text(json.dumps({"output_schema": "extraction-0.2", "split": "dev",
         "dataset_manifest_sha256": sha256(DATASET / "manifest.json")}), encoding="utf-8")
     jobs = [{"doc_id": "C001-L1", "rendition": "png"}, {"doc_id": "C002-L1", "rendition": "png"}]
     (run_dir / "jobs.json").write_text(json.dumps({"jobs": jobs}), encoding="utf-8")
@@ -229,7 +229,8 @@ def test_b_ocr_saves_artifact_and_sends_text_only_layout(tmp_path, monkeypatch):
     assert info == {"path": "ocr/C001-L1__png.ocr.json", "digest": "artifact-digest",
                     "n_pages": 1,
                     "source": "generated",
-                    "page_input_hashes": {"docs/png/C001-L1_p1.png": "page-hash"}}
+                    "page_input_hashes": {"docs/png/C001-L1_p1.png": "page-hash"},
+                    "page_skew_deg": [None]}
 
 
 def test_b_ocr_reuses_one_cached_engine_for_multiple_documents(tmp_path, monkeypatch):
@@ -422,7 +423,7 @@ def test_runner_saves_failure_and_stops_samplers(tmp_path, monkeypatch, failure)
     monkeypatch.setattr(r, "runtime_dir", lambda cfg: tmp_path)
     monkeypatch.setattr(r, "verify_runtime", lambda p: {})
     monkeypatch.setattr(r, "server_executable", lambda p: tmp_path / "server")
-    monkeypatch.setattr(r, "snapshot", lambda: {})
+    monkeypatch.setattr(r, "snapshot", lambda *a: {})
     monkeypatch.setattr(r, "_dir_bytes", lambda p: 0)
     monkeypatch.setattr(r.subprocess, "run", MagicMock(return_value=MagicMock(stderr="test version")))
     gpu = MagicMock(samples=[(0, 1), (1, 1), (2, 1)], error=None)
@@ -449,3 +450,79 @@ def test_runner_saves_failure_and_stops_samplers(tmp_path, monkeypatch, failure)
     gpu.stop.assert_called_once()
     tree.stop.assert_called_once()
     score.assert_called_once()
+
+
+# --------------------------------------------------------------------------- holdout lock (review 2026-11-30)
+def _fake_git(tag_type: str = "tag", tracked: bool = True):
+    def git(*a):
+        if a[0] == "status":
+            return ""
+        if a[0] == "tag":
+            return "exp001-freeze-1"
+        if a[0] == "cat-file":
+            return tag_type
+        if a[0] == "ls-files":
+            return "file" if tracked else None
+        return "abc123"
+    return git
+
+
+def test_freeze_check_requires_an_annotated_tag(monkeypatch):
+    import omai.runner as r
+    monkeypatch.setattr(r, "_git", _fake_git(tag_type="commit"))       # lightweight tag
+    with pytest.raises(SystemExit, match="annotated"):
+        r._freeze_check([RUN_CFG])
+
+
+def test_freeze_check_requires_tracked_files_inside_the_repository(monkeypatch, tmp_path):
+    import omai.runner as r
+    monkeypatch.setattr(r, "_git", _fake_git())
+    outside = tmp_path / "edited-prompt.md"
+    outside.write_text("x", encoding="utf-8")
+    with pytest.raises(SystemExit, match="inside the frozen repository"):
+        r._freeze_check([outside])
+    monkeypatch.setattr(r, "_git", _fake_git(tracked=False))
+    with pytest.raises(SystemExit, match="tracked in the freeze commit"):
+        r._freeze_check([RUN_CFG])
+    monkeypatch.setattr(r, "_git", _fake_git())
+    assert r._freeze_check([RUN_CFG])["commit"] == "abc123"
+
+
+def test_a_configuration_runs_once_per_freeze(tmp_path):
+    import json
+
+    import omai.runner as r
+    previous = tmp_path / "20260101T000000Z_A-x_holdout_aaaaaa"
+    previous.mkdir()
+    (previous / "run.json").write_text(json.dumps({"official": True, "run_config": {"id": "A-x"},
+                                                   "freeze": {"commit": "abc123"}}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="already has an official run"):
+        r._refuse_second_official_run(tmp_path, "A-x", "abc123")
+    r._refuse_second_official_run(tmp_path, "A-x", "def456")              # new freeze: allowed
+    r._refuse_second_official_run(tmp_path, "B-x", "abc123")              # other configuration: allowed
+
+
+def test_shared_ocr_source_with_a_failed_job_is_usable_and_reports_it(tmp_path):
+    import json
+
+    source = tmp_path / "source"
+    (source / "ocr").mkdir(parents=True)
+    (source / "jobs.json").write_text(json.dumps({"jobs": [{"doc_id": "C001-L1", "rendition": "scan"},
+                                                           {"doc_id": "C002-L1", "rendition": "scan"}]}))
+    meta = {"pipeline": "B-OCR", "split": "dev", "finished_utc": "2026-01-01T00:00:00+00:00",
+            "measurements": {"failure": "RuntimeError('server exited')"},
+            "ocr_artifacts": {"C001-L1__scan": {"digest": "d"}, "__blank__": {"digest": "b"}}}
+    (source / "run.json").write_text(json.dumps(meta), encoding="utf-8")
+    src = _verify_shared_ocr_source(source, "dev", [("C001-L1", "scan"), ("C002-L1", "scan")])
+    assert src["_unavailable_artifacts"] == ["C002-L1__scan"]
+    meta["ocr_lines_version"] = "ocr-lines-0.1"
+    (source / "run.json").write_text(json.dumps(meta), encoding="utf-8")
+    with pytest.raises(ValueError, match="line grouping"):
+        _verify_shared_ocr_source(source, "dev", [("C001-L1", "scan")])
+
+
+def test_holdout_runs_write_only_to_the_official_directory(tmp_path, monkeypatch):
+    import omai.runner as r
+    monkeypatch.setattr(r, "_git", _fake_git())
+    with pytest.raises(SystemExit, match="write only to"):
+        run(RUN_CFG, DATASET, "holdout", tmp_path, None, None, allow_holdout=True, limit=None)

@@ -93,8 +93,11 @@ def _polygon(item: object, width: int, height: int) -> list[list[float]]:
         except (TypeError, ValueError) as exc:
             raise ValueError("OCR polygon point must be an [x, y] pair") from exc
         x, y = _number(x_raw, "polygon x"), _number(y_raw, "polygon y")
-        if not 0 <= x <= width or not 0 <= y <= height:
+        # Detection boxes are expanded around the text and may cross the border slightly: clamp up to 2% of
+        # the page size (geometry only, the text is unchanged); anything further out is a malformed result.
+        if not -0.02 * width <= x <= 1.02 * width or not -0.02 * height <= y <= 1.02 * height:
             raise ValueError("OCR polygon lies outside the source image")
+        x, y = min(max(x, 0.0), float(width)), min(max(y, 0.0), float(height))
         points.append([round(x / width, 8), round(y / height, 8)])
     return points
 

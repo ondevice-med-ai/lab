@@ -52,11 +52,17 @@ NOTES = (
     "Headline columns reconcile: correct + incorrect + omitted + rows_in_failed_jobs = gt_rows; error counts are "
     "from scored (status ok, schema-valid) jobs only.",
     "Core exact = identical name, value, unit, range, flag; row exact adds panel and comment.",
+    "Critical errors (scorer >= 0.7) also count printed rows omitted (row_omitted) and rows never printed "
+    "(row_fabricated). Flag errors (missing, wrong, fabricated H/L flags) are shown next to them, not inside them.",
+    "The anomaly table uses the strict view: failed or schema-invalid jobs earn no fidelity or flag credit.",
     "Anomaly flags: row_flagged = an inconsistency item names the anomalous row or a formula input (one item per "
     "anomaly); panel_flagged = only the panel was named. Explanations are not judged automatically; they are "
     "stored in scores/anomalies.jsonl for human review.",
-    "Deployment disk: scorer < 0.6 reports models + runtime as deployment_gb; scorer >= 0.6 reports "
-    "models + runtime + Python environment as deployment_gb with model_runtime_gb for the subset.",
+    "n/a = not attempted by design (C extracts result rows only).",
+    "Latency medians use successful jobs only; jobs_not_ok and requests_truncated show what they exclude.",
+    "Deployment disk: deployment_gb = model files used + runtime directory + OCR models (OCR pipelines); the "
+    "harness Python environment is python_env_gb, never added to it (runs made before 2026-11-30 used a "
+    "different definition: see disk.scope in their run.json).",
     "OCR memory: ocr_process_peak_gib is the runner-process peak while OCR ran in-process; runs reusing "
     "artefacts (second B-OCR arm, C) carry the source run's value, because their own pipeline RSS excludes OCR.",
     "Shared OCR: consumer runs include the OCR time recorded in the immutable source artefact plus current "
@@ -179,10 +185,15 @@ def headline_rows(label: str, r: dict) -> list[dict]:
             "row_exact_pct": _pct(sum(d["n_record_row_exact"] for d in ok), n_gt)
             if all("n_record_row_exact" in d for d in ds) else None,
             **{f"critical_{k}": sum(d["critical"].get(k, 0) for d in ok) for k in crit_keys},
+            **({f"flag_{e}": sum(d["flag_errors"].get(e, 0) for d in ok) for e in ("missing", "wrong", "fabricated")}
+               if all("flag_errors" in d for d in ok) else {}),
             "hallucinated": sum(d.get("n_hallucinated", 0) for d in ok),
             "duplicates": sum(d.get("n_duplicate", 0) for d in ok),
             "blank_control_results": blank.get("n_results"),
             "blank_control_doc_fields_fabricated": blank.get("n_document_fields_fabricated")})
+    if r["run"].get("pipeline") == "C-ocr-rules":         # row comments are not attempted by C
+        for row in rows:
+            row["full_fidelity_pct"] = row["row_exact_pct"] = None
     return rows
 
 
@@ -191,13 +202,27 @@ def anomaly_row(label: str, r: dict) -> dict | None:
     coherent = [d for d in r["docs"] if d.get("content_kind", "coherent") == "coherent"]
     if not docs:
         return None
-    a = {k: sum(d["anomalies"].get(k, 0) for d in docs) for k in docs[0]["anomalies"]}
-    items = {k: sum(d["inconsistencies"].get(k, 0) for d in docs) for k in docs[0]["inconsistencies"]}
-    fa = sum(d["inconsistencies"]["n_items"] for d in coherent)
-    return {"configuration": label, "split": docs[0].get("split"), **a,
-            **{"items_" + k.removeprefix("n_items_").removeprefix("n_"): v for k, v in items.items()},
-            "false_alarms_coherent": fa,
-            "false_alarms_per_coherent_doc": round(fa / len(coherent), 2) if coherent else None}
+    # Strict view, as in the headline: a failed or schema-invalid job earns no fidelity or flag credit;
+    # its anomalies count as omitted and its inconsistency items are not accepted.
+    def strict_anom(d: dict) -> dict:
+        if _ok(d):
+            return d["anomalies"]
+        return {k: (d["anomalies"].get("n", 0) if k in ("n", "omitted") else 0) for k in d["anomalies"]}
+
+    def strict_items(d: dict) -> dict:
+        return d["inconsistencies"] if _ok(d) else {k: 0 for k in d["inconsistencies"]}
+
+    a = {k: sum(strict_anom(d).get(k, 0) for d in docs) for k in docs[0]["anomalies"]}
+    items = {k: sum(strict_items(d).get(k, 0) for d in docs) for k in docs[0]["inconsistencies"]}
+    fa = sum(strict_items(d)["n_items"] for d in coherent)
+    row = {"configuration": label, "split": docs[0].get("split"), **a,
+           **{"items_" + k.removeprefix("n_items_").removeprefix("n_"): v for k, v in items.items()},
+           "false_alarms_coherent": fa,
+           "false_alarms_per_coherent_doc": round(fa / len(coherent), 2) if coherent else None}
+    if r["run"].get("pipeline") == "C-ocr-rules":
+        unavailable = {"row_flagged", "panel_flagged", "faithful_and_row_flagged"}
+        row.update({key: None for key in row if key in unavailable or key.startswith(("items_", "false_"))})
+    return row
 
 
 def layout_rows(label: str, r: dict) -> list[dict]:
@@ -232,7 +257,7 @@ def detail_row(label: str, r: dict) -> dict:
     else:
         prov_label = "legacy (no score manifest)"
 
-    return {"configuration": label,
+    row = {"configuration": label,
             "detection_p": _r3(det.get("precision")), "detection_r": _r3(det.get("recall")),
             "detection_f1": _r3(det.get("f1")), "correct_p": _r3(cor.get("precision")),
             "correct_r": _r3(cor.get("recall")), "correct_f1": _r3(cor.get("f1")),
@@ -244,6 +269,9 @@ def detail_row(label: str, r: dict) -> dict:
             "page_traceability_pct": None if pt.get("accuracy") is None else round(100 * pt["accuracy"], 1),
             "scores_verified": prov_label,
             "input_docs_verified": {True: "yes", False: "failed", None: "not recorded"}.get(input_ok, "unknown")}
+    if r["run"].get("pipeline") == "C-ocr-rules":
+        row["comment_ok_pct"] = None
+    return row
 
 
 def cost_row(label: str, r: dict) -> dict:
@@ -262,6 +290,11 @@ def cost_row(label: str, r: dict) -> dict:
     pages = [pg.get("timings") or {} for p in timed for pg in p.get("pages", [])]
     tok_s = [t["predicted_per_second"] for t in pages if t.get("predicted_per_second")]
     out_tok = [t["predicted_n"] for t in pages if t.get("predicted_n")]
+    prompt_tok = [t["prompt_n"] for t in pages if t.get("prompt_n")]
+    jobs_not_ok = sum(p.get("status") != "ok" for p in r["preds"])
+    requests_truncated = sum(
+        page.get("finish_reason") == "length" for prediction in r["preds"] for page in prediction.get("pages", [])
+    )
     disk = m.get("disk") or {}
     return {"configuration": label,
             "load_time_s": None if m.get("load_time_s") is None else round(m["load_time_s"], 2),
@@ -271,6 +304,8 @@ def cost_row(label: str, r: dict) -> dict:
             "median_s_per_document": _med(per_doc), "median_s_per_page": _med(per_page),
             "median_preprocess_s": _med(prep), "median_warm_repeat_s": _med(reps),
             "median_decode_tok_s": _med(tok_s), "median_output_tokens_per_page": _med(out_tok),
+            "median_prompt_tokens_per_request": _med(prompt_tok),
+            "jobs_not_ok": jobs_not_ok, "requests_truncated": requests_truncated,
             "vram_peak_mib": m.get("vram_peak_mib_overall"), "vram_delta_mib": m.get("vram_delta_mib_overall"),
             "server_rss_peak_gib": _gib(m.get("server_rss_peak_bytes")),
             "pipeline_rss_peak_gib": _gib(m.get("pipeline_rss_peak_bytes")),
@@ -368,6 +403,7 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
                 raise SystemExit(
                     f"--publication requires verified input document provenance for all runs; "
                     f"{lab}: {problems}")
+        _check_official_runs(runs)
 
     if len(labels) > len(SERIES):
         raise ValueError(f"{len(labels)} configurations > {len(SERIES)} palette colours: split the report")
@@ -429,7 +465,68 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
         f"<img alt='Accuracy with confidence intervals and latency per configuration' style='max-width:100%' "
         f"src='data:image/png;base64,{img}'>{body}<h2>Notes</h2><ul class='c'>{notes}</ul>"
         f"<h2>Provenance</h2><ul class='c'>{provs}</ul></html>\n", encoding="utf-8", newline="\n")
+    _write_report_manifest(out, runs)
     return tables
+
+
+def _check_shared_ocr(runs: list[dict]) -> None:
+    """B-OCR and C runs of one split must have read byte-identical OCR artefacts for every job they share."""
+    seen: dict[tuple[str, str], tuple[str, str]] = {}
+    for r in runs:
+        meta = r["run"]
+        if meta.get("pipeline") not in ("B-OCR", "C-ocr-rules"):
+            continue
+        for label, info in (meta.get("ocr_artifacts") or {}).items():
+            key, digest = (meta.get("split"), label), (info or {}).get("digest")
+            if key in seen and seen[key][0] != digest:
+                raise SystemExit(f"--publication: OCR artefact {label} differs between {seen[key][1]} and "
+                                 f"{meta.get('run_id')}: the OCR families did not read the same OCR")
+            seen.setdefault(key, (digest, meta.get("run_id")))
+        if (meta.get("ocr_lines_version") or None) not in (None, *(
+                m["run"].get("ocr_lines_version") for m in runs if m["run"].get("pipeline") == "B-OCR")):
+            raise SystemExit(f"--publication: {meta.get('run_id')} used another OCR line grouping")
+
+
+def _check_official_runs(runs: list[dict]) -> None:
+    """Holdout results in one publication come from one freeze and one run per configuration; a repeated
+    official run cannot be silently swapped for the first one."""
+    if unofficial := [r["run"].get("run_id") for r in runs
+                      if r["run"].get("split") == "holdout" and not r["run"].get("official")]:
+        raise SystemExit(f"--publication: holdout runs not marked official: {unofficial}")
+    _check_shared_ocr(runs)
+    official = [r["run"] for r in runs if r["run"].get("official")]
+    commits = {(m.get("freeze") or {}).get("commit") for m in official}
+    if len(commits) > 1 or None in commits:
+        raise SystemExit(f"--publication: official runs come from different or missing freeze commits: {commits}")
+    ids = [(m.get("run_config") or {}).get("id") for m in official]
+    if dup := sorted({i for i in ids if ids.count(i) > 1}, key=str):
+        raise SystemExit(f"--publication: more than one official run for {dup}")
+
+
+def _write_report_manifest(out: Path, runs: list[dict]) -> None:
+    """Bind the published artefacts to the report code and to the verified score manifests they came from."""
+    code = Path(__file__).resolve()
+    commit = _git("rev-parse", "HEAD")
+    dirty = _git("status", "--porcelain", "--untracked-files=no")
+    manifest = {
+        "report_code": {"file": code.name, "sha256": _sha(code)},
+        "scorer_version": SCORER_VERSION,
+        "git": {"commit": commit, "dirty": bool(dirty) if dirty is not None else None},
+        "score_manifests": {r["run"]["run_id"]: _sha(r["dir"] / "scores" / "manifest.json")
+                            for r in runs if (r["dir"] / "scores" / "manifest.json").exists()},
+        "outputs": {f.name: _sha(f) for f in sorted(out.iterdir()) if f.is_file() and f.name != "manifest.json"},
+    }
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def _git(*args: str) -> str | None:
+    import subprocess
+    try:
+        r = subprocess.run(["git", *args], capture_output=True, text=True, timeout=10,
+                           cwd=Path(__file__).resolve().parent)
+        return r.stdout.strip() if r.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError):
+        return None
 
 
 def _cmd(args) -> int:

@@ -24,7 +24,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from ..envinfo import redact_home
 from ..ocr import load_artifact
 
-SCORER_VERSION = "0.6.0"
+SCORER_VERSION = "0.7.0"
 MANIFEST = "manifest.json"
 OUTPUTS = ("records.jsonl", "documents.jsonl", "anomalies.jsonl", "aggregate.json")
 
@@ -242,6 +242,23 @@ def verify_input_documents(run_dir: Path, dataset_dir: Path) -> dict:
         elif sha256_file(disk_path) != recorded:
             problems.append(f"input {canonical}: disk hash differs from runner record")
 
+    # Completeness: the recorded inputs must be exactly the documents of the planned jobs (a valid subset
+    # would otherwise "verify" while other jobs' inputs are unbound).
+    ledger = run_dir / "jobs.json"
+    if ledger.exists() and manifest_files:
+        expected: set[str] = set()
+        for job in json.loads(ledger.read_text(encoding="utf-8")).get("jobs", []):
+            doc_id, rendition = job["doc_id"], job["rendition"]
+            if rendition == "pdf":
+                expected.add(f"docs/pdf/{doc_id}.pdf")
+            else:
+                expected |= {f for f in manifest_files if f.startswith(f"docs/{rendition}/{doc_id}_p")}
+        recorded = {_input_document_path(k)[0] for k in files}
+        if missing := sorted(expected - recorded):
+            problems.append(f"inputs of planned jobs not recorded: {', '.join(missing[:3])}")
+        if extra := sorted(r for r in recorded - expected if r):
+            problems.append(f"recorded inputs not in the plan: {', '.join(extra[:3])}")
+
     return {"verified": len(problems) == 0, "problems": problems, "n_files": len(files)}
 
 
@@ -249,6 +266,8 @@ def _verified_run_artifacts(run_dir: Path, run_meta: dict) -> dict[str, str]:
     """Validate and hash declared immutable intermediates, currently OCR artefacts."""
     declared = run_meta.get("ocr_artifacts")
     if declared is None:
+        if run_meta.get("pipeline") in ("B-OCR", "C-ocr-rules"):
+            raise SystemExit("OCR pipeline run declares no OCR artefacts")
         return {}
     if not isinstance(declared, dict):
         raise SystemExit("run.json ocr_artifacts is malformed")
@@ -272,7 +291,24 @@ def _verified_run_artifacts(run_dir: Path, run_meta: dict) -> dict[str, str]:
             raise SystemExit(f"OCR artifact {label} cannot be verified: {exc}") from exc
         if artifact["digest"] != expected_digest:
             raise SystemExit(f"OCR artifact {label} digest differs from run.json")
+        identity = "__blank__" if artifact.get("doc_id") == "__blank__" else \
+            f"{artifact.get('doc_id')}__{artifact.get('rendition')}"
+        if identity != label:
+            raise SystemExit(f"OCR artifact declared as {label} is the artefact of {identity}")
+        if posix.as_posix() in verified:
+            raise SystemExit(f"OCR artifact {posix.as_posix()} is declared for more than one job")
         verified[posix.as_posix()] = sha256_file(path)
+    # Completeness: every job that produced an output from OCR, and the blank control, must declare its artefact.
+    if run_meta.get("pipeline") in ("B-OCR", "C-ocr-rules"):
+        needed = set()
+        for f in sorted((run_dir / "predictions").glob("*.json")):
+            pred = json.loads(f.read_text(encoding="utf-8"))
+            if pred.get("status") == "ok":
+                needed.add(f"{pred['doc_id']}__{pred['rendition']}")
+        if ((run_meta.get("measurements") or {}).get("blank_control") or {}).get("status") == "ok":
+            needed.add("__blank__")
+        if missing := sorted(needed - set(declared)):
+            raise SystemExit(f"OCR artefacts not declared for: {', '.join(missing[:3])}")
     return dict(sorted(verified.items()))
 
 
