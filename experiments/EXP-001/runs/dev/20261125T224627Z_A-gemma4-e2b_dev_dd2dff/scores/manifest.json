@@ -1,6 +1,6 @@
 {
- "scorer_version": "0.7.0",
- "scorer_code_sha256": "3e7b7f36d19b1f1a9a6150ddd29b984a669621c054079d76356286c61244088e",
+ "scorer_version": "0.8.0",
+ "scorer_code_sha256": "ddb34023425a56f7559e992608092ca0c7cc29cc37fc195822d01d66f6ad1e6b",
  "output_schema": "extraction-0.2",
  "schema_sha256": "8f62b7ac7bc9b1f03fbd8b09eb7274b7c65616553ffc29571a6ba5af92e1aef6",
  "dataset": {
@@ -39,7 +39,7 @@
   "records.jsonl": "bb971ace78a9eb16daba44e8d5a4d14966dba1014d2fa420967187fd4ef62994",
   "documents.jsonl": "3ec6437543be12ed47e97218c941c7376ead2238e992be9aba71b5f16239b73a",
   "anomalies.jsonl": "b589b4d08723955c8da441325223d6faceb8f7ac5dece7c72df6b670c007fd90",
-  "aggregate.json": "0c557c9b6ddf96705bfa0003772838d54100a15a12090c9498b657eda55d1b7b"
+  "aggregate.json": "80e0fb3dfbe24a8940abbf2bae566a22f062e3c11c0ebc8a8196baed237ecd22"
  },
  "input_documents": null
 }

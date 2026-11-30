@@ -1,5 +1,5 @@
 {
-  "scorer_version": "0.7.0",
+  "scorer_version": "0.8.0",
   "output_schema": "extraction-0.2",
   "dataset_dir": "<repo>/datasets/labsynth/v0.2",
   "n_planned_jobs": 6,
@@ -79,6 +79,7 @@
         "row_fabricated": 0
       },
       "n_records_with_critical": 0,
+      "error_source": null,
       "critical_per_100_gt_records": {
         "value_wrong": 0.0,
         "value_missing": 0.0,
@@ -200,6 +201,7 @@
           "row_fabricated": 0
         },
         "n_records_with_critical": 0,
+        "error_source": null,
         "critical_per_100_gt_records": {
           "value_wrong": 0.0,
           "value_missing": 0.0,
@@ -318,6 +320,7 @@
           "row_fabricated": 0
         },
         "n_records_with_critical": 0,
+        "error_source": null,
         "critical_per_100_gt_records": {
           "value_wrong": 0.0,
           "value_missing": 0.0,
@@ -434,6 +437,7 @@
           "row_fabricated": 0
         },
         "n_records_with_critical": 0,
+        "error_source": null,
         "critical_per_100_gt_records": {
           "value_wrong": 0.0,
           "value_missing": 0.0,
@@ -548,6 +552,7 @@
           "row_fabricated": 0
         },
         "n_records_with_critical": 0,
+        "error_source": null,
         "critical_per_100_gt_records": {
           "value_wrong": 0.0,
           "value_missing": 0.0,
@@ -662,6 +667,7 @@
           "row_fabricated": 0
         },
         "n_records_with_critical": 0,
+        "error_source": null,
         "critical_per_100_gt_records": {
           "value_wrong": 0.0,
           "value_missing": 0.0,
@@ -782,6 +788,7 @@
           "row_fabricated": 0
         },
         "n_records_with_critical": 0,
+        "error_source": null,
         "critical_per_100_gt_records": {
           "value_wrong": 0.0,
           "value_missing": 0.0,
@@ -898,6 +905,7 @@
           "row_fabricated": 0
         },
         "n_records_with_critical": 0,
+        "error_source": null,
         "critical_per_100_gt_records": {
           "value_wrong": 0.0,
           "value_missing": 0.0,
@@ -1016,6 +1024,7 @@
           "row_fabricated": 0
         },
         "n_records_with_critical": 0,
+        "error_source": null,
         "critical_per_100_gt_records": {
           "value_wrong": 0.0,
           "value_missing": 0.0,
@@ -1137,6 +1146,7 @@
         "row_fabricated": 0
       },
       "n_records_with_critical": 0,
+      "error_source": null,
       "critical_per_100_gt_records": {
         "value_wrong": 0.0,
         "value_missing": 0.0,
