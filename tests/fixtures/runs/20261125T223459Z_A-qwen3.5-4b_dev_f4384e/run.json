@@ -1,0 +1,206 @@
+{
+ "run_id": "20261125T223459Z_A-qwen3.5-4b_dev_f4384e",
+ "kind": "development",
+ "official": false,
+ "pipeline": "A",
+ "run_config": {
+  "id": "A-qwen3.5-4b",
+  "pipeline": "A",
+  "description": "Page image(s) -> vision-language model -> JSON (contract v1), llama.cpp, constrained decoding.",
+  "model_config": "experiments/EXP-001/configs/models/qwen3.5-4b-ud-q4_k_xl.json",
+  "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+  "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+  "output_schema": "extraction-1",
+  "renditions": [
+   "png",
+   "scan"
+  ],
+  "decoding": {
+   "max_tokens": 6144,
+   "seed": 42,
+   "timeout_s": 900
+  }
+ },
+ "run_config_sha256": "4a3e7c3a744c028d70d782479306e60c3f59ab91b22896e5cf7185adf3a30fe3",
+ "model_config": {
+  "id": "qwen3.5-4b-ud-q4_k_xl",
+  "family": "Qwen3.5-4B",
+  "license": "Apache-2.0",
+  "source": {
+   "repo": "unsloth/Qwen3.5-4B-GGUF",
+   "revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
+  },
+  "weights": {
+   "file": "Qwen3.5-4B-UD-Q4_K_XL.gguf",
+   "sha256": "b252c5610a42ca82d20fe2a12813e9d069eed89292907e26c783eeb0bc961bc7",
+   "bytes": 2912109728
+  },
+  "mmproj": {
+   "file": "mmproj-F16.gguf",
+   "sha256": "cd88edcf8d031894960bb0c9c5b9b7e1fea6ebee02b9f7ce925a00d12891f864",
+   "bytes": 672423616
+  },
+  "quantization": "UD-Q4_K_XL (weights), F16 (vision projector)",
+  "server": {
+   "ctx_size": 16384,
+   "gpu_layers": 99,
+   "extra_args": [
+    "-fa",
+    "on",
+    "--reasoning",
+    "off",
+    "--image-max-tokens",
+    "1120",
+    "--fit",
+    "off"
+   ]
+  },
+  "notes": "sha256 values are verified by the smoke script before every use. Same image token cap as Gemma for comparability."
+ },
+ "runtime_config": {
+  "id": "llama.cpp-b12686-win-cuda-12.4-x64",
+  "project": "https://github.com/ggml-org/llama.cpp",
+  "license": "MIT",
+  "release": "b12686",
+  "commit": "82dd97047",
+  "assets": [
+   {
+    "name": "llama-b12686-bin-win-cuda-12.4-x64.zip",
+    "sha256": "7aeb4f0e9cb0dca334e2eb9bbf9f54422b5427286d27937c5e8592ada4841de2",
+    "bytes": 358336894
+   },
+   {
+    "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+    "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+    "bytes": 391443627
+   }
+  ],
+  "install_dir_default": "~/.cache/ondevice-med-ai/runtimes/llama.cpp-b12686-win-cuda-12.4-x64",
+  "env_override": "OMAI_LLAMACPP_DIR"
+ },
+ "runtime_check": {
+  "n_files_verified": 56,
+  "manifest_sha256": "e23bb3061450d6c5e88909ef6920bf34e00b060317cf56246e79f2032815701b"
+ },
+ "runtime_version_output": [
+  "version: 1.0.0-dev (build 12686, commit 82dd97047)",
+  "built with Clang 22.1.8 for Windows x86_64"
+ ],
+ "server_args": [
+  "-m",
+  "~\\.cache\\huggingface\\hub\\models--unsloth--Qwen3.5-4B-GGUF\\snapshots\\e87f176479d0855a907a41277aca2f8ee7a09523\\Qwen3.5-4B-UD-Q4_K_XL.gguf",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "0",
+  "-c",
+  "16384",
+  "-ngl",
+  "99",
+  "-np",
+  "1",
+  "--mmproj",
+  "~\\.cache\\huggingface\\hub\\models--unsloth--Qwen3.5-4B-GGUF\\snapshots\\e87f176479d0855a907a41277aca2f8ee7a09523\\mmproj-F16.gguf",
+  "-fa",
+  "on",
+  "--reasoning",
+  "off",
+  "--image-max-tokens",
+  "1120",
+  "--fit",
+  "off"
+ ],
+ "prompt_file": "experiments/EXP-001/prompts/extract-v1.md",
+ "prompt_sha256": "f139b7ad72963097178651f404507fe3bd19aab5dd95842e802a1258702d6c4e",
+ "output_schema": "extraction-1",
+ "dataset": "datasets/labsynth/v1",
+ "dataset_manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+ "split": "dev",
+ "renditions": [
+  "png"
+ ],
+ "n_jobs": 6,
+ "repeats": 2,
+ "freeze": null,
+ "decoding": {
+  "temperature": 0,
+  "top_k": 1,
+  "max_tokens": 6144,
+  "seed": 42,
+  "timeout_s": 900,
+  "json_schema_constrained": true
+ },
+ "started_utc": "2026-11-25T22:34:59+00:00",
+ "environment": {
+  "captured_at_utc": "2026-11-25T22:35:02+00:00",
+  "os": {
+   "system": "Windows",
+   "release": "11",
+   "version": "10.0.26200",
+   "machine": "AMD64"
+  },
+  "cpu": {
+   "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+   "physical_cores": 10,
+   "logical_cores": 16
+  },
+  "ram": {
+   "total_bytes": 16870060032,
+   "available_bytes_at_capture": 1887420416
+  },
+  "gpus": [
+   {
+    "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "driver": "610.78",
+    "memory_total_mib": 6141,
+    "pstate": "P3",
+    "power_limit_w": "[N/A]"
+   }
+  ],
+  "gpu_error": null,
+  "python": {
+   "version": "3.12.8",
+   "implementation": "CPython",
+   "executable": "<repo>\\.venv\\Scripts\\python.exe"
+  },
+  "packages": {
+   "omai": "0.1.0",
+   "reportlab": "4.5.1",
+   "pypdfium2": "5.15.2",
+   "pillow": "12.3.0",
+   "numpy": "2.5.5",
+   "jsonschema": "4.26.0",
+   "psutil": "7.2.2",
+   "matplotlib": "3.11.2",
+   "docling": null,
+   "paddleocr": null,
+   "paddlepaddle": null,
+   "rapidocr": null,
+   "torch": null
+  },
+  "git": {
+   "commit": "48ffb6e5e89df87fec867e412e8019eee626fcfa",
+   "dirty": true,
+   "error": null
+  }
+ },
+ "measurements": {
+  "idle_vram_mib_before_load": 0,
+  "disk": {
+   "model_files_bytes": 3584533344,
+   "runtime_dir_bytes": 1408386410,
+   "deployment_bytes": 4992919754
+  },
+  "load_time_s": 6.9246470000070985,
+  "vram_peak_mib_during_load": 4271,
+  "blank_control": {
+   "status": "ok",
+   "n_results": 0,
+   "raw_output": "{\n  \"document\": {\n    \"lab_name\": null,\n    \"collection_date\": null,\n    \"report_date\": null\n  },\n  \"results\": [],\n  \"notes\": [],\n  \"inconsistencies\": []\n}"
+  },
+  "server_rss_peak_bytes": 4295073792,
+  "vram_peak_mib_overall": 4355,
+  "vram_delta_mib_overall": 4355
+ },
+ "finished_utc": "2026-11-25T22:46:14+00:00"
+}

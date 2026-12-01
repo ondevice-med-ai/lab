@@ -24,10 +24,10 @@ PaddleOCR add considerably larger dependency/runtime surfaces than needed for th
   at this boundary.
 - Keep OCR optional: importing, generating datasets, scoring and reporting must work without the OCR extra.
 
-- Line grouping is part of the shared boundary (`ocr.text_lines`, version `ocr-lines-0.2`): B-OCR's layout
+- Line grouping is part of the shared boundary (`ocr.text_lines`, version `ocr-lines-1`): B-OCR's layout
   text and C's rules read the same lines. Token centres are rotated by the page skew (median top-edge angle
   of wide OCR boxes) and joined when their corrected vertical centre is within half the median text height.
-  Version 0.1 grouped on unrotated box centres with a fixed tolerance and merged adjacent rows on rotated
+  A pre-release version grouped on unrotated box centres with a fixed tolerance and merged adjacent rows on rotated
   scans (labsynth scans are rotated by up to 1.5 degrees), shifting values onto the wrong analytes.
 - The engine uses RapidOCR's default bundled models. No comparison with PaddleOCR or Docling was run: the
   choice rests on dependency footprint and the feasibility check below, not on a comparative accuracy test.
@@ -37,7 +37,7 @@ PaddleOCR add considerably larger dependency/runtime surfaces than needed for th
   `run.json` (`ocr_source.unavailable_artifacts`), instead of blocking the whole run. Detection boxes that cross
   the page border by up to 2% are clamped (geometry only); further out is a malformed result. The estimated
   skew of each page is stored next to each artefact reference (`page_skew_deg`) for auditing.
-- C rules `ocr-rules-0.3`: ornament-only cells (`* * *`) are empty, so decorated headings become panels;
+- C rules `ocr-rules-1`: ornament-only cells (`* * *`) are empty, so decorated headings become panels;
   decorated footers (`*** END OF REPORT ***`) are skipped; LIS-style `>>` comment lines go to notes and never
   become panels or rows. Dev effect (64 artefacts, lenient): L4 png 95.3 -> 96.3 %, L4 scan 94.9 -> 95.8 %,
   other layouts unchanged.
@@ -47,7 +47,7 @@ PaddleOCR add considerably larger dependency/runtime surfaces than needed for th
 Line grouping, dev only, C rules on all 64 dev OCR artefacts (8 contents x 4 layouts x png/scan; lenient,
 coherent and anomalous documents, 1,712 GT rows), same artefacts before/after (2026-11-30):
 
-| rendition | ocr-lines-0.1 | ocr-lines-0.2 |
+| rendition | before (unrotated grouping) | after (`ocr-lines-1`) |
 |---|---|---|
 | scan, L1 / L2 / L3 / L4 | 62.6 / 91.6 / 80.8 / 92.5 % | 92.5 / 91.6 / 93.0 / 94.9 % |
 | png, L1 / L2 / L3 / L4 | 91.6 / 94.9 / 88.8 / 95.3 % | unchanged |

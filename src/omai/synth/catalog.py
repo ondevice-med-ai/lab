@@ -1,4 +1,4 @@
-"""Analyte catalogue for labsynth v0.2.
+"""Analyte catalogue for labsynth v1.
 
 Every printed reference interval has a declared source (``RANGE_SOURCES``). The FHIR files are
 versioned in ``datasets/sources/hl7-fhir-r4`` (members of the R4 ``examples-json.zip``; sha256 below are

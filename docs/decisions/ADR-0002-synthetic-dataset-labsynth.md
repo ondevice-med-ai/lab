@@ -1,6 +1,7 @@
-# ADR-0002 - Synthetic benchmark data: labsynth v0.2
+# ADR-0002 - Synthetic benchmark data: labsynth v1
 
-Status: accepted (2026-11-25), supersedes the v0.1 decision of the same day.
+Status: accepted (2026-11-25); labsynth v1 is the first public release of the generator (internal
+pre-release v0.2; an earlier internal pilot is described below as the pre-release pilot).
 Evidence: `docs/evidence/2026-11-25-synthetic-generator-evaluation/`.
 
 ## Context
@@ -12,13 +13,13 @@ The owner prefers reusing established third-party work over custom builds where 
 ## Options evaluated hands-on
 | Option | Added value for EXP-001 | Cost / risk | Verdict |
 |---|---|---|---|
-| **Synthea** (run locally; pre-generated sets considered) | LOINC/UCUM-coded labs; disease-driven glucose, HbA1c, creatinine/eGFR | Same cross-analyte incoherence class as labsynth v0.1 (red-cell indices 71/89, globulin 45/54); urinalysis constant in the run (brown, glucose ++, 192/192); no reference intervals or flags; needs Java (or multi-GB downloads) plus LOINC-to-print mapping; **no license statement for generated data** in the FAQ; official download page unreachable (TLS error), Hugging Face mirrors of unverified licence | **Not adopted** for EXP-001. Re-evaluate for EXP-007 (longitudinal), where its timelines matter. |
+| **Synthea** (run locally; pre-generated sets considered) | LOINC/UCUM-coded labs; disease-driven glucose, HbA1c, creatinine/eGFR | Same cross-analyte incoherence class as the labsynth pre-release pilot (red-cell indices 71/89, globulin 45/54); urinalysis constant in the run (brown, glucose ++, 192/192); no reference intervals or flags; needs Java (or multi-GB downloads) plus LOINC-to-print mapping; **no license statement for generated data** in the FAQ; official download page unreachable (TLS error), Hugging Face mirrors of unverified licence | **Not adopted** for EXP-001. Re-evaluate for EXP-007 (longitudinal), where its timelines matter. |
 | **OpenMed** 3.3.0 | `lab_values` / `lab_panels` parsers (ranges, flags, analyte aliases) | No lab-report generator (`lab_report` fixture = one hard-coded test); renderer is for redaction | **Reuse as a component** for pipelines C/D and EXP-005, not for data. |
 | **MedExtract** starter (HF) | 1,000 lab-report pages, row/cell boxes, CC BY 4.0 annotations | Spanish print names, decimal commas, reference intervals intentionally empty, flags null; repository two days old | External test set for **EXP-003** (multilingual), not EXP-001. |
 | **GritWorks** sample | Independent generator, English, value-level GT with boxes, CC BY 4.0 | 1 lab report x 2 variants; third-party logos excluded from licence | **External smoke test** for EXP-001 (download script, not redistributed). |
-| **labsynth** (own generator) | Full control of GT, layouts, renditions, hard cases, anomalies | Content realism must come from cited sources | **Kept**, upgraded to v0.2. |
+| **labsynth** (own generator) | Full control of GT, layouts, renditions, hard cases, anomalies | Content realism must come from cited sources | **Kept**, upgraded (released as v1). |
 
-## Decision: labsynth v0.2 (80/20)
+## Decision: labsynth v1 (80/20)
 1. **Reference intervals from open, citable sources, with per-row provenance** (`range_source` in GT):
    HL7 FHIR R4 example reports (CC0 1.0: General Health Profile, lipid profile, iron) for CBC,
    absolute differential, electrolytes, renal, liver, calcium/phosphate, proteins, lipids, iron;
@@ -37,14 +38,13 @@ The owner prefers reusing established third-party work over custom builds where 
 4. **Coherence QA gate** in the build (`omai.synth.coherence`): coherent contents must satisfy every
    rule; anomalous contents may violate rules only on anomaly rows, and every anomaly must be
    detectable by at least one rule. Tested on 500 coherent and 300 anomalous generated contents.
-5. Design otherwise unchanged from v0.1: GT before rendering, 4 layouts x 3 renditions, split by
+5. Design otherwise unchanged from the pre-release pilot: GT before rendering, 4 layouts x 3 renditions, split by
    content (dev C001-C006 + X001-X002; holdout C007-C012 + X003-X004), bbox-level PDF/GT QA,
    bit-identical rebuild (`synth-verify`), per-split contact sheets.
 
-v0.2: 16 contents, 64 documents, 1,744 GT rows, 80 anomaly instances (20 anomalies x 4 layouts).
-v0.1 is retained in git history/tag `labsynth-v0.1` as an internal engineering pilot (used by
-the first feasibility smoke), not in the current dataset directory. The current generator
-refuses to rebuild it.
+v1: 16 contents, 64 documents, 1,744 GT rows, 80 anomaly instances (20 anomalies x 4 layouts).
+The pre-release pilot (internal v0.1) was an engineering test only and is not published; the current
+generator refuses configurations of other generator versions.
 
 ## Known limitations
 - Primary analytes are independent: profiles can be clinically unusual (e.g. low haemoglobin with

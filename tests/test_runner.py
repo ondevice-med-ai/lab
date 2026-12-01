@@ -24,7 +24,7 @@ from omai.runner import (
     run,
 )
 
-DATASET = Path("datasets/labsynth/v0.2")
+DATASET = Path("datasets/labsynth/v1")
 RUN_CFG = Path("experiments/EXP-001/configs/runs/A-gemma4-e2b.json")
 B_OCR_CFG = Path("experiments/EXP-001/configs/runs/B-ocr-qwen3.5-4b.json")
 
@@ -93,7 +93,7 @@ def test_scorer_counts_planned_jobs_without_predictions_as_failures(tmp_path):
     from omai.scoring.cli import score_run
     run_dir = tmp_path / "run"
     (run_dir / "predictions").mkdir(parents=True)
-    (run_dir / "run.json").write_text(json.dumps({"output_schema": "extraction-0.2", "split": "dev",
+    (run_dir / "run.json").write_text(json.dumps({"output_schema": "extraction-1", "split": "dev",
         "dataset_manifest_sha256": sha256(DATASET / "manifest.json")}), encoding="utf-8")
     jobs = [{"doc_id": "C001-L1", "rendition": "png"}, {"doc_id": "C002-L1", "rendition": "png"}]
     (run_dir / "jobs.json").write_text(json.dumps({"jobs": jobs}), encoding="utf-8")
@@ -452,6 +452,75 @@ def test_runner_saves_failure_and_stops_samplers(tmp_path, monkeypatch, failure)
     score.assert_called_once()
 
 
+@pytest.mark.parametrize("stage", ["precheck", "server"])
+def test_official_reservation_follows_the_attempt(tmp_path, monkeypatch, stage):
+    """A failed pre-check reserves nothing; once outputs can exist, a failure leaves an 'aborted' reservation
+    that names the run and blocks a repeat under the same freeze."""
+    import json
+    from unittest.mock import MagicMock
+
+    import omai.runner as r
+
+    model_cfg = json.loads(Path(json.loads(RUN_CFG.read_text())["model_config"]).read_text())
+    for key in ("weights", "mmproj"):
+        (tmp_path / key).write_bytes(b"test artifact")
+    monkeypatch.setattr(r, "REPO", tmp_path)
+    (tmp_path / r.OFFICIAL_PLAN).parent.mkdir(parents=True)
+    (tmp_path / r.OFFICIAL_PLAN).write_bytes(Path(r.OFFICIAL_PLAN).read_bytes())
+    monkeypatch.setattr(r, "_freeze_check", lambda files: {"commit": "abc123", "tag": "exp001-freeze-1"})
+    monkeypatch.setattr(r, "model_path", lambda cfg, key: tmp_path / key)
+    original_sha = r.sha256
+    digests = {tmp_path / key: model_cfg[key]["sha256"] for key in ("weights", "mmproj")}
+    monkeypatch.setattr(r, "sha256", lambda p: digests[p] if p in digests else original_sha(p))
+    monkeypatch.setattr(r, "runtime_dir", lambda cfg: tmp_path)
+    if stage == "precheck":
+        monkeypatch.setattr(r, "verify_runtime", MagicMock(side_effect=SystemExit("runtime file differs")))
+    else:
+        monkeypatch.setattr(r, "verify_runtime", lambda p: {})
+    monkeypatch.setattr(r, "server_executable", lambda p: tmp_path / "server")
+    monkeypatch.setattr(r, "snapshot", lambda *a: {})
+    monkeypatch.setattr(r, "_dir_bytes", lambda p: 0)
+    monkeypatch.setattr(r.subprocess, "run", MagicMock(return_value=MagicMock(stderr="test version")))
+    monkeypatch.setattr(r, "GpuSampler", lambda: MagicMock(samples=[(0, 1)], error=None))
+    monkeypatch.setattr(r, "TreeRssSampler", lambda pids: MagicMock(samples=[(0, 1)]))
+    srv = MagicMock(rss=None)
+    srv.__enter__.side_effect = RuntimeError("load failed")
+    monkeypatch.setattr(r, "LlamaServer", lambda *a: srv)
+    monkeypatch.setattr(r, "score_run", MagicMock())
+    official = tmp_path / "experiments" / "EXP-001" / "runs" / "official"
+    reservations = official / "_reservations"
+    with pytest.raises(SystemExit if stage == "precheck" else RuntimeError):
+        run(RUN_CFG, DATASET, "holdout", official, None, None, True, None)
+    if stage == "precheck":
+        assert not reservations.exists()
+        return
+    reservation = json.loads(next(reservations.glob("abc123__*.json")).read_text(encoding="utf-8"))
+    run_dir = next(p for p in official.iterdir() if p.name != "_reservations")
+    assert reservation["status"] == "aborted" and reservation["run_id"] == run_dir.name
+    freeze = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))["freeze"]
+    assert freeze["official_plan"]["config_ids"][0] == "A-gemma4-e2b" and len(freeze["official_plan"]["sha256"]) == 64
+    assert freeze["scoring"]["scorer_code_sha256"] == r.scorer_code_sha256()
+    with pytest.raises(SystemExit, match="already has an official run"):
+        run(RUN_CFG, DATASET, "holdout", official, None, None, True, None)
+
+
+def test_official_plan_lists_every_run_config_and_refuses_others(tmp_path):
+    import json
+
+    import omai.runner as r
+    plan = json.loads(Path(r.OFFICIAL_PLAN).read_text(encoding="utf-8"))
+    configs = sorted(Path("experiments/EXP-001/configs/runs").glob("*.json"))
+    assert {c["id"] for c in plan["configurations"]} == {json.loads(p.read_text())["id"] for p in configs}
+    for c in plan["configurations"]:
+        assert json.loads(Path(c["config"]).read_text())["id"] == c["id"]
+    assert r._official_plan(Path(r.OFFICIAL_PLAN), "C-ocr-rules")["config_ids"] == [c["id"] for c in
+                                                                                      plan["configurations"]]
+    with pytest.raises(SystemExit, match="not in the official plan"):
+        r._official_plan(Path(r.OFFICIAL_PLAN), "A-unplanned")
+    with pytest.raises(SystemExit, match="missing or malformed"):
+        r._official_plan(tmp_path / "absent.json", "A-gemma4-e2b")
+
+
 # --------------------------------------------------------------------------- holdout lock (review 2026-11-30)
 def _fake_git(tag_type: str = "tag", tracked: bool = True):
     def git(*a):
@@ -500,6 +569,56 @@ def test_a_configuration_runs_once_per_freeze(tmp_path):
         r._refuse_second_official_run(tmp_path, "A-x", "abc123")
     r._refuse_second_official_run(tmp_path, "A-x", "def456")              # new freeze: allowed
     r._refuse_second_official_run(tmp_path, "B-x", "abc123")              # other configuration: allowed
+
+
+def test_official_reservation_is_exclusive_per_commit_and_configuration(tmp_path):
+    import json
+
+    import omai.runner as r
+    path = r._reserve_official_run(tmp_path, "A-x", "abc123")
+    assert path == tmp_path / "_reservations" / "abc123__A-x.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["config_id"] == "A-x" and data["freeze_commit"] == "abc123"
+    assert data["run_id"] is None and data["status"] == "reserved" and data["reserved_utc"].endswith("+00:00")
+    with pytest.raises(SystemExit, match="already has an official run"):
+        r._reserve_official_run(tmp_path, "A-x", "abc123")
+    r._reserve_official_run(tmp_path, "A-x", "def456")
+    r._reserve_official_run(tmp_path, "B-x", "abc123")
+
+
+def test_official_reservation_is_atomic_across_threads(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    import omai.runner as r
+
+    def attempt(_):
+        try:
+            r._reserve_official_run(tmp_path, "A-x", "abc123")
+            return True
+        except SystemExit:
+            return False
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(attempt, range(8)))
+    assert results.count(True) == 1
+
+
+def test_reservation_records_run_progress(tmp_path):
+    import json
+
+    import omai.runner as r
+    path = r._reserve_official_run(tmp_path, "A-x", "abc123")
+    r._update_reservation(path, run_id="run-1", status="started")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["run_id"] == "run-1" and data["status"] == "started" and data["config_id"] == "A-x"
+    r._update_reservation(None, status="completed")             # development runs have no reservation
+
+
+@pytest.mark.parametrize("config_id", ["../A-x", "a/b", "a\\b", "..", ""])
+def test_reservation_refuses_path_like_configuration_ids(tmp_path, config_id):
+    import omai.runner as r
+    with pytest.raises(SystemExit, match="invalid configuration id"):
+        r._reserve_official_run(tmp_path, config_id, "abc123")
+    assert not (tmp_path / "_reservations").exists()
 
 
 def test_shared_ocr_source_with_a_failed_job_is_usable_and_reports_it(tmp_path):

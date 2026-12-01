@@ -295,7 +295,7 @@ def test_parse_range(s, low, high):
     assert r.high == (nz.to_decimal(high) if high else None)
 
 
-# --------------------------------------------------------------------------- reviewer adversarial cases (scorer 0.3)
+# --------------------------------------------------------------------------- adversarial cases (first review)
 def _with_serum_and_urine_glucose():
     return _find("L1", lambda r: r["catalog_key"] == "U_GLU")
 
@@ -415,7 +415,7 @@ def test_dropping_a_field_with_null_counterfactual_is_not_a_correction():
     assert outcome["transcription"] == "other_error"
 
 
-# --------------------------------------------------------------------------- second review round (scorer 0.4)
+# --------------------------------------------------------------------------- second review round
 def test_inclusive_and_exclusive_bounds_differ():
     assert nz.parse_range(">60") != nz.parse_range(">=60")
     assert nz.parse_range("<200") != nz.parse_range("<=200")

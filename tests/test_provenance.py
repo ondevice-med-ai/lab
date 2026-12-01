@@ -63,7 +63,7 @@ def _run(tmp: Path, ds: Path, *, input_documents: dict | None = None,
 
 def _score_manifest(run_dir: Path, dataset: Path, stored_dataset_dir: str) -> None:
     """Minimal intact score manifest for dataset-resolution verification tests."""
-    schema_name = "extraction-0.2"
+    schema_name = "extraction-1"
     manifest = {
         "scorer_code_sha256": scorer_code_sha256(),
         "output_schema": schema_name,
@@ -401,8 +401,8 @@ class TestPortableResolution:
         root = _repo_root()
         if root is None:
             pytest.skip("no repo root found")
-        resolved = _resolve("<repo>/datasets/labsynth/v0.2")
-        assert resolved == root / "datasets" / "labsynth" / "v0.2"
+        resolved = _resolve("<repo>/datasets/labsynth/v1")
+        assert resolved == root / "datasets" / "labsynth" / "v1"
 
 
 # --------------------------------------------------------------------------- completeness (review 2026-11-30)

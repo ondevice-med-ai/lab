@@ -92,7 +92,7 @@ def test_scan_deterministic(tmp_path):
     assert a[1] == b[1] and a[2] == b[2]
 
 
-# --------------------------------------------------------------------------- v0.2: formulas, coherence, anomalies
+# --------------------------------------------------------------------------- formulas, coherence, anomalies
 def test_formulas_reference_values():
     from omai.synth import formulas as fx
     # CKD-EPI 2021 (Inker 2021): female 50 y, Scr 0.8 mg/dL -> ~90; male 60 y, Scr 1.0 -> ~86

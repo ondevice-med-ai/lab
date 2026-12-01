@@ -1,11 +1,11 @@
 {
   "id": "B-textlayer-qwen3.5-4b",
   "pipeline": "B-textlayer",
-  "description": "Native PDF text layer (pypdfium2, column-preserving layout text) -> language model (no vision projector) -> JSON (contract v0.2). 'Perfect OCR' control for digital PDFs.",
+  "description": "Native PDF text layer (pypdfium2, column-preserving layout text) -> language model (no vision projector) -> JSON (contract v1). 'Perfect OCR' control for digital PDFs.",
   "model_config": "experiments/EXP-001/configs/models/qwen3.5-4b-ud-q4_k_xl.json",
   "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
-  "prompt": "experiments/EXP-001/prompts/extract-v0.3.md",
-  "output_schema": "extraction-0.2",
+  "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+  "output_schema": "extraction-1",
   "renditions": [
     "pdf"
   ],

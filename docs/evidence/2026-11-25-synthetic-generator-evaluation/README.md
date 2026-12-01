@@ -2,7 +2,8 @@
 
 Question: can EXP-001's public dataset be built on existing, recognised work instead of a
 custom generator? Each tool was installed and run locally; claims below are reproducible with
-the scripts in this folder.
+the scripts in this folder. "labsynth v0.1" below is the internal pre-release pilot of the generator (not
+published); the released dataset is labsynth v1 (ADR-0002).
 
 | Tool | Version / date | License | What it actually generates for labs (verified) | Verdict |
 |---|---|---|---|---|

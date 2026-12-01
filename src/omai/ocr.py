@@ -20,7 +20,7 @@ import time
 from collections.abc import Callable
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
-SCHEMA_VERSION = "ocr-artifact-0.1"
+SCHEMA_VERSION = "ocr-artifact-1"
 _ENGINE_PACKAGES: dict[int, object] = {}
 
 
@@ -363,7 +363,7 @@ def validate_artifact(artifact: object) -> None:
         raise ValueError("OCR artifact digest does not match contents")
 
 
-LINES_VERSION = "ocr-lines-0.2"   # 0.2: skew-corrected grouping (0.1 merged adjacent rows on rotated scans)
+LINES_VERSION = "ocr-lines-1"   # skew-corrected grouping (rotated scans must not merge adjacent rows)
 
 
 def _token_frame(token: dict, width: int, height: int) -> tuple[float, float, float, float]:

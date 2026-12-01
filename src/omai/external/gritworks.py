@@ -96,7 +96,7 @@ def convert(src: Path, out: Path) -> dict:
     coll, coll_iso = _date_part(f["collected_at"])
     rep, rep_iso = _date_part(f["reported_at"])
     gt = {
-        "schema_version": "omai.external.gt/0.1", "dataset": "gritworks-sample", "dataset_version": REVISION,
+        "schema_version": "omai.external.gt/1", "dataset": "gritworks-sample", "dataset_version": REVISION,
         "doc_id": DOC_ID, "content_id": gt_src["case_id"], "content_kind": "external", "layout_id": "GW",
         "split": "external", "language": "en",
         "document": {"lab_name": LAB_NAME, "collection_date": coll, "collection_date_iso": coll_iso,

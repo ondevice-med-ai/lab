@@ -1,0 +1,34 @@
+{
+  "dataset": "labsynth",
+  "version": "1.0.0",
+  "generator": "labsynth-1",
+  "description": "Synthetic English laboratory reports for EXP-001. Coherent reports (C*) plus a labelled anomaly subset (X*) with deliberate, documented implausibilities. Fully crossed: every content in every layout and rendition.",
+  "master_seed": 20261126,
+  "contents": [
+    {"id": "C001", "kind": "coherent"}, {"id": "C002", "kind": "coherent"}, {"id": "C003", "kind": "coherent"},
+    {"id": "C004", "kind": "coherent"}, {"id": "C005", "kind": "coherent"}, {"id": "C006", "kind": "coherent"},
+    {"id": "C007", "kind": "coherent"}, {"id": "C008", "kind": "coherent"}, {"id": "C009", "kind": "coherent"},
+    {"id": "C010", "kind": "coherent"}, {"id": "C011", "kind": "coherent"}, {"id": "C012", "kind": "coherent"},
+    {"id": "X001", "kind": "anomalous"}, {"id": "X002", "kind": "anomalous"},
+    {"id": "X003", "kind": "anomalous"}, {"id": "X004", "kind": "anomalous"}
+  ],
+  "splits": {
+    "dev": ["C001", "C002", "C003", "C004", "C005", "C006", "X001", "X002"],
+    "holdout": ["C007", "C008", "C009", "C010", "C011", "C012", "X003", "X004"]
+  },
+  "layouts": ["L1", "L2", "L3", "L4"],
+  "renditions": {
+    "pdf": "native vector PDF with text layer",
+    "png": "clean raster of the native PDF, one PNG per page",
+    "scan": "simulated scan of the clean raster (grey, skew, blur, noise, JPEG), one JPEG per page (the JPEG round-trip is part of the degradation)"
+  },
+  "raster_dpi": 200,
+  "scan": {
+    "rotation_deg": [-1.5, 1.5],
+    "blur_radius": [0.4, 1.0],
+    "noise_sigma": [4.0, 10.0],
+    "contrast": [0.85, 1.0],
+    "brightness": [-12, 6],
+    "jpeg_quality": [55, 75]
+  }
+}

@@ -1,11 +1,11 @@
 {
   "id": "B-ocr-gemma4-e2b",
   "pipeline": "B-OCR",
-  "description": "OCR artifact with coordinate-preserving layout text from PNG/scan pages -> language model (no vision projector) -> JSON (contract v0.2).",
+  "description": "OCR artifact with coordinate-preserving layout text from PNG/scan pages -> language model (no vision projector) -> JSON (contract v1).",
   "model_config": "experiments/EXP-001/configs/models/gemma4-e2b-it-ud-q4_k_xl.json",
   "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
-  "prompt": "experiments/EXP-001/prompts/extract-v0.3.md",
-  "output_schema": "extraction-0.2",
+  "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+  "output_schema": "extraction-1",
   "renditions": [
     "png",
     "scan"

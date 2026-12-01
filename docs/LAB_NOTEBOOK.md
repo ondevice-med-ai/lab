@@ -2,6 +2,75 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-12-01 - Final pre-freeze review: Q1 by design, atomic official reservations
+
+A final static review of commit `d92a812` confirmed most earlier fixes and raised seven findings; each was
+reproduced on the code before acting.
+
+Owner decisions
+- Q1 (origin of errors) is answered by the paired design: B-textlayer vs B-OCR with the same model (cost of
+  reading with OCR) and B-OCR vs C on the byte-identical OCR artefact (structuring only). The row-level
+  attribution of scorer 0.8 assigns a single cause per row (mixed causes are lost), locates rows by analyte-name
+  prefix (`Iron` also matches `Iron Saturation`; a second row with the same name can supply the correct string)
+  and counts every invented row as structuring even when the OCR text already contained it. It stays in the
+  scores as an exploratory diagnostic and is removed from report outputs; a field-level redesign may follow on dev
+  data, labelled post hoc.
+- Fixes that only touch verification and reporting of persisted data (binding OCR artefact pages to job inputs
+  in the independent verifier; identical OCR label sets and line-grouping version across arms) are done after
+  the runs and before publication; raw outputs are never changed.
+
+Changed
+- Protocol 0.6 (decisions above; Q1 analysis plan; reservation policy), runbook, ADR-0005 (fuzzy alignment is
+  diagnostic only; attribution exploratory), review guide (clinician review invited, not a prerequisite, as in
+  the protocol and ADR-0002).
+- Official runs: after the pre-checks (inputs, model and runtime hashes) and before any model is loaded, the
+  runner reserves (freeze commit, configuration) with exclusive file creation in `runs/official/_reservations/`;
+  a failed pre-check reserves nothing. The reservation records the run id, ends `completed` or `aborted` and is
+  never deleted. `omai report --publication` requires a completed reservation for every
+  official run shown and lists every official attempt under the freeze, including configurations not shown.
+- Report: `errors_from_*` columns removed; document full fidelity n/a for C (document fields not attempted);
+  note on the one declared cross-rendition comparison (B-textlayer pdf vs B-OCR png).
+
+A second pass of the same review, with a threshold limited to what could change or select the official result
+after the holdout is seen, raised two remaining blockers; both were reproduced and fixed:
+- The scorer was verified against the code present when scores were (re)computed, not against the code of the
+  freeze, and the runbook allowed re-scoring after a scorer change. Official runs now record the scorer and
+  output-schema digests of the freeze (`freeze.scoring`); `--publication` refuses official scores produced by any
+  other scorer. A later scorer change is an amendment reported next to the frozen-scorer results.
+- The seven official configurations were listed only in the runbook, so an arm that was never started was
+  invisible to the publication gate. `experiments/EXP-001/configs/official-plan.json` now pre-registers them;
+  configurations outside it cannot run on holdout, and no official result is published until each planned
+  configuration has a completed or aborted attempt.
+
+Repository tidied for readers (owner decision): only the prompt used by EXP-001 (`extract-v0.3.md`) is kept;
+feasibility and pre-freeze development runs, their reports and the historical smoke script are removed from the
+tree (earlier entries below cite their former paths; what they showed is recorded here). Two of those run
+directories moved to `tests/fixtures/runs/` because the report and provenance tests use them as inputs. The README
+shows the EXP-001 workflow illustration.
+
+All versions aligned to the first public release (owner decision). Only version labels changed; contents,
+documents and rules did not:
+
+| Component | Public version | Internal pre-release version |
+|---|---|---|
+| Dataset | labsynth v1 (`datasets/labsynth/v1/`) | labsynth v0.2 (v0.1 was an unpublished pilot) |
+| Prompt | `extract-v1.md` | `extract-v0.3.md` |
+| Output contract | `extraction-1` | `extraction-0.2` |
+| Scorer | 1.0.0 | 0.8.0 |
+| Protocol EXP-001 | 1.0 | 0.6 |
+| OCR artefact / line grouping / C rules | `ocr-artifact-1` / `ocr-lines-1` / `ocr-rules-1` | 0.1 / 0.2 / 0.3 |
+| Package and citation | 1.0.0 | 0.1.0 / 0.2.0 |
+
+Rebuilding the dataset as v1 left all 210 documents, 128 annotations, 16 contents and the QA files
+byte-identical; the 64 ground-truth files differ only in `schema_version` and `dataset_version`. The text above
+and the entries below use the internal version numbers.
+
+Not changed (declared, after the runs and before any use): field-level redesign of the attribution; equality of
+OCR label sets and line-grouping versions in the gate and page-to-artefact binding in the verifier (both already
+enforced by the consumer runner); naming of `critical_*` counts (scored jobs only, next to `rows_in_failed_jobs`);
+a failure in the short window between reservation and the main error handler leaves the reservation `started`
+instead of `aborted` (it still blocks a repeat and is listed).
+
 ## 2026-11-30 (late) - Scorer 0.8: OCR vs structuring errors
 
 Owner decisions: an analyte name with a reading error is an error, never a correct row; errors caused by the OCR

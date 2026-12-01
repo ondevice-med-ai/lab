@@ -16,4 +16,4 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check src tests experiments
       - run: uv run pytest
-      - run: uv run omai synth-verify --config datasets/labsynth/v0.2/config.json
+      - run: uv run omai synth-verify --config datasets/labsynth/v1/config.json

@@ -36,12 +36,12 @@ def main() -> None:
         for pipeline, rendition in pipelines:
             paths.append(run(
                 Path(f"experiments/EXP-001/configs/runs/{pipeline}-{model}.json"),
-                Path("datasets/labsynth/v0.2"), "dev", args.out / "runs",
+                Path("datasets/labsynth/v1"), "dev", args.out / "runs",
                 ["C001-L1", "C003-L1"], [rendition], False, 2, runtime_config=args.runtime_config))
         if args.include_ocr:
             ocr_run = run(
                 Path(f"experiments/EXP-001/configs/runs/B-ocr-{model}.json"),
-                Path("datasets/labsynth/v0.2"), "dev", args.out / "runs",
+                Path("datasets/labsynth/v1"), "dev", args.out / "runs",
                 ["C001-L1", "C003-L1"], ["png", "scan"], False, 4,
                 runtime_config=args.runtime_config, ocr_artifacts=ocr_source)
             paths.append(ocr_run)
@@ -49,9 +49,9 @@ def main() -> None:
     if args.include_ocr:
         paths.append(run(
             Path("experiments/EXP-001/configs/runs/C-ocr-rules.json"),
-            Path("datasets/labsynth/v0.2"), "dev", args.out / "runs",
+            Path("datasets/labsynth/v1"), "dev", args.out / "runs",
             ["C001-L1", "C003-L1"], ["png", "scan"], False, 4, ocr_artifacts=ocr_source))
-    dataset = Path("datasets/labsynth/v0.2")
+    dataset = Path("datasets/labsynth/v1")
     try:
         build_report(paths, args.out / "report", "EXP-001 development integration check",
                      "Two dev documents only. Integration check, not an official benchmark or clinical validation.",

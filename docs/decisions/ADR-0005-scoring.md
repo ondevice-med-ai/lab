@@ -1,15 +1,11 @@
 # ADR-0005 - Scoring: alignment, normalisation, error taxonomy
 
-Status: accepted (2026-11-25), revised on 2026-11-26 and 2026-11-30. Current scorer version 0.8.0.
-History: 0.1.0 (initial), 0.2.0 (+ anomaly subset, ADR-0007), 0.3.0 (identity-only alignment, extended
-critical taxonomy, full-fidelity metrics, job ledger, conservative dates, see
-`docs/review/2026-11-26_response-to-reviews.md`), 0.4.0 (inclusive/exclusive bounds distinguished,
-core vs row exact, two-level anomaly detection, recorded score inputs; see
-`docs/review/2026-11-26_response-to-reviews-round-2.md`), 0.6.0 (end-to-end provenance, ADR-0006),
-0.7.0 (internal review 2026-11-30: omitted and invented rows are critical, distinct names never fuzzy-match,
-duplicate names need the panel for row-level flags, multi-date strings are ambiguous, multi-token range
-units, one split per run, ledger-only predictions, complete input and OCR provenance), 0.8.0 (OCR vs
-structuring attribution of row errors for the OCR families; a fuzzy-aligned name is `analyte_wrong`).
+Status: accepted (2026-11-25), revised on 2026-11-26, 2026-11-30 and 2026-12-01. Current scorer version 1.0.0,
+the first public release. Pre-release development (internal versions 0.1-0.8, 2026-11-25 to 2026-11-30) went
+through two external review rounds (`docs/review/`) and one internal review; what changed and why is in
+`docs/LAB_NOTEBOOK.md`. The row-level OCR/structuring attribution is an exploratory diagnostic stored in the
+scores and excluded from official reports (one cause per row, name-prefix localisation; PROTOCOL section 6).
+A fuzzy-aligned analyte name may align for diagnosis but is always `analyte_wrong`, never a correct record.
 
 ## Alignment (identification) - never uses the fields being evaluated
 Per document, predicted rows are aligned one-to-one to GT rows using identity and context only:

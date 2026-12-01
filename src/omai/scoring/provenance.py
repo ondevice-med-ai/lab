@@ -24,7 +24,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from ..envinfo import redact_home
 from ..ocr import load_artifact
 
-SCORER_VERSION = "0.8.0"
+SCORER_VERSION = "1.0.0"
 MANIFEST = "manifest.json"
 OUTPUTS = ("records.jsonl", "documents.jsonl", "anomalies.jsonl", "aggregate.json")
 

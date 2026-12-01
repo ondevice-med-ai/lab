@@ -47,17 +47,15 @@ NOTES = (
     f"name is ambiguous (scorer {SCORER_VERSION}). Full fidelity also requires analyte name, panel and comment.",
     "Intervals: 95% cluster bootstrap over contents, shown only with at least 5 contents per cell.",
     "Compare configurations only within the same rendition: png is the clean page image, scan the simulated "
-    "scan, pdf the native text layer.",
+    "scan, pdf the native text layer. The one declared exception is B-textlayer (pdf) vs B-OCR (png) with the "
+    "same model, which isolates the cost of OCR (the png is the rendering of that pdf).",
     "Layout table uses the lenient view.",
     "Headline columns reconcile: correct + incorrect + omitted + rows_in_failed_jobs = gt_rows; error counts are "
     "from scored (status ok, schema-valid) jobs only.",
     "Core exact = identical name, value, unit, range, flag; row exact adds panel and comment.",
-    "Critical errors (scorer >= 0.7) also count printed rows omitted (row_omitted) and rows never printed "
+    "Critical errors also count printed rows omitted (row_omitted) and rows never printed "
     "(row_fabricated). Flag errors (missing, wrong, fabricated H/L flags) are shown next to them, not inside them.",
     "The anomaly table uses the strict view: failed or schema-invalid jobs earn no fidelity or flag credit.",
-    "OCR families (B-OCR, C): errors_from_ocr = a printed string the output got wrong is absent from the row's OCR "
-    "line; errors_from_structuring = the OCR line had it right (or the row/field was invented); "
-    "errors_from_unattributed = the row could not be located in the OCR text. Rows, not fields, are counted.",
     "Anomaly flags: row_flagged = an inconsistency item names the anomalous row or a formula input (one item per "
     "anomaly); panel_flagged = only the panel was named. Explanations are not judged automatically; they are "
     "stored in scores/anomalies.jsonl for human review.",
@@ -72,7 +70,7 @@ NOTES = (
     "artefact-load/projection time in preprocessing; cache reuse is not reported as zero-cost OCR.",
     "Provenance: 'end-to-end' = scoring chain and inference input documents verified against dataset manifest and "
     "disk; 'scores only' = scoring chain intact but input document hashes not recorded by the runner; "
-    "'legacy' = no score manifest (pre-0.6).",
+    "'legacy' = no score manifest (pre-release scorer).",
 )
 HEADLINE_KINDS = ("coherent", "external")
 MIN_CLUSTERS = 5          # intervals are shown only with at least this many contents
@@ -190,9 +188,6 @@ def headline_rows(label: str, r: dict) -> list[dict]:
             **{f"critical_{k}": sum(d["critical"].get(k, 0) for d in ok) for k in crit_keys},
             **({f"flag_{e}": sum(d["flag_errors"].get(e, 0) for d in ok) for e in ("missing", "wrong", "fabricated")}
                if all("flag_errors" in d for d in ok) else {}),
-            **({f"errors_from_{k}": sum(d["error_source"].get(k, 0) for d in ok)
-                for k in ("ocr", "structuring", "unattributed")}
-               if ok and all("error_source" in d for d in ok) else {}),
             "hallucinated": sum(d.get("n_hallucinated", 0) for d in ok),
             "duplicates": sum(d.get("n_duplicate", 0) for d in ok),
             "blank_control_results": blank.get("n_results"),
@@ -276,7 +271,7 @@ def detail_row(label: str, r: dict) -> dict:
             "scores_verified": prov_label,
             "input_docs_verified": {True: "yes", False: "failed", None: "not recorded"}.get(input_ok, "unknown")}
     if r["run"].get("pipeline") == "C-ocr-rules":
-        row["comment_ok_pct"] = None
+        row["comment_ok_pct"] = row["docs_full_fidelity"] = None
     return row
 
 
@@ -409,7 +404,9 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
                 raise SystemExit(
                     f"--publication requires verified input document provenance for all runs; "
                     f"{lab}: {problems}")
-        _check_official_runs(runs)
+        attempts = _check_official_runs(runs)
+    else:
+        attempts = []
 
     if len(labels) > len(SERIES):
         raise ValueError(f"{len(labels)} configurations > {len(SERIES)} palette colours: split the report")
@@ -451,6 +448,10 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
     for heading, key in sections:
         md += [f"## {heading}", "", *_md_table(tables[key]), ""]
     md += ["## Notes", "", *[f"- {n}" for n in NOTES], ""]
+    if attempts:
+        md += ["## Official attempts under this freeze", "",
+               *[f"- {a['config_id']}: {a['status']}, run `{a['run_id']}`, "
+                 f"{'included' if a['included_in_report'] else 'not included'} in this report" for a in attempts], ""]
     if publication:
         md.append("> **Publication mode**: all runs have verified end-to-end provenance "
                   "(scoring chain and input documents verified against dataset manifest and disk).\n")
@@ -461,6 +462,10 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
     body = "".join(f"<h2>{html.escape(h)}</h2>{_html_table(tables[k])}" for h, k in sections)
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in NOTES)
     provs = "".join(f"<li><code>{html.escape(p['path'])}</code> {p['sha256']}</li>" for p in prov)
+    attempts_html = ("<h2>Official attempts under this freeze</h2><ul class='c'>" + "".join(
+        f"<li>{html.escape(str(a['config_id']))}: {html.escape(str(a['status']))}, run "
+        f"<code>{html.escape(str(a['run_id']))}</code>, {'included' if a['included_in_report'] else 'not included'}"
+        "</li>" for a in attempts) + "</ul>") if attempts else ""
     (out / "report.html").write_text(
         f"<!doctype html><html lang='en'><meta charset='utf-8'><title>{html.escape(title)}</title>"
         f"<style>body{{font-family:system-ui,sans-serif;max-width:1200px;margin:2rem auto;color:{INK};"
@@ -469,9 +474,9 @@ def build_report(run_dirs: list[Path], out: Path, title: str, caveat: str, *,
         f".c{{color:{INK2}}}</style><h1>{html.escape(title)}</h1><p class='c'>{html.escape(caveat)}</p>"
         f"<p>{html.escape(split_note.replace('**', ''))}</p>"
         f"<img alt='Accuracy with confidence intervals and latency per configuration' style='max-width:100%' "
-        f"src='data:image/png;base64,{img}'>{body}<h2>Notes</h2><ul class='c'>{notes}</ul>"
+        f"src='data:image/png;base64,{img}'>{body}<h2>Notes</h2><ul class='c'>{notes}</ul>{attempts_html}"
         f"<h2>Provenance</h2><ul class='c'>{provs}</ul></html>\n", encoding="utf-8", newline="\n")
-    _write_report_manifest(out, runs)
+    _write_report_manifest(out, runs, attempts)
     return tables
 
 
@@ -493,9 +498,10 @@ def _check_shared_ocr(runs: list[dict]) -> None:
             raise SystemExit(f"--publication: {meta.get('run_id')} used another OCR line grouping")
 
 
-def _check_official_runs(runs: list[dict]) -> None:
+def _check_official_runs(runs: list[dict]) -> list[dict]:
     """Holdout results in one publication come from one freeze and one run per configuration; a repeated
-    official run cannot be silently swapped for the first one."""
+    official run cannot be silently swapped for the first one. Every official run must match a completed
+    reservation; all reservations under the freeze are returned for disclosure."""
     if unofficial := [r["run"].get("run_id") for r in runs
                       if r["run"].get("split") == "holdout" and not r["run"].get("official")]:
         raise SystemExit(f"--publication: holdout runs not marked official: {unofficial}")
@@ -507,9 +513,80 @@ def _check_official_runs(runs: list[dict]) -> None:
     ids = [(m.get("run_config") or {}).get("id") for m in official]
     if dup := sorted({i for i in ids if ids.count(i) > 1}, key=str):
         raise SystemExit(f"--publication: more than one official run for {dup}")
+    for r in runs:
+        if r["run"].get("official"):
+            _check_frozen_scoring(r)
+    attempts = _official_attempts(runs)
+    if official:
+        _check_plan_attempted(official, attempts)
+    return attempts
 
 
-def _write_report_manifest(out: Path, runs: list[dict]) -> None:
+def _check_frozen_scoring(r: dict) -> None:
+    """Official scores must come from the scorer and schema frozen with the run, not from code changed later."""
+    frozen = (r["run"].get("freeze") or {}).get("scoring")
+    if not frozen:
+        raise SystemExit(f"--publication: official run {r['run'].get('run_id')} records no frozen scorer")
+    manifest = json.loads((r["dir"] / "scores" / "manifest.json").read_text(encoding="utf-8"))
+    for key in ("scorer_code_sha256", "schema_sha256"):
+        if manifest.get(key) != frozen.get(key):
+            raise SystemExit(f"--publication: official run {r['run'].get('run_id')} was scored with a {key} other "
+                             "than the one frozen with it; re-scored results are amendments, reported separately")
+
+
+def _check_plan_attempted(official: list[dict], attempts: list[dict]) -> None:
+    """Every configuration of the pre-registered plan needs a terminal official attempt before publication."""
+    plans = {json.dumps((m.get("freeze") or {}).get("official_plan"), sort_keys=True) for m in official}
+    plan = (official[0].get("freeze") or {}).get("official_plan")
+    if len(plans) != 1 or not plan:
+        raise SystemExit("--publication: official runs record a missing or different official plan")
+    terminal = {a["config_id"] for a in attempts if a["status"] in ("completed", "aborted")}
+    if missing := [c for c in plan["config_ids"] if c not in terminal]:
+        raise SystemExit(f"--publication: planned configurations without a completed or aborted official attempt "
+                         f"under this freeze: {missing}")
+
+
+def _official_attempts(runs: list[dict]) -> list[dict]:
+    """Validate the reservation of each official run and list every reservation under the freeze."""
+    included: set[str] = set()
+    roots: list[Path] = []
+    commit = None
+    for r in runs:
+        meta = r["run"]
+        if not meta.get("official"):
+            continue
+        commit, config_id = meta["freeze"]["commit"], meta["run_config"]["id"]
+        root = r["dir"].parent / "_reservations"
+        path = root / f"{commit}__{config_id}.json"
+        if not path.exists():
+            raise SystemExit(f"--publication: no reservation for official run {meta['run_id']} ({path.name})")
+        try:
+            res = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"--publication: unreadable reservation {path.name}: {exc!r}") from None
+        if res.get("run_id") != meta["run_id"]:
+            raise SystemExit(f"--publication: reservation {path.name} belongs to run {res.get('run_id')}, "
+                             f"not {meta['run_id']}")
+        if res.get("status") != "completed":
+            raise SystemExit(f"--publication: reservation {path.name} has status {res.get('status')!r}, "
+                             "not 'completed'")
+        included.add(config_id)
+        if root not in roots:
+            roots.append(root)
+    attempts = []
+    for root in roots:
+        for path in sorted(root.glob(f"{commit}__*.json")):       # file name = <freeze commit>__<config id>
+            config_id = path.stem.removeprefix(f"{commit}__")
+            try:
+                res = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                res = {"status": "unreadable"}                      # disclosed, never skipped
+            attempts.append({"config_id": config_id, "run_id": res.get("run_id"), "status": res.get("status"),
+                             "included_in_report": config_id in included})
+    return attempts
+
+
+def _write_report_manifest(out: Path, runs: list[dict], attempts: list[dict] | None = None) -> None:
     """Bind the published artefacts to the report code and to the verified score manifests they came from."""
     code = Path(__file__).resolve()
     commit = _git("rev-parse", "HEAD")
@@ -520,6 +597,7 @@ def _write_report_manifest(out: Path, runs: list[dict]) -> None:
         "git": {"commit": commit, "dirty": bool(dirty) if dirty is not None else None},
         "score_manifests": {r["run"]["run_id"]: _sha(r["dir"] / "scores" / "manifest.json")
                             for r in runs if (r["dir"] / "scores" / "manifest.json").exists()},
+        "official_attempts_under_freeze": attempts or [],
         "outputs": {f.name: _sha(f) for f in sorted(out.iterdir()) if f.is_file() and f.name != "manifest.json"},
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -550,7 +628,7 @@ def register(sub) -> None:
     p.add_argument("--title", required=True)
     p.add_argument("--caveat", default="Exploratory pilot on synthetic documents. Not clinical validation.")
     p.add_argument("--allow-legacy", action="store_true",
-                   help="accept runs without score manifests (legacy, pre-0.6)")
+                   help="accept runs without score manifests (legacy, pre-release scorer)")
     p.add_argument("--publication", action="store_true",
                    help="require verified input and score provenance for all runs")
     p.add_argument("--dataset", default=None,

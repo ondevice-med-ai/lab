@@ -36,7 +36,7 @@ from .provenance import SCORER_VERSION, DatasetGuard, write_manifest
 from .score import aggregate, score_document
 
 __all__ = ["SCORER_VERSION", "score_run", "load_schema"]
-DEFAULT_SCHEMA = "extraction-0.2"
+DEFAULT_SCHEMA = "extraction-1"
 BOOTSTRAP_B = 2000
 BOOTSTRAP_SEED = 20261126
 
@@ -110,8 +110,10 @@ def score_run(run_dir: Path, dataset_dir: Path, *, allow_legacy: bool = False) -
     run_meta = json.loads(run_file.read_text(encoding="utf-8")) if run_file.exists() else {}
     # The dataset is verified (manifest present, equal to the run's, files unmodified) before any use.
     guard = DatasetGuard(dataset_dir, run_meta, allow_legacy=allow_legacy)
-    # Runs record the contract they were produced under; runs predating the field used v0.1.
-    schema_name = run_meta.get("output_schema", "extraction-0.1")
+    # Runs record the output contract they were produced under.
+    schema_name = run_meta.get("output_schema")
+    if not schema_name:
+        raise SystemExit(f"{run_file} records no output_schema")
     schema = load_schema(schema_name)
     summaries, records, anomalies, gts = [], [], [], {}
     if not (run_dir / "jobs.json").exists() and not allow_legacy:

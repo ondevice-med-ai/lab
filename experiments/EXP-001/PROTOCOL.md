@@ -1,6 +1,26 @@
 # EXP-001 - Benchmarking local AI pipelines for clinical laboratory report extraction
 
-Protocol version 0.5 (2026-11-27: shared RapidOCR baseline and provenance; see the lab notebook).
+Protocol version 1.0 (2026-12-01), the first public version. It consolidates the pre-release drafts written
+between 2026-11-25 and 2026-12-01 (internal versions 0.1-0.6, see the lab notebook); all components it uses are
+at their first public version too: labsynth v1, prompt v1, output contract `extraction-1`, scorer 1.0.
+### Owner decisions (2026-12-01)
+- **Q1 is answered by design, not by a row-level heuristic.** The cost of reading is the difference between
+  B-textlayer (digital text, no OCR) and B-OCR on the same contents with the same model; the effect of the
+  structuring step is the difference between B-OCR and C on the very same OCR artefact. The row-level attribution
+  of scorer 1.0 (`scoring/attribution.py`) assigns one cause per row, loses mixed causes and locates rows by
+  name prefixes; it stays in the scores as an **exploratory diagnostic** and is not part of any official report
+  (section 6).
+- **Official attempts are reserved atomically** before any model is loaded; an aborted attempt stays recorded
+  and blocks a repeat under the same freeze; `omai report --publication` lists every official attempt under the
+  freeze, including configurations not shown in that publication (section 7).
+- **Pre-registered official plan:** the seven configurations of batch 1 are listed in the tracked
+  `experiments/EXP-001/configs/official-plan.json`; a configuration outside it cannot run on holdout, and no
+  official result is published until every planned configuration has a completed or aborted official attempt.
+- **Frozen scorer:** each official run records the digests of the scorer code and output schema of the freeze;
+  publication accepts only official scores produced by exactly that scorer. A scorer change after the holdout run
+  is an amendment: the frozen-scorer results stay the official ones and amended scores are reported next to them,
+  labelled post hoc.
+
 ### Owner decisions (2026-11-26)
 - **Perimeter of batch 1:** A (Gemma 4 E2B, Qwen3.5-4B), B-textlayer (near-oracle control), **B-OCR** and
   **C (deterministic)** sharing one OCR engine. D is deferred to a second batch designed from the B/C errors.
@@ -30,7 +50,8 @@ compare in **faithful extraction** of laboratory results (analyte, value, unit, 
 flag, comments, dates, issuer) and in **cost** (latency, memory, disk)?
 
 Sub-questions:
-- Q1. Where do errors originate: reading (OCR/vision) or structuring (row/column assignment)?
+- Q1. Where do errors originate: reading (OCR/vision) or structuring (row/column assignment)? Answered by
+  the paired comparisons B-textlayer vs B-OCR (same model) and B-OCR vs C (same OCR artefact), see section 6.
 - Q2. Do generative models introduce errors that deterministic pipelines do not (invented rows,
   normalised units, values from the "Previous" column, invented ranges) and vice versa?
 - Q3. How much do layout and rendition (native PDF / clean image / scan) change the ranking?
@@ -40,7 +61,7 @@ This is an **exploratory pilot**. No confirmatory hypotheses; observations will 
 confirmatory tests in later experiments.
 
 ## 2. Data
-- `datasets/labsynth/v0.2` (ADR-0002): 16 contents x 4 layouts x 3 renditions; 1,744 GT rows;
+- `datasets/labsynth/v1` (ADR-0002): 16 contents x 4 layouts x 3 renditions; 1,744 GT rows;
   reference intervals from CC0/cited sources; derived analytes computed with cited formulas.
   **Dev** C001-C006 + X001-X002, **holdout** C007-C012 + X003-X004 (sealed until freeze).
 - **Anomaly subset** X001-X004 (ADR-0007): 20 labelled implausibilities x 4 layouts. Reported
@@ -67,7 +88,7 @@ D-hybrid is deferred to batch 2. Docling, PaddleOCR and RapidOCR are OCR candida
 mandatory arms of batch 1. B-OCR and C are implemented; the first batch is not frozen until the shared
 artefact workflow has passed the defined dev check and human review.
 
-Prompt: `experiments/EXP-001/prompts/extract-v0.3.md` (v0.3 narrows `inconsistencies`), contract `extraction-0.2` (frozen for the
+Prompt: `experiments/EXP-001/prompts/extract-v1.md` (it restricts `inconsistencies` to contradictions), contract `extraction-1` (frozen for the
 batch; text pipelines use the same instructions with "attached report" replaced by the text block).
 Deterministic pipelines may fill `inconsistencies` with rule-based checks (D uses them to decide
 when to call an LLM).
@@ -76,7 +97,7 @@ Not in this batch: unconstrained decoding, other quantisations (EXP-004), other 
 fine-tuning (only if error analysis justifies it).
 
 ## 4. Measurements
-Quality (ADR-0005, scorer 0.8): detection and correct-record P/R/F1; per-field exact/equivalent/
+Quality (ADR-0005, scorer 1.0): detection and correct-record P/R/F1; per-field exact/equivalent/
 missing/fabricated/wrong (analyte, panel, value, unit, range, flag, comment); **critical error counts**
 (value wrong/missing, unit and range wrong/missing/fabricated, misattribution, wrong context) with
 subtypes, including printed rows omitted (`row_omitted`) and rows never printed (`row_fabricated`);
@@ -136,12 +157,20 @@ starts before server load; available resource peaks and failure outcomes are sav
 - Never rank pipelines on a single aggregate; critical error counts are shown next to every
   accuracy figure. Cost/quality shown as separate panels (no dual axes).
 - Negative results (e.g. "LLM adds nothing over rules on native PDFs") are first-class findings.
-- OCR families (B-OCR, C): every row error is attributed to the OCR step or to the structuring step, using the
-  very OCR artefact the job read (`scoring/attribution.py`, defined before the freeze): `ocr` if a printed
-  string the output got wrong is absent from the row's OCR line (or the name is misread), `structuring` if the
-  OCR line had it right or the row/field was invented, `unattributed` if the row cannot be located. Reported
-  as row counts next to the critical errors. An analyte name with a reading error is an error
-  (`analyte_wrong`), never a correct row (owner decision, 2026-11-30).
+- Q1 (origin of errors) by paired comparison on the same contents and rendition-compatible inputs:
+  B-textlayer (pdf) vs B-OCR (png) with the same model estimates the cost of reading with OCR instead of a
+  digital text layer; B-OCR vs C on the same rendition reads the byte-identical OCR artefact, so their
+  difference is due to the structuring step only. The two arms of each pair are shown side by side
+  (`record_correct` with its headline interval, critical error counts); no interval for the paired difference
+  is computed in this batch, so only large differences are interpreted. B-textlayer (pdf) vs B-OCR (png) is the
+  one declared cross-rendition comparison: the png is the rendering of that pdf, so content and layout coincide.
+- Row-level OCR/structuring attribution (`scoring/attribution.py`, scorer 1.0) is an **exploratory diagnostic**:
+  it is computed and stored in the scores but is not shown in official reports, because it assigns one cause
+  per row (mixed causes are lost), locates rows by analyte-name prefix and treats every invented row as a
+  structuring error even when the OCR text already contained it. A field-level redesign (mixed causes, rows
+  located by layout annotations, OCR-originated inventions) may be developed on dev data and reported later,
+  labelled post hoc. An analyte name with a reading error is an error (`analyte_wrong`), never a correct row
+  (owner decision, 2026-11-30).
 
 ## 7. Validity safeguards
 GT generated before rendering; systems read only `docs/`; raw outputs stored before scoring;
@@ -165,8 +194,15 @@ Failure policy (holdout): a job that fails is a result and stays in every denomi
 document (no OCR artefact), every OCR family records that job as failed, so they keep the same job set. If
 only the first B-OCR arm's model fails on a document (timeout, invalid JSON), that is that model's result: the
 OCR artefact is valid and the other arms still process it. A run is never repeated to replace a worse one:
-holdout runs write only to `experiments/EXP-001/runs/official/`, a configuration with an official run under
-the current freeze is refused, and a repeat needs a new freeze tag and is reported.
+holdout runs write only to `experiments/EXP-001/runs/official/`; before any model is loaded the runner
+creates, with exclusive file creation, a reservation for (freeze commit, configuration) in
+`runs/official/_reservations/`, so a second attempt (also a concurrent one) is refused; the reservation records
+the run id and ends as `completed` or `aborted` and is never deleted. A repeat needs a new freeze tag and is
+reported. `omai report --publication` requires a completed reservation for every official run it shows and lists
+every official attempt under the freeze, including aborted ones and configurations not in that publication. It
+also refuses official results while a configuration of `configs/official-plan.json` has no completed or aborted
+attempt (an arm cannot be dropped by never starting it), and official scores whose scorer code or output schema
+differs from the digests frozen in the run's `run.json` (`freeze.scoring`).
 
 Other declared limits: preprocessing time of runs that reuse OCR artefacts is the stored OCR engine time plus
 their own artefact loading, while the run that creates them also times integrity bookkeeping (hashing, saving);
@@ -179,7 +215,7 @@ small n; mild synthetic scans (rotation and noise only: no folds, bleed-through 
 reference intervals of one example laboratory, not stratified by sex or age; single machine;
 device-level VRAM.
 
-Inconsistency detection is measured under targeted prompting: prompt v0.3 lists the kinds of internal
+Inconsistency detection is measured under targeted prompting: prompt v1 lists the kinds of internal
 contradiction to report (flag vs value and range, implausible or tenfold values, unit vs value, values
 that should agree), which are the kinds injected by the generator. Results show whether a model finds
 these contradictions when told what to look for; they do not measure unprompted clinical scrutiny,
@@ -187,9 +223,8 @@ and the explanations are not judged automatically.
 
 ## 8. Feasibility status (not official)
 Pipeline A smoke on 4 dev pages: both models load in 6 GB, honour the schema and return zero rows on a
-blank page. The first numbers (`reports/2026-11-25_feasibility-smoke-A/`) were measured on the internal
-labsynth v0.1 pilot and are superseded by `reports/2026-11-25_feasibility-smoke-A-v0.2/` (labsynth v0.2).
-Later development checks of all families are in the lab notebook; none of these is a benchmark result.
+blank page. These smokes and the later development checks of all families are summarised in the lab notebook;
+their run directories and reports are not published, and none of them is a benchmark result.
 
 ## 9. Open questions
 - Q-open-1: Docling version pin and whether its default OCR on Windows needs torch CUDA or runs

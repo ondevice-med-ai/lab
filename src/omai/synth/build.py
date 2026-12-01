@@ -23,7 +23,7 @@ from .raster import degrade_scan, rasterize_pdf
 from .render import render_pdf
 
 GENERATED_DIRS = ("content", "gt", "annotations", "docs", "qa")
-GENERATOR_ID = "labsynth-0.2"     # code version; configs built by other generator versions are refused
+GENERATOR_ID = "labsynth-1"     # code version; configs built by other generator versions are refused
 
 
 def seed_for(master_seed: int, *parts: str) -> int:
@@ -64,9 +64,8 @@ def _coherence_gate(c) -> dict:
 
 def build_dataset(config_path: Path, out_dir: Path | None = None) -> dict:
     cfg = json.loads(config_path.read_text(encoding="utf-8"))
-    if cfg.get("generator", "labsynth-0.1") != GENERATOR_ID:
-        raise SystemExit(f"{config_path} targets generator {cfg.get('generator', 'labsynth-0.1')}; this code is "
-                         f"{GENERATOR_ID}. Rebuild old versions from their git tag (e.g. labsynth-v0.1).")
+    if cfg.get("generator") != GENERATOR_ID:
+        raise SystemExit(f"{config_path} targets generator {cfg.get('generator')}; this code is {GENERATOR_ID}.")
     out = out_dir or config_path.parent
     for d in GENERATED_DIRS:
         if (out / d).exists():

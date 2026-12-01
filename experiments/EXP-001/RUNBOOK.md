@@ -14,7 +14,7 @@ Approximate times are for the reference laptop (RTX 4050 6 GB).
 ```
 uv sync --frozen --extra ocr
 uv run pytest
-uv run omai synth-verify --config datasets/labsynth/v0.2/config.json
+uv run omai synth-verify --config datasets/labsynth/v1/config.json
 uv run omai env
 ```
 Expected: all tests pass; `verify: 0 strict mismatches`.
@@ -55,7 +55,8 @@ to include B-OCR and C on one shared artefact set; use `--models qwen3.5-4b gemm
 | C, deterministic | `uv run --extra ocr omai run --config experiments/EXP-001/configs/runs/C-ocr-rules.json --split dev --ocr-artifacts <completed-B-OCR-run>` | 64 | reuses exact B-OCR artefacts; no LLM |
 
 Each run writes `experiments/EXP-001/runs/dev/<run_id>/` (run.json, jobs.json ledger, predictions, server
-log, blank control) and scores itself (`scores/`). Useful options: `--docs C001-L1,X001-L2`,
+log, blank control) and scores itself (`scores/`). Development runs are local working data and are not
+committed, except the complete dev runs made under the freeze, which feed the dev appendix of the report. Useful options: `--docs C001-L1,X001-L2`,
 `--renditions png`, `--limit N`, `--repeats N` (warm repetitions in the same server session).
 
 Latency study (4 dev documents, 3 warm repeats each):
@@ -92,18 +93,24 @@ blank-control digest is identical before reporting results.
 The runner refuses the holdout split without `--allow-holdout`, with modified tracked files, without an
 annotated `exp001-freeze-*` tag on HEAD (`git tag -a`), or when a config, prompt, model/runtime config or
 dataset manifest is outside the repository or not tracked. New run directories (untracked) do not block the
-next run, so the commands above run in sequence without committing in between. A configuration that already
-has an official run under the same freeze is refused. Outputs go to `experiments/EXP-001/runs/official/`;
-commit them after the last run. `omai report --publication` refuses official runs from different freezes or
-two official runs of one configuration.
+next run, so the commands above run in sequence without committing in between. Each holdout run first
+reserves its configuration under the freeze (`runs/official/_reservations/`, exclusive creation): a
+configuration that already has an official attempt under the same freeze, finished or aborted, is refused.
+Outputs go to `experiments/EXP-001/runs/official/`; commit them, reservations included, after the last run.
+`omai report --publication` refuses official runs from different freezes, runs without a completed
+reservation, and lists every official attempt under the freeze in the report.
 
 ## 7. Reports (md + png + html + csv + json, one source)
 ```
-uv run omai report experiments/EXP-001/runs/official/<run_a> experiments/EXP-001/runs/official/<run_b> --out experiments/EXP-001/reports/<YYYY-MM-DD>_<name> --title "EXP-001 ..." --caveat "..." --publication --dataset datasets/labsynth/v0.2
+uv run omai report experiments/EXP-001/runs/official/<run_a> experiments/EXP-001/runs/official/<run_b> --out experiments/EXP-001/reports/<YYYY-MM-DD>_<name> --title "EXP-001 ..." --caveat "..." --publication --dataset datasets/labsynth/v1
 ```
 `--out` must be a new directory. `--publication` is a machine provenance gate, not permission to publish;
-human review is still mandatory. Re-scoring a run after a scorer change:
-`uv run omai score <run_dir> --dataset datasets/labsynth/v0.2`.
+human review is still mandatory. It refuses official results until every configuration of
+`experiments/EXP-001/configs/official-plan.json` has a completed or aborted official attempt under the freeze, and
+official scores produced by a scorer or schema other than the ones frozen with the run (`run.json` >
+`freeze.scoring`). Re-scoring a development run after a scorer change:
+`uv run omai score <run_dir> --dataset datasets/labsynth/v1`. Official runs are not re-scored in place: a scorer
+change after the holdout run is an amendment, reported separately next to the frozen-scorer results.
 
 ## Where to look in a run
 - `run.json`: configs (+ sha256), server args, prompt hash, dataset manifest hash, environment, git

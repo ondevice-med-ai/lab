@@ -11,8 +11,8 @@ import pytest
 
 from omai.report import build_report, load_run
 
-OLD_RUN = Path("experiments/EXP-001/runs/feasibility/20261125T144406Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_848e7d")
-DEV_RUN = next(Path("experiments/EXP-001/runs/dev").glob("*_A-qwen3.5-4b_dev_*"))
+OLD_RUN = Path("tests/fixtures/runs/20261125T144406Z_smoke-A_qwen3.5-4b-ud-q4_k_xl_848e7d")   # legacy scores
+DEV_RUN = next(Path("tests/fixtures/runs").glob("*_A-qwen3.5-4b_dev_*"))   # real pipeline-A dev run
 
 
 def _fake_run(tmp: Path, name: str, rendition_ok: dict[str, bool], split: str = "dev",
@@ -89,7 +89,7 @@ def test_refuses_existing_dir_and_too_many_configurations(tmp_path):
         build_report(runs, tmp_path / "out9", "t", "c", allow_legacy=True)
 
 
-def _scored_copy(tmp_path: Path, dataset: Path = Path("datasets/labsynth/v0.2")) -> Path:
+def _scored_copy(tmp_path: Path, dataset: Path = Path("datasets/labsynth/v1")) -> Path:
     from omai.scoring.cli import score_run
     run = tmp_path / "run"
     shutil.copytree(DEV_RUN, run)
@@ -111,7 +111,7 @@ def test_report_refuses_any_break_in_the_provenance_chain(tmp_path, tamper):
 
 def test_report_refuses_scores_whose_ground_truth_was_modified(tmp_path):
     ds = tmp_path / "dataset"
-    shutil.copytree("datasets/labsynth/v0.2", ds, ignore=shutil.ignore_patterns("docs"))
+    shutil.copytree("datasets/labsynth/v1", ds, ignore=shutil.ignore_patterns("docs"))
     run = _scored_copy(tmp_path, ds)
     used = json.loads((run / "jobs.json").read_text(encoding="utf-8"))["jobs"][0]["doc_id"]
     gt = ds / "gt" / f"{used}.json"                     # a ground-truth file actually read by the scorer
@@ -125,17 +125,17 @@ def test_scorer_refuses_unversioned_mismatched_or_modified_datasets(tmp_path):
     run = tmp_path / "run"
     shutil.copytree(DEV_RUN, run)
     no_manifest = tmp_path / "no_manifest"
-    shutil.copytree("datasets/labsynth/v0.2/gt", no_manifest / "gt")
+    shutil.copytree("datasets/labsynth/v1/gt", no_manifest / "gt")
     with pytest.raises(SystemExit, match="no manifest.json"):
         score_run(run, no_manifest)
     other = tmp_path / "other"
-    shutil.copytree("datasets/labsynth/v0.2", other, ignore=shutil.ignore_patterns("docs"))
+    shutil.copytree("datasets/labsynth/v1", other, ignore=shutil.ignore_patterns("docs"))
     (other / "manifest.json").write_text((other / "manifest.json").read_text(encoding="utf-8") + " ",
                                          encoding="utf-8")
     with pytest.raises(SystemExit, match="differs from the one recorded by the run"):
         score_run(run, other)
     modified = tmp_path / "modified"
-    shutil.copytree("datasets/labsynth/v0.2", modified, ignore=shutil.ignore_patterns("docs"))
+    shutil.copytree("datasets/labsynth/v1", modified, ignore=shutil.ignore_patterns("docs"))
     run_meta = run / "run.json"
     gt_name = next(iter(__import__("json").loads((run / "jobs.json").read_text())["jobs"]))["doc_id"]
     gt = modified / "gt" / f"{gt_name}.json"
@@ -257,6 +257,8 @@ def test_report_marks_unattempted_c_fields_and_counts_cost_exclusions(tmp_path):
     assert anomalies["faithful_and_row_flagged"] is None and anomalies["corrected_silently"] == 0
     assert anomalies["items_row"] is None and anomalies["false_alarms_coherent"] is None
     assert tables["details"][0]["comment_ok_pct"] is None
+    assert tables["details"][0]["docs_full_fidelity"] is None
+    assert not any(k.startswith("errors_from_") for row in tables["headline"] for k in row)
     assert tables["cost"][0]["jobs_not_ok"] == 1 and tables["cost"][0]["requests_truncated"] == 2
     assert "n/a = not attempted by design (C extracts result rows only)." in (tmp_path / "out" / "report.md").read_text(
         encoding="utf-8"
@@ -281,16 +283,94 @@ def test_anomaly_table_is_strict_and_report_has_a_manifest(tmp_path):
     assert m["report_code"]["file"] == "report.py" and "results.json" in m["outputs"]
 
 
-def test_publication_accepts_one_official_run_per_configuration_and_freeze():
+FROZEN = {"scorer_version": "1.0.0", "scorer_code_sha256": "s1", "output_schema": "x", "schema_sha256": "h1"}
+
+
+def _official(tmp_path, cid, commit, *, status="completed", run_id=None, reserve=True, plan=("A-x", "B-x"),
+              scored_with="s1"):
+    """A fake official run: reservation, frozen scorer and plan in run.json, score manifest of the scorer used."""
+    run_id = run_id or f"20260101T000000Z_{cid}_holdout_aaaaaa"
+    if reserve:
+        res_dir = tmp_path / "_reservations"
+        res_dir.mkdir(exist_ok=True)
+        (res_dir / f"{commit}__{cid}.json").write_text(json.dumps(
+            {"config_id": cid, "freeze_commit": commit, "run_id": run_id, "status": status}), encoding="utf-8")
+    (tmp_path / run_id / "scores").mkdir(parents=True, exist_ok=True)
+    (tmp_path / run_id / "scores" / "manifest.json").write_text(json.dumps(
+        {"scorer_code_sha256": scored_with, "schema_sha256": "h1"}), encoding="utf-8")
+    freeze = {"commit": commit, "scoring": FROZEN,
+              "official_plan": {"path": "plan.json", "sha256": "p-" + "-".join(plan), "config_ids": list(plan)}}
+    return {"dir": tmp_path / run_id,
+            "run": {"official": True, "run_id": run_id, "run_config": {"id": cid}, "freeze": freeze}}
+
+
+def test_publication_accepts_one_official_run_per_configuration_and_freeze(tmp_path):
     from omai.report import _check_official_runs
 
-    def r(cid, commit):
-        return {"run": {"official": True, "run_config": {"id": cid}, "freeze": {"commit": commit}}}
-    _check_official_runs([r("A-x", "c1"), r("B-x", "c1")])
+    attempts = _check_official_runs([_official(tmp_path, "A-x", "c1"), _official(tmp_path, "B-x", "c1")])
+    assert {(a["config_id"], a["included_in_report"]) for a in attempts} == {("A-x", True), ("B-x", True)}
     with pytest.raises(SystemExit, match="different or missing freeze"):
-        _check_official_runs([r("A-x", "c1"), r("B-x", "c2")])
+        _check_official_runs([_official(tmp_path, "A-x", "c1"), _official(tmp_path, "B-x", "c2")])
+    one = _official(tmp_path, "A-x", "c1")
     with pytest.raises(SystemExit, match="more than one official run"):
-        _check_official_runs([r("A-x", "c1"), r("A-x", "c1")])
+        _check_official_runs([one, one])
+    assert _check_official_runs([{"dir": tmp_path / "d", "run": {"official": False}}]) == []
+
+
+def test_publication_refuses_missing_mismatched_or_unfinished_reservations(tmp_path):
+    from omai.report import _check_official_runs
+
+    with pytest.raises(SystemExit, match="^--publication: no reservation"):
+        _check_official_runs([_official(tmp_path, "A-x", "c1", reserve=False)])
+    mismatched = _official(tmp_path, "B-x", "c1")
+    mismatched["run"]["run_id"] = "another-run"
+    with pytest.raises(SystemExit, match="^--publication: reservation .* belongs to run"):
+        _check_official_runs([mismatched])
+    with pytest.raises(SystemExit, match="^--publication: reservation .* status 'aborted'"):
+        _check_official_runs([_official(tmp_path, "C-x", "c1", status="aborted")])
+
+
+def test_publication_discloses_reservations_of_configurations_not_in_the_report(tmp_path):
+    from omai.report import _check_official_runs
+
+    included = _official(tmp_path, "A-x", "c1")
+    _official(tmp_path, "B-x", "c1", status="aborted")
+    _official(tmp_path, "A-x", "c0")                              # another freeze: not listed
+    attempts = _check_official_runs([included])
+    by_id = {a["config_id"]: a for a in attempts}
+    assert set(by_id) == {"A-x", "B-x"}
+    assert by_id["B-x"]["status"] == "aborted" and by_id["B-x"]["included_in_report"] is False
+    assert by_id["A-x"]["included_in_report"] is True
+    (tmp_path / "_reservations" / "c1__D-x.json").write_text("{truncated", encoding="utf-8")
+    by_id = {a["config_id"]: a for a in _check_official_runs([included])}
+    assert by_id["D-x"]["status"] == "unreadable" and by_id["D-x"]["included_in_report"] is False
+
+
+def test_publication_requires_a_terminal_attempt_for_every_planned_configuration(tmp_path):
+    from omai.report import _check_official_runs
+
+    plan = ("A-x", "B-x", "C-x")
+    runs = [_official(tmp_path, "A-x", "c1", plan=plan), _official(tmp_path, "B-x", "c1", plan=plan)]
+    with pytest.raises(SystemExit, match=r"^--publication: planned configurations .*\['C-x'\]"):
+        _check_official_runs(runs)                                 # C-x never started: not publishable
+    _official(tmp_path, "C-x", "c1", plan=plan, status="aborted")
+    attempts = _check_official_runs(runs)                          # every arm attempted: a sub-report is fine
+    assert {a["config_id"]: a["status"] for a in attempts}["C-x"] == "aborted"
+    with pytest.raises(SystemExit, match="missing or different official plan"):
+        _check_official_runs([runs[0], _official(tmp_path, "B-x", "c1", plan=("A-x", "B-x"))])
+
+
+def test_publication_refuses_scores_from_a_scorer_other_than_the_frozen_one(tmp_path):
+    from omai.report import _check_official_runs
+
+    rescored = _official(tmp_path, "A-x", "c1", scored_with="s2")
+    _official(tmp_path, "B-x", "c1")
+    with pytest.raises(SystemExit, match="^--publication: official run .* scorer_code_sha256 other than"):
+        _check_official_runs([rescored])
+    unfrozen = _official(tmp_path, "A-x", "c1", run_id="r-unfrozen")
+    del unfrozen["run"]["freeze"]["scoring"]
+    with pytest.raises(SystemExit, match="records no frozen scorer"):
+        _check_official_runs([unfrozen])
 
 
 def test_publication_requires_identical_ocr_across_ocr_families():

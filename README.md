@@ -11,7 +11,14 @@ a health application and **not** a medical device. All data used so far is synth
 ## Current focus: EXP-001
 
 **Benchmarking local AI pipelines for clinical laboratory report extraction.**
-Four pipeline families are compared on identical synthetic documents:
+Four pipeline families read identical synthetic documents and are scored independently against the same
+ground truth:
+
+![EXP-001: four pipeline families, from lab reports (PDF, scan, image) to independent scoring](docs/assets/exp-001/pipeline-workflow.png)
+
+<sub>Overview of the design (no results). Batch 1 runs A, B and C, plus a B control that reads the native PDF
+text layer instead of OCR; D is deferred to batch 2. Illustration generated with an image model; see
+[`docs/assets/exp-001/`](docs/assets/exp-001/README.md).</sub>
 
 | Family | Path |
 |---|---|
@@ -21,10 +28,10 @@ Four pipeline families are compared on identical synthetic documents:
 | D - Hybrid | rules first, selective LLM calls only where rules fail validation |
 
 Protocol: [`experiments/EXP-001/PROTOCOL.md`](experiments/EXP-001/PROTOCOL.md) - Runbook: [`experiments/EXP-001/RUNBOOK.md`](experiments/EXP-001/RUNBOOK.md) - Review guide: [`docs/REVIEW_GUIDE.md`](docs/REVIEW_GUIDE.md) -
-Status: labsynth v0.2 built (cited reference intervals, formula-coherent derived analytes,
-labelled anomaly subset), scorer 0.8 with injected and adversarial regression tests, runner with job ledger,
-pipelines A, B-textlayer, B-OCR and conservative C-ocr-rules runnable (batch 1 = A + B-textlayer + B-OCR + C);
-official runs not started. See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
+Status: labsynth v1 built (cited reference intervals, formula-coherent derived analytes,
+labelled anomaly subset), scorer 1.0 with injected and adversarial regression tests, runner with job ledger
+and atomic reservation of official runs, pipelines A, B-textlayer, B-OCR and conservative C-ocr-rules runnable
+(batch 1 = A + B-textlayer + B-OCR + C); protocol 1.0; official runs not started. See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
 
 ## Repository map
 
@@ -39,9 +46,9 @@ src/omai/              Python package (CLI: `uv run omai ...`)
   report.py            scores -> results.json/csv, figure.png, report.md, report.html
   schemas/             output contract (JSON Schema) shared by all pipelines
 datasets/labsynth/     versioned synthetic datasets (config, GT, documents, manifest, QA)
-experiments/EXP-001/   protocol, configs, prompts, runs (raw outputs), reports
+experiments/EXP-001/   protocol, runbook, configs (incl. the official plan), prompt; official runs and reports
 docs/                  decisions (ADRs), roadmap, environment, prior work, lab notebook
-tests/                 generator tests + scorer tests with known injected errors
+tests/                 generator tests + scorer tests with known injected errors (fixtures: test inputs only)
 ```
 
 ## Reproduce
@@ -52,9 +59,9 @@ Model runtimes are only needed for inference (see `experiments/EXP-001/configs/`
 ```bash
 uv sync --frozen                          # core dependencies, exactly as locked
 uv run pytest                             # generator + scorer validation
-uv run omai synth-verify --config datasets/labsynth/v0.2/config.json   # dataset rebuilds bit-identically
-uv run omai score <run_dir> --dataset datasets/labsynth/v0.2           # (re)score raw predictions
-uv run omai report <run_dir>... --out <new_dir> --title "..." --publication --dataset datasets/labsynth/v0.2
+uv run omai synth-verify --config datasets/labsynth/v1/config.json   # dataset rebuilds bit-identically
+uv run omai score <run_dir> --dataset datasets/labsynth/v1           # (re)score raw predictions
+uv run omai report <run_dir>... --out <new_dir> --title "..." --publication --dataset datasets/labsynth/v1
 uv run omai env                           # environment snapshot (stored in every run)
 ```
 

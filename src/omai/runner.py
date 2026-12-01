@@ -37,6 +37,7 @@ from .envinfo import redact_home, snapshot
 from .fetch import model_path, runtime_dir, server_executable, sha256, verify_runtime
 from .runtime.llamacpp import GpuSampler, LlamaServer, ServerConfig, TreeRssSampler, image_part
 from .scoring.cli import load_schema, score_run
+from .scoring.provenance import SCORER_VERSION, schema_sha256, scorer_code_sha256
 
 OUT_BY_SPLIT = {"dev": "dev", "holdout": "official", "external": "external"}
 TEXT_PROMPT_SWAP = ("Extract the test results printed on the attached laboratory report.",
@@ -44,6 +45,7 @@ TEXT_PROMPT_SWAP = ("Extract the test results printed on the attached laboratory
 
 
 REPO = Path(__file__).resolve().parents[2]        # repository that contains this code (not the cwd)
+OFFICIAL_PLAN = "experiments/EXP-001/configs/official-plan.json"   # pre-registered official configurations
 
 
 def _git(*args: str) -> str | None:
@@ -75,6 +77,24 @@ def _freeze_check(defining_files: list[Path]) -> dict:
             "tag_objects": {t: _git("rev-parse", t) for t in annotated}}
 
 
+def _official_plan(plan_path: Path, config_id: str) -> dict:
+    """The pre-registered set of official configurations; a configuration outside it cannot run on holdout."""
+    try:
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        ids = [c["id"] for c in plan["configurations"]]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit(f"official plan {OFFICIAL_PLAN} is missing or malformed: {exc!r}") from None
+    if config_id not in ids:
+        raise SystemExit(f"{config_id} is not in the official plan {OFFICIAL_PLAN}: {ids}")
+    return {"path": OFFICIAL_PLAN, "sha256": sha256(plan_path), "config_ids": ids}
+
+
+def _frozen_scoring(output_schema: str) -> dict:
+    """Digests of the scorer and output schema at the freeze; publication requires official scores to match."""
+    return {"scorer_version": SCORER_VERSION, "scorer_code_sha256": scorer_code_sha256(),
+            "output_schema": output_schema, "schema_sha256": schema_sha256(output_schema)}
+
+
 class _BlankUnavailable(Exception):
     """The OCR source run has no blank-page artefact (recorded as a failed control, not a failed run)."""
 
@@ -90,6 +110,42 @@ def _refuse_second_official_run(out_root: Path, config_id: str, commit: str | No
         if meta.get("official") and same_config and (meta.get("freeze") or {}).get("commit") == commit:
             raise SystemExit(f"{config_id} already has an official run under this freeze ({meta_file.parent.name}); "
                              "a repeat requires a new freeze tag and must be reported")
+
+
+def _reserve_official_run(out_root: Path, config_id: str, commit: str) -> Path:
+    """Atomically claim the single official run of a configuration under a freeze (exclusive file creation)."""
+    if not config_id or "/" in config_id or "\\" in config_id or ".." in config_id or Path(config_id).name != config_id:
+        raise SystemExit(f"invalid configuration id for an official run: {config_id!r}")
+    path = out_root / "_reservations" / f"{commit}__{config_id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(path, "x", encoding="utf-8", newline="\n") as fh:
+            json.dump({"config_id": config_id, "freeze_commit": commit,
+                       "reserved_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+                       "run_id": None, "status": "reserved"}, fh, indent=2)
+            fh.write("\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+    except FileExistsError:
+        raise SystemExit(f"{config_id} already has an official run under this freeze ({path.name}); "
+                         "a repeat requires a new freeze tag and must be reported") from None
+    return path
+
+
+def _update_reservation(path: Path | None, **fields) -> None:
+    """Record run progress in the reservation file (no-op for development runs)."""
+    if path is None:
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data.update(fields)
+    _write(path, data)
+
+
+def _abort_reservation(path: Path | None) -> None:
+    try:
+        _update_reservation(path, status="aborted")
+    except (OSError, ValueError):
+        pass
 
 
 def _write(path: Path, obj: dict) -> None:
@@ -460,9 +516,12 @@ def _run_rules_pipeline(config_path: Path, cfg: dict, dataset: Path, manifest: d
     if cfg.get("parser_version") != PARSER_VERSION:
         raise SystemExit(f"run config parser_version {cfg.get('parser_version')!r} != code {PARSER_VERSION!r}")
 
+    # Official runs reserve their configuration after the pre-checks and before any output is produced.
+    reservation = _reserve_official_run(out_root, cfg["id"], freeze["commit"]) if freeze else None
     run_id = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}_{cfg['id']}_{split}_{uuid.uuid4().hex[:6]}"
     run_dir = out_root / run_id
     (run_dir / "predictions").mkdir(parents=True)
+    _update_reservation(reservation, run_id=run_id, status="started")
     _write(run_dir / "jobs.json", {"jobs": [{"doc_id": d, "rendition": r} for d, r in jobs],
                                     "repeats": repeats})
     meta = {
@@ -596,6 +655,7 @@ def _run_rules_pipeline(config_path: Path, cfg: dict, dataset: Path, manifest: d
                 _write(run_dir / "predictions" / f"{doc_id}__{rendition}.json",
                        {"doc_id": doc_id, "rendition": rendition, "status": "not_run", "error": repr(exc),
                         "raw_output": None, "output": None})
+        _abort_reservation(reservation)
         raise
     finally:
         sampler.stop()
@@ -609,7 +669,9 @@ def _run_rules_pipeline(config_path: Path, cfg: dict, dataset: Path, manifest: d
             measurements["scoring_failure"] = repr(scoring_error)
             _write(run_dir / "run.json", meta)
             if "failure" not in measurements:
+                _abort_reservation(reservation)
                 raise
+    _update_reservation(reservation, status="completed")
     aggregate = json.loads((run_dir / "scores" / "aggregate.json").read_text(encoding="utf-8"))
     overall = aggregate["strict_end_to_end"]["overall"]
     print(json.dumps({key: overall[key] for key in (
@@ -634,15 +696,18 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         if docs or limit or renditions or repeats != 1:
             raise SystemExit("holdout runs are complete runs only: --docs, --limit, --renditions and --repeats "
                              "are not allowed (see PROTOCOL section 5)")
-        defining = [config_path, dataset / "manifest.json"]
+        plan_path = REPO / OFFICIAL_PLAN
+        defining = [config_path, dataset / "manifest.json", plan_path]
         if cfg["pipeline"] != "C-ocr-rules":
             defining += [Path(cfg["prompt"]), Path(cfg["model_config"]), Path(runtime_config or cfg["runtime_config"])]
         freeze = _freeze_check(defining)
+        freeze["official_plan"] = _official_plan(plan_path, cfg["id"])
+        freeze["scoring"] = _frozen_scoring(cfg["output_schema"])
         official_root = REPO / "experiments" / "EXP-001" / "runs" / "official"
         if out_root.resolve() != official_root.resolve():
             raise SystemExit(f"holdout runs write only to {official_root.relative_to(REPO).as_posix()} "
                              "(one place, so that every attempt is visible)")
-        _refuse_second_official_run(out_root, cfg["id"], freeze["commit"])
+        _refuse_second_official_run(out_root, cfg["id"], freeze["commit"])        # fail fast; the lock is below
     selected = [d for d in manifest["documents"] if d["split"] == split and (not docs or d["doc_id"] in docs)]
     if docs and len(selected) != len(set(docs)):
         raise SystemExit(f"some requested documents are not in split {split}")
@@ -689,9 +754,12 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
         if TEXT_PROMPT_SWAP[0] not in prompt:
             raise SystemExit("text pipeline prompt is missing the expected image-input instruction")
         prompt = prompt.replace(*TEXT_PROMPT_SWAP)
+    # Official runs reserve their configuration after the pre-checks and before the server starts.
+    reservation = _reserve_official_run(out_root, cfg["id"], freeze["commit"]) if freeze else None
     run_id = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}_{cfg['id']}_{split}_{uuid.uuid4().hex[:6]}"
     run_dir = out_root / run_id
     (run_dir / "predictions").mkdir(parents=True)
+    _update_reservation(reservation, run_id=run_id, status="started")
     _write(run_dir / "jobs.json", {"jobs": [{"doc_id": d, "rendition": r} for d, r in jobs], "repeats": repeats})
     scfg = ServerConfig(executable=exe, model=weights, mmproj=mmproj, ctx_size=mcfg["server"]["ctx_size"],
                         gpu_layers=mcfg["server"]["gpu_layers"], extra_args=list(mcfg["server"]["extra_args"]))
@@ -894,6 +962,7 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
                 _write(run_dir / "predictions" / f"{doc_id}__{rendition}.json",
                        {"doc_id": doc_id, "rendition": rendition, "status": "not_run", "error": repr(e),
                         "raw_output": None, "output": None})
+        _abort_reservation(reservation)
         raise
     finally:
         pipeline_rss.stop()
@@ -917,7 +986,9 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
             measurements["scoring_failure"] = repr(scoring_error)
             _write(run_dir / "run.json", meta)
             if "failure" not in measurements:
+                _abort_reservation(reservation)
                 raise
+    _update_reservation(reservation, status="completed")
     agg = json.loads((run_dir / "scores" / "aggregate.json").read_text(encoding="utf-8"))["strict_end_to_end"]
     o = agg["overall"]
     print(json.dumps({k: o[k] for k in ("n_documents", "n_status_ok", "n_schema_valid", "n_gt_records",
@@ -930,7 +1001,7 @@ def run(config_path: Path, dataset: Path, split: str, out_root: Path, docs: list
 def register(sub) -> None:
     p = sub.add_parser("run", help="run a pipeline configuration on a dataset split (then score it)")
     p.add_argument("--config", required=True, help="experiments/EXP-001/configs/runs/<id>.json")
-    p.add_argument("--dataset", default="datasets/labsynth/v0.2")
+    p.add_argument("--dataset", default="datasets/labsynth/v1")
     p.add_argument("--split", default="dev", choices=["dev", "holdout", "external"])
     p.add_argument("--out", default=None,
                    help="parent directory (default experiments/EXP-001/runs/{dev,official,external})")

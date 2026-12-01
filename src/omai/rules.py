@@ -11,7 +11,7 @@ import re
 
 from .ocr import text_lines
 
-PARSER_VERSION = "ocr-rules-0.3"   # 0.3: decorated footers and ">>" comment lines (0.2: skew-corrected lines)
+PARSER_VERSION = "ocr-rules-1"
 
 _HEADER_NAMES = {
     "analyte": ("test", "analyte"),
@@ -74,7 +74,7 @@ def _looks_like_value(value: str) -> bool:
 
 
 def parse_artifact(artifact: dict) -> dict:
-    """Return extraction-0.2 output using layout rules only.
+    """Return extraction-1 output using layout rules only.
 
     A row is emitted only after a page-local table header has established at
     least analyte and result columns and both cells are non-empty.  This strict

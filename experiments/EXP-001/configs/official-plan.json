@@ -1,0 +1,14 @@
+{
+  "experiment": "EXP-001",
+  "batch": 1,
+  "description": "Configurations that make up the official batch. Every one of them must have a terminal official attempt (completed or aborted) under the freeze before any official result is published (PROTOCOL section 7).",
+  "configurations": [
+    {"id": "A-gemma4-e2b", "config": "experiments/EXP-001/configs/runs/A-gemma4-e2b.json"},
+    {"id": "A-qwen3.5-4b", "config": "experiments/EXP-001/configs/runs/A-qwen3.5-4b.json"},
+    {"id": "B-textlayer-gemma4-e2b", "config": "experiments/EXP-001/configs/runs/B-textlayer-gemma4-e2b.json"},
+    {"id": "B-textlayer-qwen3.5-4b", "config": "experiments/EXP-001/configs/runs/B-textlayer-qwen3.5-4b.json"},
+    {"id": "B-ocr-gemma4-e2b", "config": "experiments/EXP-001/configs/runs/B-ocr-gemma4-e2b.json"},
+    {"id": "B-ocr-qwen3.5-4b", "config": "experiments/EXP-001/configs/runs/B-ocr-qwen3.5-4b.json"},
+    {"id": "C-ocr-rules", "config": "experiments/EXP-001/configs/runs/C-ocr-rules.json"}
+  ]
+}

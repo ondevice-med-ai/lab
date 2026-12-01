@@ -1,4 +1,4 @@
-"""Deterministic synthetic lab-report content and ground truth (labsynth v0.2).
+"""Deterministic synthetic lab-report content and ground truth (labsynth v1).
 
 Pipeline (all before rendering):
 1. ``generate_content``: primary analytes are drawn independently (normal or abnormal);
@@ -26,7 +26,7 @@ from .catalog import BY_KEY, DOC_NOTES, PANELS, RANGE_SOURCES, ROW_COMMENTS, Ana
 from .coherence import PLAUSIBLE
 from .layouts import LAYOUTS, unit_display
 
-GT_SCHEMA_VERSION = "omai.labsynth.gt/0.2"
+GT_SCHEMA_VERSION = "omai.labsynth.gt/1"
 
 FIRST_NAMES = (
     "Avery", "Jordan", "Morgan", "Riley", "Casey", "Quinn", "Rowan", "Elliot", "Harper",
