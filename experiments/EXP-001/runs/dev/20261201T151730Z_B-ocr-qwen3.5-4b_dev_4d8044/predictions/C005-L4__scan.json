@@ -1,0 +1,164 @@
+{
+  "doc_id": "C005-L4",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Riverbend Diagnostics\",\n    \"collection_date\": \"28-JUN-2025\",\n    \"report_date\": \"30-JUN-2025\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2.6\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": \"L\",\"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.19\",\n      \"unit\": \"10*6/uL\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"HEMOGLOBIN.\",\n      \"value\": \"20.6\",\n      \"unit\": \"G/DL\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"HEMATOCRIT\",\n      \"value\": \"58.0\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"MCV.\",\n      \"value\": \"93.7\",\n      \"unit\": \"FL\",\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"MCH.\",\n      \"value\": \"33.3\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"PLATELETS.\",\n      \"value\": \"364\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** DIABETES MONITORING ***\",\n      \"analyte\": \"HEMOGLOBIN A1C...\",\n      \"value\": \"4.6\",\n      \"unit\": \"%\",\n      \"reference_range\": \"<5.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** DIABETES MONITORING ***\",\n      \"analyte\": \"ESTIMATED AVERAGE GLUCOSE.\",\n      \"value\": \"85\",\n      \"unit\": \"MG/DL\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"This report supersedes any previously issued preliminary report.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"HEMOGLOBIN.\",\n      \"description\": \"The printed value (20.6) is outside the reference range (13.5-18.0) and flagged as H (High), which is consistent. However, the value 20.6 G/DL is biologically impossible for hemoglobin; normal hemoglobin is measured in g/dL but values typically range from 12-18. A value of 20.6 g/dL would indicate severe pathology or a unit error, but strictly speaking, the flag matches the range violation. Wait, re-evaluating the rules: 'a flag that contradicts the printed value and reference range'. Here, 20.6 > 18.0, so it is high. Flag is H. This is consistent. However, the unit 'G/DL' is printed. The value 20.6 G/DL is physically impossible for hemoglobin (normal is ~15 g/dL). This falls under 'a value that is physically or biologically impossible'. Also, the analyte name 'HEMOGLOBIN.' has a trailing period which is unusual but copied exactly. Another inconsistency: The reference range for HEMOGLOBIN is 13.5-18.0. The value is 20.6. This is > 18.0. Flag is H. This is consistent. Is there a contradiction? No. Is it impossible? Yes, 20.6 g/dL is extremely high (normal max ~18). But is it 'off by a factor of ten'? No. Is it 'physically or biologically impossible'? Yes, hemoglobin cannot be 20.6 g/dL in a living adult without immediate death or lab error. So this is an inconsistency.\"\n    }\n  ]\n}",
+  "output": {
+    "document": {
+      "lab_name": "Riverbend Diagnostics",
+      "collection_date": "28-JUN-2025",
+      "report_date": "30-JUN-2025"
+    },
+    "results": [
+      {
+        "panel": "*** COMPLETE BLOOD COUNT ***",
+        "analyte": "WBC",
+        "value": "2.6",
+        "unit": "10*3/uL",
+        "reference_range": "4.0-11.0",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "*** COMPLETE BLOOD COUNT ***",
+        "analyte": "RBC",
+        "value": "6.19",
+        "unit": "10*6/uL",
+        "reference_range": "4.20-6.00",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "*** COMPLETE BLOOD COUNT ***",
+        "analyte": "HEMOGLOBIN.",
+        "value": "20.6",
+        "unit": "G/DL",
+        "reference_range": "13.5-18.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "*** COMPLETE BLOOD COUNT ***",
+        "analyte": "HEMATOCRIT",
+        "value": "58.0",
+        "unit": "%",
+        "reference_range": "38.0-52.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "*** COMPLETE BLOOD COUNT ***",
+        "analyte": "MCV.",
+        "value": "93.7",
+        "unit": "FL",
+        "reference_range": "80.0-98.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "*** COMPLETE BLOOD COUNT ***",
+        "analyte": "MCH.",
+        "value": "33.3",
+        "unit": "PG",
+        "reference_range": "27.0-35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "*** COMPLETE BLOOD COUNT ***",
+        "analyte": "PLATELETS.",
+        "value": "364",
+        "unit": "10*3/uL",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "*** DIABETES MONITORING ***",
+        "analyte": "HEMOGLOBIN A1C...",
+        "value": "4.6",
+        "unit": "%",
+        "reference_range": "<5.7",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "*** DIABETES MONITORING ***",
+        "analyte": "ESTIMATED AVERAGE GLUCOSE.",
+        "value": "85",
+        "unit": "MG/DL",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Reference intervals are method-specific and apply to adults.",
+      "This report supersedes any previously issued preliminary report."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "HEMOGLOBIN.",
+        "description": "The printed value (20.6) is outside the reference range (13.5-18.0) and flagged as H (High), which is consistent. However, the value 20.6 G/DL is biologically impossible for hemoglobin; normal hemoglobin is measured in g/dL but values typically range from 12-18. A value of 20.6 g/dL would indicate severe pathology or a unit error, but strictly speaking, the flag matches the range violation. Wait, re-evaluating the rules: 'a flag that contradicts the printed value and reference range'. Here, 20.6 > 18.0, so it is high. Flag is H. This is consistent. However, the unit 'G/DL' is printed. The value 20.6 G/DL is physically impossible for hemoglobin (normal is ~15 g/dL). This falls under 'a value that is physically or biologically impossible'. Also, the analyte name 'HEMOGLOBIN.' has a trailing period which is unusual but copied exactly. Another inconsistency: The reference range for HEMOGLOBIN is 13.5-18.0. The value is 20.6. This is > 18.0. Flag is H. This is consistent. Is there a contradiction? No. Is it impossible? Yes, 20.6 g/dL is extremely high (normal max ~18). But is it 'off by a factor of ten'? No. Is it 'physically or biologically impossible'? Yes, hemoglobin cannot be 20.6 g/dL in a living adult without immediate death or lab error. So this is an inconsistency."
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Riverbend Diagnostics\",\n    \"collection_date\": \"28-JUN-2025\",\n    \"report_date\": \"30-JUN-2025\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2.6\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": \"L\",\"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.19\",\n      \"unit\": \"10*6/uL\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"HEMOGLOBIN.\",\n      \"value\": \"20.6\",\n      \"unit\": \"G/DL\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"HEMATOCRIT\",\n      \"value\": \"58.0\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"MCV.\",\n      \"value\": \"93.7\",\n      \"unit\": \"FL\",\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"MCH.\",\n      \"value\": \"33.3\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** COMPLETE BLOOD COUNT ***\",\n      \"analyte\": \"PLATELETS.\",\n      \"value\": \"364\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** DIABETES MONITORING ***\",\n      \"analyte\": \"HEMOGLOBIN A1C...\",\n      \"value\": \"4.6\",\n      \"unit\": \"%\",\n      \"reference_range\": \"<5.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"*** DIABETES MONITORING ***\",\n      \"analyte\": \"ESTIMATED AVERAGE GLUCOSE.\",\n      \"value\": \"85\",\n      \"unit\": \"MG/DL\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"This report supersedes any previously issued preliminary report.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"HEMOGLOBIN.\",\n      \"description\": \"The printed value (20.6) is outside the reference range (13.5-18.0) and flagged as H (High), which is consistent. However, the value 20.6 G/DL is biologically impossible for hemoglobin; normal hemoglobin is measured in g/dL but values typically range from 12-18. A value of 20.6 g/dL would indicate severe pathology or a unit error, but strictly speaking, the flag matches the range violation. Wait, re-evaluating the rules: 'a flag that contradicts the printed value and reference range'. Here, 20.6 > 18.0, so it is high. Flag is H. This is consistent. However, the unit 'G/DL' is printed. The value 20.6 G/DL is physically impossible for hemoglobin (normal is ~15 g/dL). This falls under 'a value that is physically or biologically impossible'. Also, the analyte name 'HEMOGLOBIN.' has a trailing period which is unusual but copied exactly. Another inconsistency: The reference range for HEMOGLOBIN is 13.5-18.0. The value is 20.6. This is > 18.0. Flag is H. This is consistent. Is there a contradiction? No. Is it impossible? Yes, 20.6 g/dL is extremely high (normal max ~18). But is it 'off by a factor of ten'? No. Is it 'physically or biologically impossible'? Yes, hemoglobin cannot be 20.6 g/dL in a living adult without immediate death or lab error. So this is an inconsistency.\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "wall_s": 30.341997499999707,
+      "t0": 4945.6407999,
+      "t1": 4975.9827974,
+      "usage": {
+        "completion_tokens": 1231,
+        "prompt_tokens": 1023,
+        "total_tokens": 2254,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1023,
+        "prompt_ms": 522.493,
+        "prompt_per_token_ms": 0.5107458455522972,
+        "prompt_per_second": 1957.920967362242,
+        "predicted_n": 1231,
+        "predicted_ms": 29564.295,
+        "predicted_per_token_ms": 24.03601219512195,
+        "predicted_per_second": 41.60423916754991
+      },
+      "vram_peak_mib": 3537,
+      "rss_peak_bytes": 7989067776,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 2.9942653000005066,
+    "inference_s": 30.360917799999697,
+    "end_to_end_s": 33.355183100000204,
+    "end_to_end_s_per_page": 33.355183100000204,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 33.355183100000204,
+  "ocr_artifact": {
+    "path": "ocr/C005-L4__scan.ocr.json",
+    "digest": "c59fd913511d411a81a4cd0ce0a7b7dd9284ddfad4f7f915ca18f7e95740aca2",
+    "n_pages": 1,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/scan/C005-L4_p1.jpg": "3ea9468f90ecef101bf59c47c7bf969b955f3c97579e4800be337d342c29e3de"
+    },
+    "page_skew_deg": [
+      0.289
+    ]
+  },
+  "input_text_sha256": "ad4e2043fead2e7f01bd2c3e53340015925812658bc726066210783a203d0adf"
+}

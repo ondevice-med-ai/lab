@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": null,\n    \"collection_date\": null,\n    \"report_date\": \"05/01/2025\"\n  },\n  \"results\": [],\"notes\": [\n    \"Specimen received at ambient temperature.\",\n    \"Results should be interpreted in conjunction with clinical findings.\",\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\",\n    \"Critical values were communicated to the requesting clinician.\"\n  ],\n  \"inconsistencies\": []\n}",
+  "finish_reason": "stop",
+  "wall_s": 3.9244433000003482,
+  "t0": 7122.1821996,
+  "t1": 7126.1066429,
+  "usage": {
+    "completion_tokens": 147,
+    "prompt_tokens": 1599,
+    "total_tokens": 1746,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1599,
+    "prompt_ms": 1346.77,
+    "prompt_per_token_ms": 0.8422576610381488,
+    "prompt_per_second": 1187.2851340614952,
+    "predicted_n": 147,
+    "predicted_ms": 2291.826,
+    "predicted_per_token_ms": 15.697438356164383,
+    "predicted_per_second": 63.70466169770306
+  },
+  "vram_peak_mib": 3273,
+  "rss_peak_bytes": 3340300288,
+  "phase": "subsequent"
+}

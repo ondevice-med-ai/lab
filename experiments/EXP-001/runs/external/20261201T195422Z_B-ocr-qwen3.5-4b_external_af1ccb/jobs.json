@@ -1,0 +1,13 @@
+{
+  "jobs": [
+    {
+      "doc_id": "GW-LAB",
+      "rendition": "png"
+    },
+    {
+      "doc_id": "GW-LAB",
+      "rendition": "lowlight"
+    }
+  ],
+  "repeats": 1
+}

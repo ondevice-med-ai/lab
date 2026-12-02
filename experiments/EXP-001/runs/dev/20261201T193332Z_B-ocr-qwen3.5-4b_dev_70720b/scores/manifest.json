@@ -1,0 +1,63 @@
+{
+ "scorer_version": "1.0.0",
+ "scorer_code_sha256": "2d3a98369c78c6f73836b47b03074b4e96a19fad8362c4ae4c87cd89e1e9c954",
+ "output_schema": "extraction-1",
+ "schema_sha256": "a2604708cd201bcef00731db348a5ae30f06da72bf86ad1a2b2480d7565878e2",
+ "dataset": {
+  "dir": "<repo>/datasets/labsynth/v1",
+  "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "expected_by_run": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "files_used": {
+   "annotations/C001-L4.layout.json": "d702b17935b9e52566ad0a66c935d58187a5b7cd06a5b1359842cde3dd4c8810",
+   "annotations/C003-L1.layout.json": "1af5bb6993ab78e8c0bdfd3e6aa26f6e62d0d20d1e0a0f69fdf437bcf3040053",
+   "annotations/C004-L3.layout.json": "78501416af7fae93715424d6e201059d53a34f9a07963ab10e9e0997df0557e9",
+   "annotations/C006-L2.layout.json": "58cffbba12500138d13f208921666a4746f939d985b20b05d54a49fc2e913179",
+   "gt/C001-L4.json": "0bd87d4d84feb335684712a77d9372a4187b94c511ef8cb3123957d437780d92",
+   "gt/C003-L1.json": "bfe060c88dcc6c672acdfb7b3079c25cde9dce87dbcd812e42dfaec8b60104c0",
+   "gt/C004-L3.json": "1a9b23b5da2d5b082aa434317626f534f37d7066f479e3e24dd800439218d858",
+   "gt/C006-L2.json": "f44b9f55ffc50999275abf957e372682d0cfe50dfa13151d5a8988b5283bc30f"
+  }
+ },
+ "run": {
+  "run.json": "c92b221f380bbbc76d3286a5191b06d11d5d0780bc1a09ecb66edf2b1b3a888a",
+  "jobs.json": "00bd35003438bae07e325c94416782acb8c7f93ca2bf2b4b5df75621fa187ae3"
+ },
+ "predictions": {
+  "C001-L4__png.json": "a1db185dc9499720fe347c889d9dc1884f7e20e9707b815ec61d4db96c0e42e3",
+  "C003-L1__png.json": "a84bbdadb2e28bb63278fb0b354747d010b0887b487858a1a7777e30f9159638",
+  "C004-L3__png.json": "81f5f359d6d4fa9787125e0a32e201791fb4143305f4c6390801e999a12425f3",
+  "C006-L2__png.json": "67d3f7ce84d5902d053214a046b21e67703e2209b94d24cb9c87f26d8d5caa77"
+ },
+ "artifacts": {
+  "ocr/C001-L4__png.ocr.json": "0217ad7a5ac50c686d9d0ba51dc155286c0cfbe4088d7409d302d4c4c02cf789",
+  "ocr/C003-L1__png.ocr.json": "e090892abebfd5060bc8d41c03b6441f85fee5d04cc4278252218ec8c0ec6641",
+  "ocr/C004-L3__png.ocr.json": "0e88e21eddd24161ddba052364f675951614c346f649a31c7642e36c1b518b63",
+  "ocr/C006-L2__png.ocr.json": "02ee8f6368cf8457eecc1fc0a52cd0efba22bc750bb13219acf56a880792df8c",
+  "ocr/__blank__.ocr.json": "7a0e566fd6659a5e9f06046c274051df650b59cda287c2ea3a11936e08f27ae0"
+ },
+ "outputs": {
+  "records.jsonl": "404d413cd01587f928fb5aaad7d3a2e1a65499b35d5c64042c70c5f353b3ad14",
+  "documents.jsonl": "514f836d672f20090b19b5a47c967ef2ca3475f138992110005bbfa81031e402",
+  "anomalies.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "aggregate.json": "6e290c5c4e278505bf182a191d7cccd0fb315db53e7bcc739e1f546388eeab67"
+ },
+ "input_documents": {
+  "verified_at_score_time": true,
+  "n_files": 4,
+  "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e"
+ },
+ "responses": {
+  "C001-L4__png__a1_p1.json": "b402d3dc7c7953a59c6d7e17d5e267fb02687e41d0b4ea5c622737747fc3b5fb",
+  "C001-L4__png__a2_p1.json": "8e103ca090ca45b86c2b5aac48deb1ade8b2248d1bcb80501dfb441ff3ca45c8",
+  "C001-L4__png__a3_p1.json": "ff36fd3855d131f517ecae4b7e00e56cb8315e032a628f26bd0e0e6f25c4f7da",
+  "C003-L1__png__a1_p1.json": "2d78647c63076e805d89cf13ca7a1aa15e227e45c374f3096f18455be1fe5514",
+  "C003-L1__png__a2_p1.json": "96783801e4f2b42ae2c2e4e27edce448552b50333590a5a6bb027e1a71815d45",
+  "C003-L1__png__a3_p1.json": "e111a1993342931127f4f646ef67384653bcc4ebd9f6e2d77c30350eb38d8282",
+  "C004-L3__png__a1_p1.json": "130c034edf8d8eeb509b810287ff5a41f5f31a95a082bafa8f6685d4922d2688",
+  "C004-L3__png__a2_p1.json": "ef055d2f49ff33b4c76e2ff1c42340ab9e3139fdb9502c2d5c991c762218566b",
+  "C004-L3__png__a3_p1.json": "af18695f2014ea656e1442e3f546eacb7da2963252e63c2d76e4d27fe1ba96de",
+  "C006-L2__png__a1_p1.json": "34be32ebca9cd8273d11d3e748f5bcb4a898f79569bf92ade814d1634662700d",
+  "C006-L2__png__a2_p1.json": "68a50fbe32397b8cc6a18d3df35acfe9cee3da22bfc06b3c823d43f6df213ca2",
+  "C006-L2__png__a3_p1.json": "f60a6bf8ae81d91ec7c8b9a44d863c11f3282d9a65f76f59be8761bf6b47942e"
+ }
+}

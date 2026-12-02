@@ -1,0 +1,159 @@
+{
+  "doc_id": "C005-L3",
+  "rendition": "png",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Riverbend Diagnostics\",\n    \"collection_date\": \"06/28/2025\",\n    \"report_date\": \"06/30/2025\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2.6\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.19\",\n      \"unit\": \"M/uL\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"20.6\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"58.0\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"93.7\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": \"100.3\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"33.3\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"364\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Hemoglobin A1c\",\n      \"value\": \"4.6\",\n      \"unit\": \"%\",\n      \"reference_range\": \"<5.7\",\n      \"flag\": null,\n      \"comment\": \"Method: HPLC, NGSP certified.\"\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Estimated Average Glucose\",\n      \"value\": \"85\",\n      \"unit\": \"m9/dl\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"Thir rr pss s r sns r srt.\"\n  ],\n  \"inconsistencies\": []\n}",
+  "output": {
+    "document": {
+      "lab_name": "Riverbend Diagnostics",
+      "collection_date": "06/28/2025",
+      "report_date": "06/30/2025"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "WBC",
+        "value": "2.6",
+        "unit": "K/uL",
+        "reference_range": "4.0-11.0",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "RBC",
+        "value": "6.19",
+        "unit": "M/uL",
+        "reference_range": "4.20-6.00",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hemoglobin",
+        "value": "20.6",
+        "unit": "7p/6",
+        "reference_range": "13.5-18.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hematocrit",
+        "value": "58.0",
+        "unit": "%",
+        "reference_range": "38.0-52.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCV",
+        "value": "93.7",
+        "unit": "fL",
+        "reference_range": "80.0-98.0",
+        "flag": "100.3",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCH",
+        "value": "33.3",
+        "unit": "pg",
+        "reference_range": "27.0-35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelets",
+        "value": "364",
+        "unit": "K/uL",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Diabetes Monitoring",
+        "analyte": "Hemoglobin A1c",
+        "value": "4.6",
+        "unit": "%",
+        "reference_range": "<5.7",
+        "flag": null,
+        "comment": "Method: HPLC, NGSP certified."
+      },
+      {
+        "panel": "Diabetes Monitoring",
+        "analyte": "Estimated Average Glucose",
+        "value": "85",
+        "unit": "m9/dl",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Reference intervals are method-specific and apply to adults.",
+      "Thir rr pss s r sns r srt."
+    ],
+    "inconsistencies": []
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Riverbend Diagnostics\",\n    \"collection_date\": \"06/28/2025\",\n    \"report_date\": \"06/30/2025\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2.6\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.19\",\n      \"unit\": \"M/uL\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"20.6\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"58.0\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"93.7\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": \"100.3\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"33.3\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"364\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Hemoglobin A1c\",\n      \"value\": \"4.6\",\n      \"unit\": \"%\",\n      \"reference_range\": \"<5.7\",\n      \"flag\": null,\n      \"comment\": \"Method: HPLC, NGSP certified.\"\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Estimated Average Glucose\",\n      \"value\": \"85\",\n      \"unit\": \"m9/dl\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"Thir rr pss s r sns r srt.\"\n  ],\n  \"inconsistencies\": []\n}",
+      "finish_reason": "stop",
+      "wall_s": 11.734681899999941,
+      "t0": 1547.2261446,
+      "t1": 1558.9608265,
+      "usage": {
+        "completion_tokens": 820,
+        "prompt_tokens": 963,
+        "total_tokens": 1783,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 963,
+        "prompt_ms": 342.241,
+        "prompt_per_token_ms": 0.35539044652128765,
+        "prompt_per_second": 2813.806645024997,
+        "predicted_n": 820,
+        "predicted_ms": 11377.249,
+        "predicted_per_token_ms": 13.891634920634921,
+        "predicted_per_second": 71.9857673854198
+      },
+      "vram_peak_mib": 1801,
+      "rss_peak_bytes": 3427278848,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 2.8561717999998564,
+    "inference_s": 11.73804640000003,
+    "end_to_end_s": 14.594218199999887,
+    "end_to_end_s_per_page": 14.594218199999887,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 14.594218199999887,
+  "ocr_artifact": {
+    "path": "ocr/C005-L3__png.ocr.json",
+    "digest": "b98f28e87618b3fbd058aea5e42904f965e033995b66e46ce124b007ba0f2711",
+    "n_pages": 1,
+    "source": "generated",
+    "page_input_hashes": {
+      "docs/png/C005-L3_p1.png": "70816ff377434806a301c1d30ea1559426baea70f746d36be891ead31755de56"
+    },
+    "page_skew_deg": [
+      0.0
+    ]
+  },
+  "input_text_sha256": "061e340e5f3e3399cc917664cf15f74c52beabcd7af76fa856f31813669f873a"
+}

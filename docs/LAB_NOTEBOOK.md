@@ -2,6 +2,41 @@
 
 Chronological, newest first. Each entry: what was done, what was observed, what changed.
 
+## 2026-12-01 to 2026-12-03 - Freeze, official runs, results
+
+Done
+- Tag `exp001-freeze-1` on `bbb4f98` (clean tree). Full dev runs of the seven planned configurations, a latency and
+  determinism study (4 dev documents x 3 warm repeats, all six LLM configurations: repeats byte-identical) and the
+  GritWorks external check, all under the freeze (2026-12-01, 14:38-20:56 UTC).
+- Official holdout runs, one per configuration, 21:08-01:23 UTC: seven reservations `completed`, every run on the
+  freeze commit with the planned scorer and schema digests, end-to-end provenance verified, B-OCR Qwen and C read OCR
+  artefacts byte-identical to those of B-OCR Gemma. The holdout results were not read during the runs.
+- While the holdout ran, the communication plan (figures, identity, video) was designed on dev data only, reviewed
+  independently twice and frozen by sha256 on 2026-12-02 13:37 UTC before the first read of the holdout scores
+  (`experiments/EXP-001/communication/PLAN_FREEZE.txt`). Light CPU load from that work during the holdout runs is a
+  declared latency caveat. Post-freeze changes are listed in `communication/DEVIATIONS.md`.
+- Reports: `experiments/EXP-001/reports/2026-12-02_exp001-{holdout,dev-appendix,external-gritworks}/`; summary and
+  limitations in `experiments/EXP-001/RESULTS.md`; new workflow schema and social assets in `docs/assets/exp-001/`.
+
+Observed (holdout; details in RESULTS.md)
+- OCR + rules ~91% rows correct in ~4 s per report on CPU; LLM pipelines 77-97% in 32-59 s; intervals overlap except
+  B-text vs B-OCR with Gemma (native PDF text 96.8% vs OCR 87.3%).
+- Gemma: no report below 50% of rows correct; Qwen: 1-4 of 24 per configuration (all values empty on a whole report,
+  units appended to values, 3 jobs over the token limit). Gemma invents document fields on a blank page.
+- C's errors are almost all OCR unit misreadings, shared by B-OCR: on identical OCR text the LLM added errors.
+
+Limitations recorded (owner, 2026-12-02): the design favoured the rules - known layouts (the holdout varies contents,
+not layouts), mild synthetic scans only (rotation up to 1.5 degrees and noise), exact-copy scoring, an extra
+inconsistency task for the LLMs, small 4-bit models on one 6 GB GPU, rules refined on dev errors. Next dataset idea
+(owner): print the reports, photograph them and add the photos, to reproduce real capture conditions.
+
+Open
+- Rendering scripts of the social assets are to be added as a `graphics` module (`RENDERING_ARCHITECTURE.md`);
+  the assets were rendered from the committed report and runs.
+- Git history: published as it is, so the freeze commit recorded in every official run remains verifiable.
+  Published as `github.com/ondevice-med-ai/lab` (organisation `ondevice-med-ai`, which will also host related
+  projects); a pre-publication review of the tree and of the whole history found no blocker.
+
 ## 2026-12-01 - Final pre-freeze review: Q1 by design, atomic official reservations
 
 A final static review of commit `d92a812` confirmed most earlier fixes and raised seven findings; each was
@@ -261,8 +296,6 @@ Observed (dev, 6 single-page docs, png, prompt v0.3, `--repeats 2`)
   range); anomalies 9/10 faithful, 0 flagged, 1 dropped flag (other_error). On the blank page it returns no
   rows but invents a lab name ("Unknown") and dates.
 - Repeats produced byte-identical outputs; page traceability 100%.
-
-Issues
 
 ## 2026-11-25 (evening) - labsynth v0.2, anomaly subset, runner, external smoke adapter
 

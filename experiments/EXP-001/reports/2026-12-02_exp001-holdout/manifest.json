@@ -1,0 +1,71 @@
+{
+ "report_code": {
+  "file": "report.py",
+  "sha256": "6ef44ad1fa864ae10a529aaa0189e8a7905d286853bb2039104ca4b768caba71"
+ },
+ "scorer_version": "1.0.0",
+ "git": {
+  "commit": "bbb4f98c40bfc5188f7f95a72c2764339121f13e",
+  "dirty": false
+ },
+ "score_manifests": {
+  "20261201T225519Z_A-gemma4-e2b_holdout_89b711": "69a1ddce9e9ef595978f188fa059654ce84791848ef3b8f4e7981afa0aa8eb87",
+  "20261201T233138Z_A-qwen3.5-4b_holdout_3e9ee1": "4032edc328cb44f0c923ac9cc108da18633fbf0d223976e6bbee41ee03291ed3",
+  "20261202T003448Z_B-textlayer-gemma4-e2b_holdout_e9bba1": "51362747daffe222ccd281280ff45ce57904beea30c3693299b4a8c8a23fe60a",
+  "20261202T005212Z_B-textlayer-qwen3.5-4b_holdout_9d9db7": "312473693f329fc900cca04dc41acf97ceba2be73aae3b0ce8cfa0916eb9e533",
+  "20261201T210824Z_B-ocr-gemma4-e2b_holdout_4f651e": "9a5c77049312ce84b911622b091fd3223d9ca919a65bcf6f672f48dfd70c03f1",
+  "20261201T214659Z_B-ocr-qwen3.5-4b_holdout_8fa3da": "3f1ae549e922056d1b1ef301844fff34c4f8dd021081c2de9a0554126d4a619d",
+  "20261201T225445Z_C-ocr-rules_holdout_7eb49c": "21ccf0b790fa0623aff43bd5f0a7b02e94e7eb66234514f0e54ff8156b6ca4ce"
+ },
+ "official_attempts_under_freeze": [
+  {
+   "config_id": "A-gemma4-e2b",
+   "run_id": "20261201T225519Z_A-gemma4-e2b_holdout_89b711",
+   "status": "completed",
+   "included_in_report": true
+  },
+  {
+   "config_id": "A-qwen3.5-4b",
+   "run_id": "20261201T233138Z_A-qwen3.5-4b_holdout_3e9ee1",
+   "status": "completed",
+   "included_in_report": true
+  },
+  {
+   "config_id": "B-ocr-gemma4-e2b",
+   "run_id": "20261201T210824Z_B-ocr-gemma4-e2b_holdout_4f651e",
+   "status": "completed",
+   "included_in_report": true
+  },
+  {
+   "config_id": "B-ocr-qwen3.5-4b",
+   "run_id": "20261201T214659Z_B-ocr-qwen3.5-4b_holdout_8fa3da",
+   "status": "completed",
+   "included_in_report": true
+  },
+  {
+   "config_id": "B-textlayer-gemma4-e2b",
+   "run_id": "20261202T003448Z_B-textlayer-gemma4-e2b_holdout_e9bba1",
+   "status": "completed",
+   "included_in_report": true
+  },
+  {
+   "config_id": "B-textlayer-qwen3.5-4b",
+   "run_id": "20261202T005212Z_B-textlayer-qwen3.5-4b_holdout_9d9db7",
+   "status": "completed",
+   "included_in_report": true
+  },
+  {
+   "config_id": "C-ocr-rules",
+   "run_id": "20261201T225445Z_C-ocr-rules_holdout_7eb49c",
+   "status": "completed",
+   "included_in_report": true
+  }
+ ],
+ "outputs": {
+  "figure.png": "462ac69ccfe858544e962982aa0f2fc965a7bf5a44dc8fda78f1c5169e8b7e24",
+  "report.html": "364910ce424cb104a01864c282379034b2a1ebbb372badee2ced10355c7ffd5b",
+  "report.md": "9d4583df7debf7ffa4b9590508ba8b55fc6d785986271f61a4139b800dfa1168",
+  "results.csv": "dd5ae8d75830803a335f8cdfb6d5f06cfbe0f711bfe5b7c052f9693ddf2377fd",
+  "results.json": "f92a650988d28aba128904e4e63d2a02d517d99d85d84a50a5dab2e587f08ae4"
+ }
+}

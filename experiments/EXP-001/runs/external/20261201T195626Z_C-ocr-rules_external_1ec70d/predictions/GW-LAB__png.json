@@ -1,0 +1,272 @@
+{
+  "doc_id": "GW-LAB",
+  "rendition": "png",
+  "status": "ok",
+  "raw_output": "{\"document\":{\"lab_name\":null,\"collection_date\":null,\"report_date\":null},\"results\":[{\"panel\":null,\"analyte\":\"Absolute CD4 helper\",\"value\":\"987\",\"unit\":\"/uL\",\"reference_range\":\"359-1519\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"% CD4 positive lymphocytes\",\"value\":\"42.9\",\"unit\":\"%\",\"reference_range\":\"30.8-58.5\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Absolute CD8 suppressor\",\"value\":\"1024\",\"unit\":\"/uL\",\"reference_range\":\"109-897\",\"flag\":\"H\",\"comment\":null},{\"panel\":null,\"analyte\":\"% CD8 positive lymphocytes\",\"value\":\"44.5\",\"unit\":\"%\",\"reference_range\":\"12.0-35.5\",\"flag\":\"H\",\"comment\":null},{\"panel\":null,\"analyte\":\"CD4/CD8 ratio\",\"value\":\"0.96\",\"unit\":\"ratio\",\"reference_range\":\"0.92-3.72\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"WBC\",\"value\":\"5.4\",\"unit\":\"x10^3/uL\",\"reference_range\":\"3.4-10.8\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"RBC\",\"value\":\"4.96\",\"unit\":\"x10^6/uL\",\"reference_range\":\"3.77-5.28\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Hemoglobin\",\"value\":\"14.9\",\"unit\":\"g/dL\",\"reference_range\":\"11.1-15.9\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Hematocrit\",\"value\":\"45.8\",\"unit\":\"%\",\"reference_range\":\"34.0-46.6\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"MCV\",\"value\":\"92\",\"unit\":\"fL\",\"reference_range\":\"79-97\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"MCH\",\"value\":\"30.0\",\"unit\":\"pg\",\"reference_range\":\"26.6-33.0\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"MCHC\",\"value\":\"32.5\",\"unit\":\"g/dL\",\"reference_range\":\"31.5-35.7\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"RDW\",\"value\":\"12.7\",\"unit\":\"%\",\"reference_range\":\"11.7-15.4\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Platelets\",\"value\":\"232\",\"unit\":\"x10^3/uL\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Neutrophils\",\"value\":\"47\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Lymphocytes\",\"value\":\"42\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Monocytes\",\"value\":\"7\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Eosinophils\",\"value\":\"3\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Basophils\",\"value\":\"1\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Neutrophils (absolute)\",\"value\":\"2.5\",\"unit\":\"x10^3/uL\",\"reference_range\":\"1.4-7.0\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Lymphocytes (absolute)\",\"value\":\"2.3\",\"unit\":\"x10^3/uL\",\"reference_range\":\"0.7-3.1\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Monocytes (absolute)\",\"value\":\"0.4\",\"unit\":\"x10^3/uL\",\"reference_range\":\"0.1-0.9\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Eosinophils (absolute)\",\"value\":\"0.2\",\"unit\":\"x10^3/uL\",\"reference_range\":\"0.0-0.4\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Basophils (absolute)\",\"value\":\"0.1\",\"unit\":\"x10^3/uL\",\"reference_range\":\"0.0-0.2\",\"flag\":null,\"comment\":null}],\"notes\":[],\"inconsistencies\":[]}",
+  "output": {
+    "document": {
+      "lab_name": null,
+      "collection_date": null,
+      "report_date": null
+    },
+    "results": [
+      {
+        "panel": null,
+        "analyte": "Absolute CD4 helper",
+        "value": "987",
+        "unit": "/uL",
+        "reference_range": "359-1519",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "% CD4 positive lymphocytes",
+        "value": "42.9",
+        "unit": "%",
+        "reference_range": "30.8-58.5",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Absolute CD8 suppressor",
+        "value": "1024",
+        "unit": "/uL",
+        "reference_range": "109-897",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "% CD8 positive lymphocytes",
+        "value": "44.5",
+        "unit": "%",
+        "reference_range": "12.0-35.5",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "CD4/CD8 ratio",
+        "value": "0.96",
+        "unit": "ratio",
+        "reference_range": "0.92-3.72",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "WBC",
+        "value": "5.4",
+        "unit": "x10^3/uL",
+        "reference_range": "3.4-10.8",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "RBC",
+        "value": "4.96",
+        "unit": "x10^6/uL",
+        "reference_range": "3.77-5.28",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Hemoglobin",
+        "value": "14.9",
+        "unit": "g/dL",
+        "reference_range": "11.1-15.9",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Hematocrit",
+        "value": "45.8",
+        "unit": "%",
+        "reference_range": "34.0-46.6",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "MCV",
+        "value": "92",
+        "unit": "fL",
+        "reference_range": "79-97",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "MCH",
+        "value": "30.0",
+        "unit": "pg",
+        "reference_range": "26.6-33.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "MCHC",
+        "value": "32.5",
+        "unit": "g/dL",
+        "reference_range": "31.5-35.7",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "RDW",
+        "value": "12.7",
+        "unit": "%",
+        "reference_range": "11.7-15.4",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Platelets",
+        "value": "232",
+        "unit": "x10^3/uL",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Neutrophils",
+        "value": "47",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Lymphocytes",
+        "value": "42",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Monocytes",
+        "value": "7",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Eosinophils",
+        "value": "3",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Basophils",
+        "value": "1",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Neutrophils (absolute)",
+        "value": "2.5",
+        "unit": "x10^3/uL",
+        "reference_range": "1.4-7.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Lymphocytes (absolute)",
+        "value": "2.3",
+        "unit": "x10^3/uL",
+        "reference_range": "0.7-3.1",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Monocytes (absolute)",
+        "value": "0.4",
+        "unit": "x10^3/uL",
+        "reference_range": "0.1-0.9",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Eosinophils (absolute)",
+        "value": "0.2",
+        "unit": "x10^3/uL",
+        "reference_range": "0.0-0.4",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": null,
+        "analyte": "Basophils (absolute)",
+        "value": "0.1",
+        "unit": "x10^3/uL",
+        "reference_range": "0.0-0.2",
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [],
+    "inconsistencies": []
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "raw_output": "{\"document\":{\"lab_name\":null,\"collection_date\":null,\"report_date\":null},\"results\":[{\"panel\":null,\"analyte\":\"Absolute CD4 helper\",\"value\":\"987\",\"unit\":\"/uL\",\"reference_range\":\"359-1519\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"% CD4 positive lymphocytes\",\"value\":\"42.9\",\"unit\":\"%\",\"reference_range\":\"30.8-58.5\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Absolute CD8 suppressor\",\"value\":\"1024\",\"unit\":\"/uL\",\"reference_range\":\"109-897\",\"flag\":\"H\",\"comment\":null},{\"panel\":null,\"analyte\":\"% CD8 positive lymphocytes\",\"value\":\"44.5\",\"unit\":\"%\",\"reference_range\":\"12.0-35.5\",\"flag\":\"H\",\"comment\":null},{\"panel\":null,\"analyte\":\"CD4/CD8 ratio\",\"value\":\"0.96\",\"unit\":\"ratio\",\"reference_range\":\"0.92-3.72\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"WBC\",\"value\":\"5.4\",\"unit\":\"x10^3/uL\",\"reference_range\":\"3.4-10.8\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"RBC\",\"value\":\"4.96\",\"unit\":\"x10^6/uL\",\"reference_range\":\"3.77-5.28\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Hemoglobin\",\"value\":\"14.9\",\"unit\":\"g/dL\",\"reference_range\":\"11.1-15.9\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Hematocrit\",\"value\":\"45.8\",\"unit\":\"%\",\"reference_range\":\"34.0-46.6\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"MCV\",\"value\":\"92\",\"unit\":\"fL\",\"reference_range\":\"79-97\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"MCH\",\"value\":\"30.0\",\"unit\":\"pg\",\"reference_range\":\"26.6-33.0\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"MCHC\",\"value\":\"32.5\",\"unit\":\"g/dL\",\"reference_range\":\"31.5-35.7\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"RDW\",\"value\":\"12.7\",\"unit\":\"%\",\"reference_range\":\"11.7-15.4\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Platelets\",\"value\":\"232\",\"unit\":\"x10^3/uL\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Neutrophils\",\"value\":\"47\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Lymphocytes\",\"value\":\"42\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Monocytes\",\"value\":\"7\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Eosinophils\",\"value\":\"3\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Basophils\",\"value\":\"1\",\"unit\":\"%\",\"reference_range\":\"Not established\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Neutrophils (absolute)\",\"value\":\"2.5\",\"unit\":\"x10^3/uL\",\"reference_range\":\"1.4-7.0\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Lymphocytes (absolute)\",\"value\":\"2.3\",\"unit\":\"x10^3/uL\",\"reference_range\":\"0.7-3.1\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Monocytes (absolute)\",\"value\":\"0.4\",\"unit\":\"x10^3/uL\",\"reference_range\":\"0.1-0.9\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Eosinophils (absolute)\",\"value\":\"0.2\",\"unit\":\"x10^3/uL\",\"reference_range\":\"0.0-0.4\",\"flag\":null,\"comment\":null},{\"panel\":null,\"analyte\":\"Basophils (absolute)\",\"value\":\"0.1\",\"unit\":\"x10^3/uL\",\"reference_range\":\"0.0-0.2\",\"flag\":null,\"comment\":null}],\"notes\":[],\"inconsistencies\":[]}",
+      "wall_s": 0.02213050000136718,
+      "phase": "first_request_after_load",
+      "t0": 19279.6431781,
+      "t1": 19279.665439,
+      "vram_peak_mib": null,
+      "rss_peak_bytes": null,
+      "usage": null
+    }
+  ],
+  "n_pages": 1,
+  "ocr_artifact": {
+    "path": "ocr/GW-LAB__png.ocr.json",
+    "digest": "8f62e09dc59080c0dbf841d5e0817312b2db17e16d4d01e5528972dece98afa6",
+    "n_pages": 1,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/png/GW-LAB_p1.png": "2149397417679ecabff71c0c8ca7fc58272bcaa71e86e1841f9e1f32ed5ec4d5"
+    },
+    "page_skew_deg": [
+      0.0
+    ]
+  },
+  "timing": {
+    "preprocess_s": 53.05679450000025,
+    "artifact_reuse_s": 0.07753719999891473,
+    "inference_s": 0.02213050000136718,
+    "structure_s": 0.02213050000136718,
+    "end_to_end_s": 53.07892500000162,
+    "end_to_end_s_per_page": 53.07892500000162,
+    "first_request_after_load": true,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 53.07892500000162
+}

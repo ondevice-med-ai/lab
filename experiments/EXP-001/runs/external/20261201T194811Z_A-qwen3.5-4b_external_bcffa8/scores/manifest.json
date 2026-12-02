@@ -1,0 +1,38 @@
+{
+ "scorer_version": "1.0.0",
+ "scorer_code_sha256": "2d3a98369c78c6f73836b47b03074b4e96a19fad8362c4ae4c87cd89e1e9c954",
+ "output_schema": "extraction-1",
+ "schema_sha256": "a2604708cd201bcef00731db348a5ae30f06da72bf86ad1a2b2480d7565878e2",
+ "dataset": {
+  "dir": "~/.cache/ondevice-med-ai/external/gritworks/omai",
+  "manifest_sha256": "f7c05980e6807ae7b1cdf6502b1774d9b95d5d3f70e8990eabcbbc0515450aee",
+  "expected_by_run": "f7c05980e6807ae7b1cdf6502b1774d9b95d5d3f70e8990eabcbbc0515450aee",
+  "files_used": {
+   "gt/GW-LAB.json": "c280459e5639135b87ab1e08388dda1b24fa1f5e50fadd3e3b833b7c0844fa8a"
+  }
+ },
+ "run": {
+  "run.json": "c6a348a8bd7cd7873e121aa32725238332d1ba04953820f03d0ac4f261881408",
+  "jobs.json": "2793b50f6b11944423eeec0e7c83809288ab139a928aededbbd14918cb8f036d"
+ },
+ "predictions": {
+  "GW-LAB__lowlight.json": "becb3789ea0aa25ba077fa0cccfb098ae2d88bd09df2473ef31c58ae4adf3dfa",
+  "GW-LAB__png.json": "088a4421d809687ac992c3d1e9aba1f701a9845e059a4b7f27d85c25a6c8b43d"
+ },
+ "artifacts": {},
+ "outputs": {
+  "records.jsonl": "b442a2ac7bb022e53b1b4da9a526bc4971af10d7a3e72b95104accb7c09e7a3f",
+  "documents.jsonl": "7de79fa25668d907f6d2b286d613ab4ca9727fad0df9a32f5eabd2446de3a719",
+  "anomalies.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "aggregate.json": "f985e8707352415f79497e98dfbdcaa50e8a3f2dd1bf930b4518c877628127f9"
+ },
+ "input_documents": {
+  "verified_at_score_time": true,
+  "n_files": 2,
+  "manifest_sha256": "f7c05980e6807ae7b1cdf6502b1774d9b95d5d3f70e8990eabcbbc0515450aee"
+ },
+ "responses": {
+  "GW-LAB__lowlight__a1_p1.json": "3e49bd4690c4853d24d9e00492998e900500987d75dd2e334ac8efbf1afc4386",
+  "GW-LAB__png__a1_p1.json": "4e4f43e3b2a3db997e70b5096386b04bde83f9ba2b22571ac4b0482e650a14f0"
+ }
+}

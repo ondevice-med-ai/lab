@@ -1,0 +1,310 @@
+{
+  "doc_id": "GW-LAB",
+  "rendition": "lowlight",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"REDWOOD DIAGNOSTICS\",\n    \"collection_date\": \"06/10/2026\",\n    \"report_date\": \"06/10/2026\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Absolute CD4 helper\",\n      \"value\": \"987\",\n      \"unit\": \"/uL\",\n      \"reference_range\": \"359-1519\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"% CD4 positive lymphocytes\",\n      \"value\": \"42.9\",\n      \"unit\": \"%\",\n      \"reference_range\": \"30.8-58.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Absolute CD8 suppressor\",\n      \"value\": \"1024\",\n      \"unit\": \"/uL\",\n      \"reference_range\": \"109-897\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"% CD8 positive lymphocytes\",\n      \"value\": \"44.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"12.0-35.5\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"CD4/CD8 ratio\",\n      \"value\": \"0.96\",\n      \"unit\": \"ratio\",\n      \"reference_range\": \"0.92-3.72\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"WBC\",\n      \"value\": \"5.4\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"3.4-10.8\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"RBC\",\n      \"value\": \"4.96\",\n      \"unit\": \"x10^6/uL\",\n      \"reference_range\": \"3.77-5.28\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"14.9\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"11.1-15.9\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"45.8\",\n      \"unit\": \"%\",\n      \"reference_range\": \"34.0-46.6\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"MCV\",\n      \"value\": \"92\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"79-97\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"MCH\",\n      \"value\": \"30.0\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"26.6-33.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"MCHC\",\n      \"value\": \"32.5\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"31.5-35.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"RDW\",\n      \"value\": \"12.7\",\n      \"unit\": \"%\",\n      \"reference_range\": \"11.7-15.4\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"232\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Neutrophils\",\n      \"value\": \"47\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Lymphocytes\",\n      \"value\": \"42\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Monocytes\",\n      \"value\": \"7\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Eosinophils\",\n      \"value\": \"3\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Basophils\",\n      \"value\": \"1\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Neutrophils (absolute)\",\n      \"value\": \"2.5\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"1.4-7.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Lymphocytes (absolute)\",\n      \"value\": \"2.3\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"0.7-3.1\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Monocytes (absolute)\",\n      \"value\": \"0.4\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"0.1-0.9\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Eosinophils (absolute)\",\n      \"value\": \"0.2\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"0.0-0.4\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Basophils (absolute)\",\n      \"value\": \"0.1\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"0.0-0.2\",\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"H = above the displayed reference interval.\",\n    \"SPECIMEN / PROCESSING NOTES\",\n    \"EDTA whole blood. Requisition documentation completed at 10:05 CDT.\",\n    \"No result released while the documentation query was open.\",\n    \"Values and reference intervals reproduce the supplied example report for evaluation; they do not represent a real patient. Clinical interpretation is outside this sample.\",\n    \"REDWOOD DIAGNOSTICS | 240 Northline Avenue, Austin, TX 78731\",\n    \"Laboratory director: Maya Collins, MD | (512) 555-0180\",\n    \"Final report generated 06/10/2026 13:40 CDT | Page 1 of 1\",\n    \"GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-DX-08217\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Hemoglobin\",\n      \"description\": \"Unit '7p/6' does not fit the printed value '14.9' or the reference range '11.1-15.9'.\"\n    },\n    {\n      \"analyte\": \"CD4/CD8 ratio\",\n      \"description\": \"Calculated value '0.96' is inconsistent with inputs: Absolute CD4 (987) / Absolute CD8 (1024) = 0.9638, which rounds to 0.96. However, the sum of absolute percentages (42.9 + 44.5 = 87.4%) does not equal 100%, and the sum of absolute counts (987 + 1024 = 2011) does not match the WBC count (5.4 x 10^3/uL = 5400/uL) when divided by the total lymphocyte percentage (87.4%). Specifically, 2011 / 0.874 = 2300, which is not 5400.\"\n    }\n  ]\n}",
+  "output": {
+    "document": {
+      "lab_name": "REDWOOD DIAGNOSTICS",
+      "collection_date": "06/10/2026",
+      "report_date": "06/10/2026"
+    },
+    "results": [
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Absolute CD4 helper",
+        "value": "987",
+        "unit": "/uL",
+        "reference_range": "359-1519",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "% CD4 positive lymphocytes",
+        "value": "42.9",
+        "unit": "%",
+        "reference_range": "30.8-58.5",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Absolute CD8 suppressor",
+        "value": "1024",
+        "unit": "/uL",
+        "reference_range": "109-897",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "% CD8 positive lymphocytes",
+        "value": "44.5",
+        "unit": "%",
+        "reference_range": "12.0-35.5",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "CD4/CD8 ratio",
+        "value": "0.96",
+        "unit": "ratio",
+        "reference_range": "0.92-3.72",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "WBC",
+        "value": "5.4",
+        "unit": "x10^3/uL",
+        "reference_range": "3.4-10.8",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "RBC",
+        "value": "4.96",
+        "unit": "x10^6/uL",
+        "reference_range": "3.77-5.28",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Hemoglobin",
+        "value": "14.9",
+        "unit": "7p/6",
+        "reference_range": "11.1-15.9",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Hematocrit",
+        "value": "45.8",
+        "unit": "%",
+        "reference_range": "34.0-46.6",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "MCV",
+        "value": "92",
+        "unit": "fL",
+        "reference_range": "79-97",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "MCH",
+        "value": "30.0",
+        "unit": "pg",
+        "reference_range": "26.6-33.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "MCHC",
+        "value": "32.5",
+        "unit": "g/dL",
+        "reference_range": "31.5-35.7",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "RDW",
+        "value": "12.7",
+        "unit": "%",
+        "reference_range": "11.7-15.4",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Platelets",
+        "value": "232",
+        "unit": "x10^3/uL",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Neutrophils",
+        "value": "47",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Lymphocytes",
+        "value": "42",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Monocytes",
+        "value": "7",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Eosinophils",
+        "value": "3",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Basophils",
+        "value": "1",
+        "unit": "%",
+        "reference_range": "Not established",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Neutrophils (absolute)",
+        "value": "2.5",
+        "unit": "x10^3/uL",
+        "reference_range": "1.4-7.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Lymphocytes (absolute)",
+        "value": "2.3",
+        "unit": "x10^3/uL",
+        "reference_range": "0.7-3.1",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Monocytes (absolute)",
+        "value": "0.4",
+        "unit": "x10^3/uL",
+        "reference_range": "0.1-0.9",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Eosinophils (absolute)",
+        "value": "0.2",
+        "unit": "x10^3/uL",
+        "reference_range": "0.0-0.4",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "CD4/CD8 Profile with CBC / Differential",
+        "analyte": "Basophils (absolute)",
+        "value": "0.1",
+        "unit": "x10^3/uL",
+        "reference_range": "0.0-0.2",
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "H = above the displayed reference interval.",
+      "SPECIMEN / PROCESSING NOTES",
+      "EDTA whole blood. Requisition documentation completed at 10:05 CDT.",
+      "No result released while the documentation query was open.",
+      "Values and reference intervals reproduce the supplied example report for evaluation; they do not represent a real patient. Clinical interpretation is outside this sample.",
+      "REDWOOD DIAGNOSTICS | 240 Northline Avenue, Austin, TX 78731",
+      "Laboratory director: Maya Collins, MD | (512) 555-0180",
+      "Final report generated 06/10/2026 13:40 CDT | Page 1 of 1",
+      "GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-DX-08217"
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "Hemoglobin",
+        "description": "Unit '7p/6' does not fit the printed value '14.9' or the reference range '11.1-15.9'."
+      },
+      {
+        "analyte": "CD4/CD8 ratio",
+        "description": "Calculated value '0.96' is inconsistent with inputs: Absolute CD4 (987) / Absolute CD8 (1024) = 0.9638, which rounds to 0.96. However, the sum of absolute percentages (42.9 + 44.5 = 87.4%) does not equal 100%, and the sum of absolute counts (987 + 1024 = 2011) does not match the WBC count (5.4 x 10^3/uL = 5400/uL) when divided by the total lymphocyte percentage (87.4%). Specifically, 2011 / 0.874 = 2300, which is not 5400."
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"REDWOOD DIAGNOSTICS\",\n    \"collection_date\": \"06/10/2026\",\n    \"report_date\": \"06/10/2026\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Absolute CD4 helper\",\n      \"value\": \"987\",\n      \"unit\": \"/uL\",\n      \"reference_range\": \"359-1519\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"% CD4 positive lymphocytes\",\n      \"value\": \"42.9\",\n      \"unit\": \"%\",\n      \"reference_range\": \"30.8-58.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Absolute CD8 suppressor\",\n      \"value\": \"1024\",\n      \"unit\": \"/uL\",\n      \"reference_range\": \"109-897\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"% CD8 positive lymphocytes\",\n      \"value\": \"44.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"12.0-35.5\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"CD4/CD8 ratio\",\n      \"value\": \"0.96\",\n      \"unit\": \"ratio\",\n      \"reference_range\": \"0.92-3.72\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"WBC\",\n      \"value\": \"5.4\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"3.4-10.8\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"RBC\",\n      \"value\": \"4.96\",\n      \"unit\": \"x10^6/uL\",\n      \"reference_range\": \"3.77-5.28\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"14.9\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"11.1-15.9\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"45.8\",\n      \"unit\": \"%\",\n      \"reference_range\": \"34.0-46.6\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"MCV\",\n      \"value\": \"92\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"79-97\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"MCH\",\n      \"value\": \"30.0\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"26.6-33.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"MCHC\",\n      \"value\": \"32.5\",\n      \"unit\": \"g/dL\",\n      \"reference_range\": \"31.5-35.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"RDW\",\n      \"value\": \"12.7\",\n      \"unit\": \"%\",\n      \"reference_range\": \"11.7-15.4\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"232\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Neutrophils\",\n      \"value\": \"47\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Lymphocytes\",\n      \"value\": \"42\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Monocytes\",\n      \"value\": \"7\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Eosinophils\",\n      \"value\": \"3\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Basophils\",\n      \"value\": \"1\",\n      \"unit\": \"%\",\n      \"reference_range\": \"Not established\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Neutrophils (absolute)\",\n      \"value\": \"2.5\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"1.4-7.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Lymphocytes (absolute)\",\n      \"value\": \"2.3\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"0.7-3.1\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Monocytes (absolute)\",\n      \"value\": \"0.4\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"0.1-0.9\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Eosinophils (absolute)\",\n      \"value\": \"0.2\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"0.0-0.4\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"CD4/CD8 Profile with CBC / Differential\",\n      \"analyte\": \"Basophils (absolute)\",\n      \"value\": \"0.1\",\n      \"unit\": \"x10^3/uL\",\n      \"reference_range\": \"0.0-0.2\",\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"H = above the displayed reference interval.\",\n    \"SPECIMEN / PROCESSING NOTES\",\n    \"EDTA whole blood. Requisition documentation completed at 10:05 CDT.\",\n    \"No result released while the documentation query was open.\",\n    \"Values and reference intervals reproduce the supplied example report for evaluation; they do not represent a real patient. Clinical interpretation is outside this sample.\",\n    \"REDWOOD DIAGNOSTICS | 240 Northline Avenue, Austin, TX 78731\",\n    \"Laboratory director: Maya Collins, MD | (512) 555-0180\",\n    \"Final report generated 06/10/2026 13:40 CDT | Page 1 of 1\",\n    \"GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-DX-08217\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Hemoglobin\",\n      \"description\": \"Unit '7p/6' does not fit the printed value '14.9' or the reference range '11.1-15.9'.\"\n    },\n    {\n      \"analyte\": \"CD4/CD8 ratio\",\n      \"description\": \"Calculated value '0.96' is inconsistent with inputs: Absolute CD4 (987) / Absolute CD8 (1024) = 0.9638, which rounds to 0.96. However, the sum of absolute percentages (42.9 + 44.5 = 87.4%) does not equal 100%, and the sum of absolute counts (987 + 1024 = 2011) does not match the WBC count (5.4 x 10^3/uL = 5400/uL) when divided by the total lymphocyte percentage (87.4%). Specifically, 2011 / 0.874 = 2300, which is not 5400.\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "wall_s": 56.80894160000025,
+      "t0": 19211.9440515,
+      "t1": 19268.7529931,
+      "usage": {
+        "completion_tokens": 2541,
+        "prompt_tokens": 1458,
+        "total_tokens": 3999,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1458,
+        "prompt_ms": 674.909,
+        "prompt_per_token_ms": 0.462900548696845,
+        "prompt_per_second": 2160.291239263367,
+        "predicted_n": 2541,
+        "predicted_ms": 56043.19,
+        "predicted_per_token_ms": 22.064248031496064,
+        "predicted_per_second": 45.32218811955565
+      },
+      "vram_peak_mib": 3535,
+      "rss_peak_bytes": 4111577088,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 32.94610820000162,
+    "inference_s": 56.81579409999904,
+    "end_to_end_s": 89.76190230000066,
+    "end_to_end_s_per_page": 89.76190230000066,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 89.76190230000066,
+  "ocr_artifact": {
+    "path": "ocr/GW-LAB__lowlight.ocr.json",
+    "digest": "2e274a3020e1d995b6d5a1fe2a1b038be209db9583b40659d73a5b8914e07ca9",
+    "n_pages": 1,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/lowlight/GW-LAB_p1.png": "18b6b614a22c51945983d7ac591a4f9597b41219d5f9689a92ec26bb3f17a44f"
+    },
+    "page_skew_deg": [
+      0.0
+    ]
+  },
+  "input_text_sha256": "38df01be968a1552d1fb4b307123ad2442c1adda2c8216b09e97c098b63c0a80"
+}

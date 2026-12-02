@@ -14,11 +14,13 @@ a health application and **not** a medical device. All data used so far is synth
 Four pipeline families read identical synthetic documents and are scored independently against the same
 ground truth:
 
-![EXP-001: four pipeline families, from lab reports (PDF, scan, image) to independent scoring](docs/assets/exp-001/pipeline-workflow.png)
+![EXP-001: inputs, four pipeline families, shared OCR artefact and independent scoring](docs/assets/exp-001/exp001-workflow.png)
 
-<sub>Overview of the design (no results). Batch 1 runs A, B and C, plus a B control that reads the native PDF
-text layer instead of OCR; D is deferred to batch 2. Illustration generated with an image model; see
-[`docs/assets/exp-001/`](docs/assets/exp-001/README.md).</sub>
+**Results (holdout, official): [`experiments/EXP-001/RESULTS.md`](experiments/EXP-001/RESULTS.md).** On synthetic
+reports with layouts its rules were written for, a plain OCR + rules pipeline read about 91% of rows fully correctly in
+about 4 s per report on CPU; small local LLMs (Gemma 4 E2B, Qwen3.5-4B) reached 77-97% in 32-59 s per report (medians) on a 6 GB laptop GPU,
+with overlapping intervals. Reading the native PDF text beat OCR on the page image. Limitations and next tests are
+listed in the results page.
 
 | Family | Path |
 |---|---|
@@ -31,7 +33,8 @@ Protocol: [`experiments/EXP-001/PROTOCOL.md`](experiments/EXP-001/PROTOCOL.md) -
 Status: labsynth v1 built (cited reference intervals, formula-coherent derived analytes,
 labelled anomaly subset), scorer 1.0 with injected and adversarial regression tests, runner with job ledger
 and atomic reservation of official runs, pipelines A, B-textlayer, B-OCR and conservative C-ocr-rules runnable
-(batch 1 = A + B-textlayer + B-OCR + C); protocol 1.0; official runs not started. See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
+(batch 1 = A + B-textlayer + B-OCR + C); protocol 1.0; official runs completed under `exp001-freeze-1` (2026-12-02).
+See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
 
 ## Repository map
 
@@ -46,7 +49,7 @@ src/omai/              Python package (CLI: `uv run omai ...`)
   report.py            scores -> results.json/csv, figure.png, report.md, report.html
   schemas/             output contract (JSON Schema) shared by all pipelines
 datasets/labsynth/     versioned synthetic datasets (config, GT, documents, manifest, QA)
-experiments/EXP-001/   protocol, runbook, configs (incl. the official plan), prompt; official runs and reports
+experiments/EXP-001/   protocol, runbook, configs, prompt, runs (official, dev, external), reports, RESULTS.md
 docs/                  decisions (ADRs), roadmap, environment, prior work, lab notebook
 tests/                 generator tests + scorer tests with known injected errors (fixtures: test inputs only)
 ```

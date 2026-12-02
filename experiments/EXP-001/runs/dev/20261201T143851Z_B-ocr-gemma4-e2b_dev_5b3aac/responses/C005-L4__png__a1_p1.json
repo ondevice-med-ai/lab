@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Riverbend Diagnostics\",\n    \"collection_date\": \"28-JUN-2025\",\n    \"report_date\": \"30-JUN-2025\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2.6\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.19\",\n      \"unit\": \"10*6/uL\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HEMOGLOBIN\",\n      \"value\": \"20.6\",\n      \"unit\": \"G/DL\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HEMATOCRIT\",\n      \"value\": \"58.0\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MCV\",\n      \"value\": \"93.7\",\n      \"unit\": null,\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": \"FL\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MCH\",\n      \"value\": \"33.3\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": \"PG\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"PLATELETS\",\n      \"value\": \"364\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"DIABETES MONITORING\",\n      \"analyte\": \"HEMOGLOBIN A1C\",\n      \"value\": \"4.6\",\n      \"unit\": \"%\",\n      \"reference_range\": \"<5.7\",\n      \"flag\": null,\n      \"comment\": \"Method: HPLC, NGSP certified.\"\n    },\n    {\n      \"panel\": \"DIABETES MONITORING\",\n      \"analyte\": \"ESTIMATED AVERAGE GLUCOSE\",\n      \"value\": \"85\",\n      \"unit\": \"MG/DL\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"r r r r  r r rrt.\"\n  ],\n  \"inconsistencies\": []\n}",
+  "finish_reason": "stop",
+  "wall_s": 12.706689300000107,
+  "t0": 1578.8008782,
+  "t1": 1591.5075675,
+  "usage": {
+    "completion_tokens": 839,
+    "prompt_tokens": 1122,
+    "total_tokens": 1961,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1122,
+    "prompt_ms": 419.93,
+    "prompt_per_token_ms": 0.3742691622103387,
+    "prompt_per_second": 2671.8738837425285,
+    "predicted_n": 839,
+    "predicted_ms": 12265.587,
+    "predicted_per_token_ms": 14.636738663484486,
+    "predicted_per_second": 68.32123077354552
+  },
+  "vram_peak_mib": 1801,
+  "rss_peak_bytes": 3475009536,
+  "phase": "subsequent"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": null,\n    \"collection_date\": null,\n    \"report_date\": null\n  },\n  \"results\": [],\"notes\": [\n    \"This report supersedes any previously issued preliminary report.\",\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"\n  ],\n  \"inconsistencies\": []\n}",
+  "finish_reason": "stop",
+  "wall_s": 3.4185116999997263,
+  "t0": 6645.1139049,
+  "t1": 6648.5324166,
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 1589,
+    "total_tokens": 1704,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1589,
+    "prompt_ms": 1218.317,
+    "prompt_per_token_ms": 0.7667193203272499,
+    "prompt_per_second": 1304.2582513418101,
+    "predicted_n": 115,
+    "predicted_ms": 2015.115,
+    "predicted_per_token_ms": 17.67644736842105,
+    "predicted_per_second": 56.57245368130354
+  },
+  "vram_peak_mib": 3267,
+  "rss_peak_bytes": 2781958144,
+  "phase": "subsequent"
+}

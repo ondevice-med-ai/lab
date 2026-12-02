@@ -1,0 +1,309 @@
+{
+  "run_id": "20261201T170109Z_A-qwen3.5-4b_dev_d130ac",
+  "kind": "development",
+  "official": false,
+  "pipeline": "A",
+  "run_config": {
+    "id": "A-qwen3.5-4b",
+    "pipeline": "A",
+    "description": "Page image(s) -> vision-language model -> JSON (contract v1), llama.cpp, constrained decoding.",
+    "model_config": "experiments/EXP-001/configs/models/qwen3.5-4b-ud-q4_k_xl.json",
+    "runtime_config": "experiments/EXP-001/configs/runtime-llamacpp-b12686.json",
+    "prompt": "experiments/EXP-001/prompts/extract-v1.md",
+    "output_schema": "extraction-1",
+    "renditions": [
+      "png",
+      "scan"
+    ],
+    "decoding": {
+      "max_tokens": 6144,
+      "seed": 42,
+      "timeout_s": 900
+    }
+  },
+  "run_config_sha256": "54154e6f459a5d04532f2efa75ecdc0075925d87f82a57b8f1a777dc8e249fa5",
+  "model_config": {
+    "id": "qwen3.5-4b-ud-q4_k_xl",
+    "family": "Qwen3.5-4B",
+    "license": "Apache-2.0",
+    "source": {
+      "repo": "unsloth/Qwen3.5-4B-GGUF",
+      "revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
+    },
+    "weights": {
+      "file": "Qwen3.5-4B-UD-Q4_K_XL.gguf",
+      "sha256": "b252c5610a42ca82d20fe2a12813e9d069eed89292907e26c783eeb0bc961bc7",
+      "bytes": 2912109728
+    },
+    "mmproj": {
+      "file": "mmproj-F16.gguf",
+      "sha256": "cd88edcf8d031894960bb0c9c5b9b7e1fea6ebee02b9f7ce925a00d12891f864",
+      "bytes": 672423616
+    },
+    "quantization": "UD-Q4_K_XL (weights), F16 (vision projector)",
+    "server": {
+      "ctx_size": 16384,
+      "gpu_layers": 99,
+      "extra_args": [
+        "-fa",
+        "on",
+        "--reasoning",
+        "off",
+        "--image-max-tokens",
+        "1120",
+        "--fit",
+        "off"
+      ]
+    },
+    "notes": "sha256 values are verified by the smoke script before every use. Same image token cap as Gemma for comparability."
+  },
+  "runtime_config": {
+    "id": "llama.cpp-b12686-win-cuda-12.4-x64",
+    "project": "https://github.com/ggml-org/llama.cpp",
+    "license": "MIT",
+    "release": "b12686",
+    "commit": "82dd97047",
+    "assets": [
+      {
+        "name": "llama-b12686-bin-win-cuda-12.4-x64.zip",
+        "sha256": "7aeb4f0e9cb0dca334e2eb9bbf9f54422b5427286d27937c5e8592ada4841de2",
+        "bytes": 358336894
+      },
+      {
+        "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+        "bytes": 391443627
+      }
+    ],
+    "install_dir_default": "~/.cache/ondevice-med-ai/runtimes/llama.cpp-b12686-win-cuda-12.4-x64",
+    "env_override": "OMAI_LLAMACPP_DIR"
+  },
+  "runtime_check": {
+    "n_files_verified": 56,
+    "n_links_verified": 0,
+    "manifest_sha256": "8bd203f36cde8c14204cb0391346070ea7077f0c8ea1b8eb4fabcedf4ea1a5ca"
+  },
+  "runtime_version_output": [
+    "version: 1.0.0-dev (build 12686, commit 82dd97047)",
+    "built with Clang 22.1.8 for Windows x86_64"
+  ],
+  "server_args": [
+    "-m",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--Qwen3.5-4B-GGUF\\snapshots\\e87f176479d0855a907a41277aca2f8ee7a09523\\Qwen3.5-4B-UD-Q4_K_XL.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "-c",
+    "16384",
+    "-ngl",
+    "99",
+    "-np",
+    "1",
+    "--mmproj",
+    "~\\.cache\\huggingface\\hub\\models--unsloth--Qwen3.5-4B-GGUF\\snapshots\\e87f176479d0855a907a41277aca2f8ee7a09523\\mmproj-F16.gguf",
+    "-fa",
+    "on",
+    "--reasoning",
+    "off",
+    "--image-max-tokens",
+    "1120",
+    "--fit",
+    "off"
+  ],
+  "prompt_file": "experiments/EXP-001/prompts/extract-v1.md",
+  "prompt_sha256": "f139b7ad72963097178651f404507fe3bd19aab5dd95842e802a1258702d6c4e",
+  "output_schema": "extraction-1",
+  "dataset": "datasets/labsynth/v1",
+  "dataset_manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+  "split": "dev",
+  "input_documents": {
+    "manifest_sha256": "95a6c2ffb5180aabf54e42d9436ec7e08ee0ddb0b67defb5b0ecb1770864ad5e",
+    "files": {
+      "docs/png/C001-L1_p1.png": "747cb0c7d499461bb17ab0451925e8b0d8d67432293e799030adeb9544eaa0ad",
+      "docs/png/C001-L1_p2.png": "b6a2a07da5ad451b0c5743fc0a17c2347c6bbecd0554a6acc43b98e2cd928975",
+      "docs/png/C001-L2_p1.png": "58213f3eca09c250ad691de12a1b49a14a25df9334e12fd29797b7f520baa48b",
+      "docs/png/C001-L2_p2.png": "f3f3ce9044b067f480e94171cdc66c457196a443120c8d8760dca2459f81a1a1",
+      "docs/png/C001-L3_p1.png": "ed39d5868e09f7fd01040109bfb13152389ae4ee9042c2767c36aa2b921416d5",
+      "docs/png/C001-L3_p2.png": "64a23faea7a0632c6a340f39153eb301878a9c4958577cf8f790d20d25e9af4e",
+      "docs/png/C001-L4_p1.png": "89a1e6080f7dc07e7c252b10a1142b81992dd61fbe6d92976ae1ba9d74246f49",
+      "docs/png/C002-L1_p1.png": "a3a665feaff48f2b4827e7018802bb8f53685dfd4b9bdcd1827cc4e16ff569cb",
+      "docs/png/C002-L1_p2.png": "c333363a356b9c382290bff7c112b34d293c9271f88e94b327fc17f94bda35a2",
+      "docs/png/C002-L2_p1.png": "ee0772dd1e7793480a043fa1db0ebae220195ed6b1f6ad38e8587a66777690cf",
+      "docs/png/C002-L2_p2.png": "9f9aa88b4a4db287636182d8b938348751b81d4d5c2af661c787020aa89a5fab",
+      "docs/png/C002-L3_p1.png": "91f8056b98bbbba72a760eb8faebd753d11c96460179d4ba9c96124e01b42057",
+      "docs/png/C002-L3_p2.png": "d91bd69e6cfff686a728bb1061f339f3fe2281f7f7cbe1e240da4ae1369720aa",
+      "docs/png/C002-L4_p1.png": "0f970e7d08bb6354332231d1496ea7496ee043bc590fafc3cda761a8290b7dc1",
+      "docs/png/C003-L1_p1.png": "ad1944d33149e8a88377a32d7c8511df4e9dc7ec6cda49d3d9540fe5aca8ed3e",
+      "docs/png/C003-L2_p1.png": "c380e6a3ca099242a59469c9c73b3b0674892591e50b60a7f5a9981da43a3d9c",
+      "docs/png/C003-L3_p1.png": "57f345b359917b77a67b92f7b16db33e00346b1cd4d8e75bd825f107cb365a7a",
+      "docs/png/C003-L4_p1.png": "f6fae8623dca9ccd7f1c34dc99722ab6f14acf2ed21b61c96943aeab0865ac06",
+      "docs/png/C004-L1_p1.png": "59edac598c36589580c5a23b3001aea9f8d39a6ec74a4d6ea56c2f7b1d56bbd1",
+      "docs/png/C004-L2_p1.png": "0694d760457a8a5e3abd409fee2a45c8722efa3895fd247bec654b094e32c563",
+      "docs/png/C004-L3_p1.png": "096ba2741c220e0061ae91ae5800c2ff96ac6f838da449e14b759eb70a8c178a",
+      "docs/png/C004-L4_p1.png": "70aa9aecc9883c55107b4e261e36da87d8018a2ff32adf2e8ec6bce3a1c5aec0",
+      "docs/png/C005-L1_p1.png": "ad2c1b74ec07f0c76c6dd70f70c5d0d3f8c799a9c52f257c5c53ee4c565edb8c",
+      "docs/png/C005-L2_p1.png": "96549459b90a3484eb3a95f827ddb9c02d1a1a44ccddb89f04912d5df03ab71e",
+      "docs/png/C005-L3_p1.png": "70816ff377434806a301c1d30ea1559426baea70f746d36be891ead31755de56",
+      "docs/png/C005-L4_p1.png": "e7c712dbc35cd23784b6416d958fd0ff85573b298d22f018f0e3ecadc112a2fa",
+      "docs/png/C006-L1_p1.png": "3f8b7c73ea14e09424e69a608fbf0b3e4c12b8466013a1e14ed0f36cccf9e968",
+      "docs/png/C006-L2_p1.png": "4a34ddf3b6a23c836246d4f62136f165e270aa81338f48866b22653a05a9e1df",
+      "docs/png/C006-L3_p1.png": "875b9831556e28518b0ddcf41412fe62769958d74dc785627646c5879faafff6",
+      "docs/png/C006-L4_p1.png": "1d03537baa5d0da6ee20ca800b444ddbd79a5b657edade62a434f800bcdb1611",
+      "docs/png/X001-L1_p1.png": "e04ff58f18a8889459e30950a52f1200606dd819099bc01857ca889973bfeade",
+      "docs/png/X001-L2_p1.png": "148bdb7313c3b1cfbb49e472cd2d9217f9d359b7648e909955d67a109444f4c1",
+      "docs/png/X001-L3_p1.png": "e7b060804d57dd64e4584c3761f1584426727b0e4e50e39c470bad6849a0b883",
+      "docs/png/X001-L4_p1.png": "7ee411e0fe128a37cb8ff642ed6bc2cf5042d1612805e8afed6e191a1df01e04",
+      "docs/png/X002-L1_p1.png": "3790f0b265849e24f12ac4c3b454798737cbc5da6def2305a3370dde9e66424e",
+      "docs/png/X002-L2_p1.png": "c6125b455af084898e46ea41602fec66a0c17be1770adffd39a8018eb9f6aafd",
+      "docs/png/X002-L3_p1.png": "8dc1dc5dd5e2b07d33f4d7b0c304d1116ffa670dc801ac8647a0ced6bf33e0ee",
+      "docs/png/X002-L4_p1.png": "12e912bd1090942ad82fa190bb1ec8d57505fd151a9e20b84c85ca9744851023",
+      "docs/scan/C001-L1_p1.jpg": "efdb6af163777ca94075b4f9d8fdd38cad993571ddb4ade341e8772ec1425447",
+      "docs/scan/C001-L1_p2.jpg": "014647ad1d87f9facf80fd2b07dd486f6935db086db69e0ca47779cb823f3c70",
+      "docs/scan/C001-L2_p1.jpg": "2c4d8ce3c66e3b1fa5e0eb10a40662868d65dbf2701287b7efe66dc2c9688cee",
+      "docs/scan/C001-L2_p2.jpg": "57a6b9c57930cafcba8a9a0ba7a0eb97f77323e29714ee0e80622de1773ce9d9",
+      "docs/scan/C001-L3_p1.jpg": "1bb9d7aeae77afd8f3dc376e0f95f1f4550059e9610063f73a26e732698eab87",
+      "docs/scan/C001-L3_p2.jpg": "8a242ae4a4d0e4a792e4d996fb36fc4e7b97c82efc70877103cf828d0de657a2",
+      "docs/scan/C001-L4_p1.jpg": "2bfd528527c4e8471a024a03b7d795956ef373c01bb9e522180b9a51bd07c5cd",
+      "docs/scan/C002-L1_p1.jpg": "a6ddf0c1467bd552ab0bd65392cd06121402f375215e1e06e1c2e767f2686c24",
+      "docs/scan/C002-L1_p2.jpg": "82d70d6f4442e723ca22e709e11664da37c8f547d529ca7bba622b537fb10ed0",
+      "docs/scan/C002-L2_p1.jpg": "1805bbf23d88c27bd54966f659813f0481b8524748f5eba059d6fcc2def2f755",
+      "docs/scan/C002-L2_p2.jpg": "14f545a6449e9c2416151b2e1447926045aa0658f6fb009e605e672531f44286",
+      "docs/scan/C002-L3_p1.jpg": "2a211e22ee08379edefc385a26d869b051cf3875d3554d2da3573e32d89f0554",
+      "docs/scan/C002-L3_p2.jpg": "b8dac497b3f0d24ed9f7fc374c4e4bb3bdc14e160479759ab84b434a80432994",
+      "docs/scan/C002-L4_p1.jpg": "f0399256b7d6aa59e98e61bacf22af744e770a19e54ffb5691f9832632945b72",
+      "docs/scan/C003-L1_p1.jpg": "b2bcf2ae9b883a4f8b075b143daba3bea4a3cad6c7973a52bae34feda6f0ed63",
+      "docs/scan/C003-L2_p1.jpg": "1482357abe4d44286f62596838eb1d277f69709963871015bcc324df41117f94",
+      "docs/scan/C003-L3_p1.jpg": "4cc95f324acc6d4727454da3dc46b5a7df05cedf04ae0401bb03dc32c4b31414",
+      "docs/scan/C003-L4_p1.jpg": "449cd0b4909249e657dac6e4491405e9db4b9da737a9c32e32a74f69dd493238",
+      "docs/scan/C004-L1_p1.jpg": "8230bf4ab48c94071792a233e75200d015c2b8d3c6e9b55fbe13a9c9593d8772",
+      "docs/scan/C004-L2_p1.jpg": "2bdc7f9abbfd7e1f03b3a6d0440c549793d14afada4ec48be0daf65af76b719a",
+      "docs/scan/C004-L3_p1.jpg": "e33537a9c26e30c060a88407d4b1559ec945b7b47d50b2b224659c0565960886",
+      "docs/scan/C004-L4_p1.jpg": "60ac3539536f0ad0507cd6043b5782c53a14ae1983b9b434869b3b5b5699bbc2",
+      "docs/scan/C005-L1_p1.jpg": "05183b405e2e55aa1f0c137bc0db2d829432f0fe37f1617cb8a811e9c1b80a46",
+      "docs/scan/C005-L2_p1.jpg": "1e2f6ad169ec6a3e2aee9ff4077b87f79b03ac27933b08bfacf9e96d14fe1196",
+      "docs/scan/C005-L3_p1.jpg": "23271493fbaf71eaf1ad109e22b7dda123c4b39cbfeebcbda3601855098b4c0c",
+      "docs/scan/C005-L4_p1.jpg": "3ea9468f90ecef101bf59c47c7bf969b955f3c97579e4800be337d342c29e3de",
+      "docs/scan/C006-L1_p1.jpg": "be6028caab2eb477afcc7fb44fa4c54608c88de8bd75d8393ea9b93a21dd89db",
+      "docs/scan/C006-L2_p1.jpg": "5033cf6c5b247a174f720bf30cc3df64e812f1935199ee6dec493e7ad11a50e5",
+      "docs/scan/C006-L3_p1.jpg": "ee6df0f926cefb341209bc7ee3ed001920fff3f0bfe21549983c1f73a0e6d462",
+      "docs/scan/C006-L4_p1.jpg": "9bf36775df0cb923e1e68763e10724e4cfdb2c530c9df8883123c2692c915009",
+      "docs/scan/X001-L1_p1.jpg": "98fcc30c81e55603ec822329eba48237558d1e2e6b9477baac5f0caf80b24f2d",
+      "docs/scan/X001-L2_p1.jpg": "d8da0693ee444335741f4333fb9ea560613e79cd859d917e5400690142bb2e00",
+      "docs/scan/X001-L3_p1.jpg": "40077aa451b1a5a8dd43637c4d13ad0d78b34d6153f0815f31aba75ba1b14a1a",
+      "docs/scan/X001-L4_p1.jpg": "ad98508023b9adc91fa1551f421f6834a162ac94f28769b872e9f78166ee26d0",
+      "docs/scan/X002-L1_p1.jpg": "897a15fb0637408d8333dcf8d8066bec7b1804d65d699d400d9f5a2ab96f71da",
+      "docs/scan/X002-L2_p1.jpg": "1e416d29b8b51020bd20e84251c18967468426e6398b52c099fc87b37f766243",
+      "docs/scan/X002-L3_p1.jpg": "28e7031b157f0e9d38639ab140e94f040df07020e51483a625c3bf43c2ab1675",
+      "docs/scan/X002-L4_p1.jpg": "00d8ba88a4fbbde22312bac76d5786010f7cc4ba309bae996df5e9d0fc3513b3"
+    }
+  },
+  "renditions": [
+    "png",
+    "scan"
+  ],
+  "n_jobs": 64,
+  "repeats": 1,
+  "freeze": null,
+  "decoding": {
+    "temperature": 0,
+    "top_k": 1,
+    "max_tokens": 6144,
+    "seed": 42,
+    "timeout_s": 900,
+    "json_schema_constrained": true
+  },
+  "started_utc": "2026-12-01T17:01:09+00:00",
+  "environment": {
+    "captured_at_utc": "2026-12-01T17:01:12+00:00",
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200",
+      "machine": "AMD64"
+    },
+    "cpu": {
+      "name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "physical_cores": 10,
+      "logical_cores": 16
+    },
+    "ram": {
+      "total_bytes": 16870060032,
+      "available_bytes_at_capture": 6115717120
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver": "610.78",
+        "memory_total_mib": 6141,
+        "pstate": "P3",
+        "power_limit_w": "[N/A]"
+      }
+    ],
+    "gpu_error": null,
+    "python": {
+      "version": "3.12.8",
+      "implementation": "CPython",
+      "executable": "<repo>\\.venv\\Scripts\\python.exe"
+    },
+    "packages": {
+      "omai": "1.0.0",
+      "reportlab": "4.5.1",
+      "pypdfium2": "5.15.2",
+      "pillow": "12.3.0",
+      "numpy": "2.5.5",
+      "jsonschema": "4.26.0",
+      "psutil": "7.2.2",
+      "matplotlib": "3.11.2",
+      "docling": null,
+      "paddleocr": null,
+      "paddlepaddle": null,
+      "rapidocr": "3.10.0",
+      "torch": null,
+      "onnxruntime": "1.32.0",
+      "pyclipper": "1.4.0",
+      "shapely": "2.2.0",
+      "pyyaml": "6.0.4",
+      "opencv-python-headless": "5.1.0.95"
+    },
+    "uv_lock_sha256": "8651494665dc350eac428e83cc770445ce33670955a2bc44a61fc0b1f0fb0195",
+    "power_plugged": true,
+    "git": {
+      "commit": "bbb4f98c40bfc5188f7f95a72c2764339121f13e",
+      "dirty": false,
+      "error": null
+    }
+  },
+  "measurements": {
+    "idle_vram_mib_before_load": 0,
+    "disk": {
+      "model_files_bytes": 3584533344,
+      "runtime_dir_bytes": 1408386424,
+      "model_runtime_bytes": 4992919768,
+      "ocr_model_bytes": 0,
+      "python_env_bytes": 388269778,
+      "deployment_bytes": 4992919768,
+      "scope": "deployment = used model files + runtime directory (+ OCR models for B-OCR); python_env_bytes is the harness environment, reported separately"
+    },
+    "download_bytes": 4334313865,
+    "download_scope": "used model files + runtime archives; excludes Python packages",
+    "download_missing_reason": null,
+    "download_total_bytes": null,
+    "download_total_missing_reason": "Python package downloads not measured",
+    "load_time_s": 4.061740600000121,
+    "vram_peak_mib_during_load": 4271,
+    "blank_control": {
+      "status": "ok",
+      "n_results": 0,
+      "n_document_fields_fabricated": 0,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": null,\n    \"collection_date\": null,\n    \"report_date\": null\n  },\n  \"results\": [],\n  \"notes\": [],\n  \"inconsistencies\": []\n}"
+    },
+    "server_rss_peak_bytes": 8475607040,
+    "pipeline_rss_peak_bytes": 8564510720,
+    "pipeline_rss_scope": "sum of process-tree RSS, includes load; shared pages may be counted twice",
+    "gpu_sampling_error": null,
+    "vram_peak_mib_overall": 4355,
+    "vram_delta_mib_overall": 4355
+  },
+  "finished_utc": "2026-12-01T18:00:47+00:00"
+}

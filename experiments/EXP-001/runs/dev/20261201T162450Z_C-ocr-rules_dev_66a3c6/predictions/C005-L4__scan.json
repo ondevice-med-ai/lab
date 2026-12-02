@@ -1,0 +1,142 @@
+{
+  "doc_id": "C005-L4",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\"document\":{\"lab_name\":null,\"collection_date\":null,\"report_date\":null},\"results\":[{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"WBC\",\"value\":\"2.6\",\"unit\":\"10*3/uL\",\"reference_range\":\"4.0-11.0\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"RBC\",\"value\":\"6.19\",\"unit\":\"10*6/uL\",\"reference_range\":\"4.20-6.00\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HEMOGLOBIN.\",\"value\":\"20.6\",\"unit\":\"G/DL\",\"reference_range\":\"13.5-18.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HEMATOCRIT\",\"value\":\"58.0\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MCV.\",\"value\":\"93.7\",\"unit\":\"FL\",\"reference_range\":\"80.0-98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MCH.\",\"value\":\"33.3\",\"unit\":\"PG\",\"reference_range\":\"27.0-35.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"PLATELETS.\",\"value\":\"364\",\"unit\":\"10*3/uL\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":null},{\"panel\":\"DIABETES MONITORING\",\"analyte\":\"HEMOGLOBIN A1C...\",\"value\":\"4.6\",\"unit\":\"%\",\"reference_range\":\"<5.7\",\"flag\":null,\"comment\":null},{\"panel\":\"DIABETES MONITORING\",\"analyte\":\"ESTIMATED AVERAGE GLUCOSE.\",\"value\":\"85\",\"unit\":\"MG/DL\",\"reference_range\":null,\"flag\":null,\"comment\":null}],\"notes\":[\">> Method: HPLC, NGSP certified.\",\"NOTES\",\"Reference intervals are method-specific and apply to adults.\",\"This report supersedes any previously issued preliminary report.\"],\"inconsistencies\":[]}",
+  "output": {
+    "document": {
+      "lab_name": null,
+      "collection_date": null,
+      "report_date": null
+    },
+    "results": [
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "WBC",
+        "value": "2.6",
+        "unit": "10*3/uL",
+        "reference_range": "4.0-11.0",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "RBC",
+        "value": "6.19",
+        "unit": "10*6/uL",
+        "reference_range": "4.20-6.00",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "HEMOGLOBIN.",
+        "value": "20.6",
+        "unit": "G/DL",
+        "reference_range": "13.5-18.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "HEMATOCRIT",
+        "value": "58.0",
+        "unit": "%",
+        "reference_range": "38.0-52.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MCV.",
+        "value": "93.7",
+        "unit": "FL",
+        "reference_range": "80.0-98.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MCH.",
+        "value": "33.3",
+        "unit": "PG",
+        "reference_range": "27.0-35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "PLATELETS.",
+        "value": "364",
+        "unit": "10*3/uL",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "DIABETES MONITORING",
+        "analyte": "HEMOGLOBIN A1C...",
+        "value": "4.6",
+        "unit": "%",
+        "reference_range": "<5.7",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "DIABETES MONITORING",
+        "analyte": "ESTIMATED AVERAGE GLUCOSE.",
+        "value": "85",
+        "unit": "MG/DL",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      ">> Method: HPLC, NGSP certified.",
+      "NOTES",
+      "Reference intervals are method-specific and apply to adults.",
+      "This report supersedes any previously issued preliminary report."
+    ],
+    "inconsistencies": []
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "raw_output": "{\"document\":{\"lab_name\":null,\"collection_date\":null,\"report_date\":null},\"results\":[{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"WBC\",\"value\":\"2.6\",\"unit\":\"10*3/uL\",\"reference_range\":\"4.0-11.0\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"RBC\",\"value\":\"6.19\",\"unit\":\"10*6/uL\",\"reference_range\":\"4.20-6.00\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HEMOGLOBIN.\",\"value\":\"20.6\",\"unit\":\"G/DL\",\"reference_range\":\"13.5-18.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"HEMATOCRIT\",\"value\":\"58.0\",\"unit\":\"%\",\"reference_range\":\"38.0-52.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MCV.\",\"value\":\"93.7\",\"unit\":\"FL\",\"reference_range\":\"80.0-98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"MCH.\",\"value\":\"33.3\",\"unit\":\"PG\",\"reference_range\":\"27.0-35.0\",\"flag\":null,\"comment\":null},{\"panel\":\"COMPLETE BLOOD COUNT\",\"analyte\":\"PLATELETS.\",\"value\":\"364\",\"unit\":\"10*3/uL\",\"reference_range\":\"150-450\",\"flag\":null,\"comment\":null},{\"panel\":\"DIABETES MONITORING\",\"analyte\":\"HEMOGLOBIN A1C...\",\"value\":\"4.6\",\"unit\":\"%\",\"reference_range\":\"<5.7\",\"flag\":null,\"comment\":null},{\"panel\":\"DIABETES MONITORING\",\"analyte\":\"ESTIMATED AVERAGE GLUCOSE.\",\"value\":\"85\",\"unit\":\"MG/DL\",\"reference_range\":null,\"flag\":null,\"comment\":null}],\"notes\":[\">> Method: HPLC, NGSP certified.\",\"NOTES\",\"Reference intervals are method-specific and apply to adults.\",\"This report supersedes any previously issued preliminary report.\"],\"inconsistencies\":[]}",
+      "wall_s": 0.002462999999806925,
+      "phase": "subsequent",
+      "t0": 6583.6028285,
+      "t1": 6583.6053313,
+      "vram_peak_mib": null,
+      "rss_peak_bytes": null,
+      "usage": null
+    }
+  ],
+  "n_pages": 1,
+  "ocr_artifact": {
+    "path": "ocr/C005-L4__scan.ocr.json",
+    "digest": "c59fd913511d411a81a4cd0ce0a7b7dd9284ddfad4f7f915ca18f7e95740aca2",
+    "n_pages": 1,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/scan/C005-L4_p1.jpg": "3ea9468f90ecef101bf59c47c7bf969b955f3c97579e4800be337d342c29e3de"
+    },
+    "page_skew_deg": [
+      0.289
+    ]
+  },
+  "timing": {
+    "preprocess_s": 2.962877499999877,
+    "artifact_reuse_s": 0.016359899999770278,
+    "inference_s": 0.002462999999806925,
+    "structure_s": 0.002462999999806925,
+    "end_to_end_s": 2.9653404999996837,
+    "end_to_end_s_per_page": 2.9653404999996837,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 2.9653404999996837
+}

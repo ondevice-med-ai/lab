@@ -1,0 +1,164 @@
+{
+  "doc_id": "C005-L1",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Riverbend Diagnostics\",\n    \"collection_date\": \"2025-06-28\",\n    \"report_date\": \"2025-06-30\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2.6 L\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"4.0 - 11.0\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.19 H\",\n      \"unit\": \"10^6/uL\",\n      \"reference_range\": \"4.20 - 6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"20.6 H\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"13.5 -18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"58.0 H\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0 - 52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"93.7\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0 - 98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"33.3\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0 - 35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"364\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"150- 450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Hemoglobin A1c\",\n      \"value\": \"4.6\",\n      \"unit\": \"%\",\n      \"reference_range\": \"< 5.7\",\n      \"flag\": null,\n      \"comment\": \"Method: HPLC, NGSP certified.\"\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Estimated Average Glucose\",\n      \"value\": \"85\",\n      \"unit\": \"mg/dlL\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"This rue pes  u e po sport\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Hemoglobin\",\n      \"description\": \"Flag 'H' indicates value is high, but value 20.6 is within reference range 13.5 -18.0 (20.6 > 18.0). Wait, 20.6 is outside 13.5-18.0. The flag H is correct for 20.6 vs 18.0. Re-evaluating WBC: Value 2.6, Flag L, Range 4.0-11.0. 2.6 < 4.0, so L is correct. Re-evaluating RBC: Value 6.19, Flag H, Range 4.20-6.00. 6.19 > 6.00, so H is correct. Re-evaluating Hematocrit: Value 58.0, Flag H, Range 38.0-52.0. 58.0 > 52.0, so H is correct. Re-evaluating MCV: Value 93.7, Range 80.0-98.0. 93.7 is inside range. Flag is null. Correct. Re-evaluating MCH: Value 33.3, Range 27.0-35.0. Inside range. Flag null. Correct. Re-evaluating Platelets: Value 364, Range 150-450. Inside range. Flag null. Correct. Re-evaluating Hemoglobin A1c: Value 4.6, Range < 5.7. Inside range. Flag null. Correct. Re-evaluating EAG: Value 85, Unit mg/dlL. Reference null. No flag. Correct. Check for unit mismatches. Hemoglobin unit '7p/6' is non-standard but copied. Platelets unit '10^3/uL' is standard. Check for impossible values. All seem physically possible. Check for contradictions. WBC 2.6 L (Low). RBC 6.19 H (High). Hgb 20.6 H (High). Hct 58.0 H (High). MCV 93.7 (Normal). MCH 33.3 (Normal). Platelets 364 (Normal). HbA1c 4.6 (Normal). EAG 85 (Normal). Wait, looking closely at Hemoglobin unit: '7p/6'. Looking at Hematocrit unit: '%'. Looking at MCV unit: 'fL'. Looking at MCH unit: 'pg'. Looking at Platelets unit: '10^3/uL'. Looking at WBC unit: '10^3/uL'. Looking at RBC unit: '10^6/uL'. All units seem consistent with their analytes except Hemoglobin '7p/6' which is weird but copied. Check for value contradictions. Is there a value that contradicts its flag? WBC 2.6 < 4.0 -> L. Correct. RBC 6.19 > 6.00 -> H. Correct. Hgb 20.6 > 18.0 -> H. Correct. Hct 58.0 > 52.0 -> H. Correct. MCV 93.7 in 80-98 -> No flag. Correct. MCH 33.3 in 27-35 -> No flag. Correct. Platelets 364 in 150-450 -> No flag. Correct. HbA1c 4.6 < 5.7 -> No flag. Correct. EAG 85 -> No flag. Correct. Check for unit mismatches. Hemoglobin value 20.6 with unit 7p/6. Reference 13.5-18.0. If unit is g/dL, 20.6 is high. If unit is g/L, 20.6 is normal. But unit is printed as 7p/6. This is likely a typo for g/dL or similar, but rule says copy exactly. Is '7p/6' a unit that fits 20.6? No. But is it a contradiction? The rule says \"}\n    ]\n  }",
+  "output": {
+    "document": {
+      "lab_name": "Riverbend Diagnostics",
+      "collection_date": "2025-06-28",
+      "report_date": "2025-06-30"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "WBC",
+        "value": "2.6 L",
+        "unit": "10^3/uL",
+        "reference_range": "4.0 - 11.0",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "RBC",
+        "value": "6.19 H",
+        "unit": "10^6/uL",
+        "reference_range": "4.20 - 6.00",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hemoglobin",
+        "value": "20.6 H",
+        "unit": "7p/6",
+        "reference_range": "13.5 -18.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hematocrit",
+        "value": "58.0 H",
+        "unit": "%",
+        "reference_range": "38.0 - 52.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCV",
+        "value": "93.7",
+        "unit": "fL",
+        "reference_range": "80.0 - 98.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCH",
+        "value": "33.3",
+        "unit": "pg",
+        "reference_range": "27.0 - 35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelets",
+        "value": "364",
+        "unit": "10^3/uL",
+        "reference_range": "150- 450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Diabetes Monitoring",
+        "analyte": "Hemoglobin A1c",
+        "value": "4.6",
+        "unit": "%",
+        "reference_range": "< 5.7",
+        "flag": null,
+        "comment": "Method: HPLC, NGSP certified."
+      },
+      {
+        "panel": "Diabetes Monitoring",
+        "analyte": "Estimated Average Glucose",
+        "value": "85",
+        "unit": "mg/dlL",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Reference intervals are method-specific and apply to adults.",
+      "This rue pes  u e po sport"
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "Hemoglobin",
+        "description": "Flag 'H' indicates value is high, but value 20.6 is within reference range 13.5 -18.0 (20.6 > 18.0). Wait, 20.6 is outside 13.5-18.0. The flag H is correct for 20.6 vs 18.0. Re-evaluating WBC: Value 2.6, Flag L, Range 4.0-11.0. 2.6 < 4.0, so L is correct. Re-evaluating RBC: Value 6.19, Flag H, Range 4.20-6.00. 6.19 > 6.00, so H is correct. Re-evaluating Hematocrit: Value 58.0, Flag H, Range 38.0-52.0. 58.0 > 52.0, so H is correct. Re-evaluating MCV: Value 93.7, Range 80.0-98.0. 93.7 is inside range. Flag is null. Correct. Re-evaluating MCH: Value 33.3, Range 27.0-35.0. Inside range. Flag null. Correct. Re-evaluating Platelets: Value 364, Range 150-450. Inside range. Flag null. Correct. Re-evaluating Hemoglobin A1c: Value 4.6, Range < 5.7. Inside range. Flag null. Correct. Re-evaluating EAG: Value 85, Unit mg/dlL. Reference null. No flag. Correct. Check for unit mismatches. Hemoglobin unit '7p/6' is non-standard but copied. Platelets unit '10^3/uL' is standard. Check for impossible values. All seem physically possible. Check for contradictions. WBC 2.6 L (Low). RBC 6.19 H (High). Hgb 20.6 H (High). Hct 58.0 H (High). MCV 93.7 (Normal). MCH 33.3 (Normal). Platelets 364 (Normal). HbA1c 4.6 (Normal). EAG 85 (Normal). Wait, looking closely at Hemoglobin unit: '7p/6'. Looking at Hematocrit unit: '%'. Looking at MCV unit: 'fL'. Looking at MCH unit: 'pg'. Looking at Platelets unit: '10^3/uL'. Looking at WBC unit: '10^3/uL'. Looking at RBC unit: '10^6/uL'. All units seem consistent with their analytes except Hemoglobin '7p/6' which is weird but copied. Check for value contradictions. Is there a value that contradicts its flag? WBC 2.6 < 4.0 -> L. Correct. RBC 6.19 > 6.00 -> H. Correct. Hgb 20.6 > 18.0 -> H. Correct. Hct 58.0 > 52.0 -> H. Correct. MCV 93.7 in 80-98 -> No flag. Correct. MCH 33.3 in 27-35 -> No flag. Correct. Platelets 364 in 150-450 -> No flag. Correct. HbA1c 4.6 < 5.7 -> No flag. Correct. EAG 85 -> No flag. Correct. Check for unit mismatches. Hemoglobin value 20.6 with unit 7p/6. Reference 13.5-18.0. If unit is g/dL, 20.6 is high. If unit is g/L, 20.6 is normal. But unit is printed as 7p/6. This is likely a typo for g/dL or similar, but rule says copy exactly. Is '7p/6' a unit that fits 20.6? No. But is it a contradiction? The rule says "
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Riverbend Diagnostics\",\n    \"collection_date\": \"2025-06-28\",\n    \"report_date\": \"2025-06-30\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2.6 L\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"4.0 - 11.0\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.19 H\",\n      \"unit\": \"10^6/uL\",\n      \"reference_range\": \"4.20 - 6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"20.6 H\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"13.5 -18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"58.0 H\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0 - 52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"93.7\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0 - 98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"33.3\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0 - 35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"364\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"150- 450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Hemoglobin A1c\",\n      \"value\": \"4.6\",\n      \"unit\": \"%\",\n      \"reference_range\": \"< 5.7\",\n      \"flag\": null,\n      \"comment\": \"Method: HPLC, NGSP certified.\"\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Estimated Average Glucose\",\n      \"value\": \"85\",\n      \"unit\": \"mg/dlL\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"This rue pes  u e po sport\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Hemoglobin\",\n      \"description\": \"Flag 'H' indicates value is high, but value 20.6 is within reference range 13.5 -18.0 (20.6 > 18.0). Wait, 20.6 is outside 13.5-18.0. The flag H is correct for 20.6 vs 18.0. Re-evaluating WBC: Value 2.6, Flag L, Range 4.0-11.0. 2.6 < 4.0, so L is correct. Re-evaluating RBC: Value 6.19, Flag H, Range 4.20-6.00. 6.19 > 6.00, so H is correct. Re-evaluating Hematocrit: Value 58.0, Flag H, Range 38.0-52.0. 58.0 > 52.0, so H is correct. Re-evaluating MCV: Value 93.7, Range 80.0-98.0. 93.7 is inside range. Flag is null. Correct. Re-evaluating MCH: Value 33.3, Range 27.0-35.0. Inside range. Flag null. Correct. Re-evaluating Platelets: Value 364, Range 150-450. Inside range. Flag null. Correct. Re-evaluating Hemoglobin A1c: Value 4.6, Range < 5.7. Inside range. Flag null. Correct. Re-evaluating EAG: Value 85, Unit mg/dlL. Reference null. No flag. Correct. Check for unit mismatches. Hemoglobin unit '7p/6' is non-standard but copied. Platelets unit '10^3/uL' is standard. Check for impossible values. All seem physically possible. Check for contradictions. WBC 2.6 L (Low). RBC 6.19 H (High). Hgb 20.6 H (High). Hct 58.0 H (High). MCV 93.7 (Normal). MCH 33.3 (Normal). Platelets 364 (Normal). HbA1c 4.6 (Normal). EAG 85 (Normal). Wait, looking closely at Hemoglobin unit: '7p/6'. Looking at Hematocrit unit: '%'. Looking at MCV unit: 'fL'. Looking at MCH unit: 'pg'. Looking at Platelets unit: '10^3/uL'. Looking at WBC unit: '10^3/uL'. Looking at RBC unit: '10^6/uL'. All units seem consistent with their analytes except Hemoglobin '7p/6' which is weird but copied. Check for value contradictions. Is there a value that contradicts its flag? WBC 2.6 < 4.0 -> L. Correct. RBC 6.19 > 6.00 -> H. Correct. Hgb 20.6 > 18.0 -> H. Correct. Hct 58.0 > 52.0 -> H. Correct. MCV 93.7 in 80-98 -> No flag. Correct. MCH 33.3 in 27-35 -> No flag. Correct. Platelets 364 in 150-450 -> No flag. Correct. HbA1c 4.6 < 5.7 -> No flag. Correct. EAG 85 -> No flag. Correct. Check for unit mismatches. Hemoglobin value 20.6 with unit 7p/6. Reference 13.5-18.0. If unit is g/dL, 20.6 is high. If unit is g/L, 20.6 is normal. But unit is printed as 7p/6. This is likely a typo for g/dL or similar, but rule says copy exactly. Is '7p/6' a unit that fits 20.6? No. But is it a contradiction? The rule says \"}\n    ]\n  }",
+      "finish_reason": "stop",
+      "wall_s": 40.87979069999983,
+      "t0": 4672.3769883,
+      "t1": 4713.256779,
+      "usage": {
+        "completion_tokens": 1772,
+        "prompt_tokens": 982,
+        "total_tokens": 2754,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 982,
+        "prompt_ms": 509.909,
+        "prompt_per_token_ms": 0.5192556008146639,
+        "prompt_per_second": 1925.8338252511724,
+        "predicted_n": 1772,
+        "predicted_ms": 40294.357,
+        "predicted_per_token_ms": 22.75231902879729,
+        "predicted_per_second": 43.95156373881335
+      },
+      "vram_peak_mib": 3537,
+      "rss_peak_bytes": 8250642432,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 2.632794399999966,
+    "inference_s": 40.88537810000071,
+    "end_to_end_s": 43.518172500000674,
+    "end_to_end_s_per_page": 43.518172500000674,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 43.518172500000674,
+  "ocr_artifact": {
+    "path": "ocr/C005-L1__scan.ocr.json",
+    "digest": "7922845482073981d205aa77d238871afa6a6057b722dcf46e0a62026f48d8d1",
+    "n_pages": 1,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/scan/C005-L1_p1.jpg": "05183b405e2e55aa1f0c137bc0db2d829432f0fe37f1617cb8a811e9c1b80a46"
+    },
+    "page_skew_deg": [
+      -0.975
+    ]
+  },
+  "input_text_sha256": "cb37df4cc2c747cb4803a9af8950dcacfd9612f9ea773cc45fb01f8aa103737c"
+}

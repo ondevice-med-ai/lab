@@ -1,0 +1,43 @@
+{
+ "scorer_version": "1.0.0",
+ "scorer_code_sha256": "2d3a98369c78c6f73836b47b03074b4e96a19fad8362c4ae4c87cd89e1e9c954",
+ "output_schema": "extraction-1",
+ "schema_sha256": "a2604708cd201bcef00731db348a5ae30f06da72bf86ad1a2b2480d7565878e2",
+ "dataset": {
+  "dir": "~/.cache/ondevice-med-ai/external/gritworks/omai",
+  "manifest_sha256": "f7c05980e6807ae7b1cdf6502b1774d9b95d5d3f70e8990eabcbbc0515450aee",
+  "expected_by_run": "f7c05980e6807ae7b1cdf6502b1774d9b95d5d3f70e8990eabcbbc0515450aee",
+  "files_used": {
+   "gt/GW-LAB.json": "c280459e5639135b87ab1e08388dda1b24fa1f5e50fadd3e3b833b7c0844fa8a"
+  }
+ },
+ "run": {
+  "run.json": "de15a7ac5beda9826e4ea833a4014feed134c01ac327bd4410ba8099d3390aef",
+  "jobs.json": "2793b50f6b11944423eeec0e7c83809288ab139a928aededbbd14918cb8f036d"
+ },
+ "predictions": {
+  "GW-LAB__lowlight.json": "c9bee076d655b5f359d31ac3a7abd53119445bf4b56b191686013421a515df19",
+  "GW-LAB__png.json": "52a319adecc20f9e75d0b08b893a95f180f3f5ef6630dd370f3c3bf246be591d"
+ },
+ "artifacts": {
+  "ocr/GW-LAB__lowlight.ocr.json": "f2a18c02e22840627d56857a0ec48878ebc559569638ed0ee1270b640ae2a97b",
+  "ocr/GW-LAB__png.ocr.json": "8c6ff45639f6ce0ded948206ead822216aed64299a367c290c4a83ab56f21994",
+  "ocr/__blank__.ocr.json": "9013a4152e82173f237f001838bb6aad7291e6cd3abbc36e407225d334893d6b"
+ },
+ "outputs": {
+  "records.jsonl": "2b75d6167d0681b86e2fa1e2f699414d189ecf01f39c07836bf7f487570c9b86",
+  "documents.jsonl": "e86aaeef4615271d78c47447943b3ea19f147732f4dae25ef87645da8109c493",
+  "anomalies.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "aggregate.json": "71519867ff8c682aec945f46ecbacf3f21d183b7482a4f6e768b9f69ae34b347"
+ },
+ "input_documents": {
+  "verified_at_score_time": true,
+  "n_files": 2,
+  "manifest_sha256": "f7c05980e6807ae7b1cdf6502b1774d9b95d5d3f70e8990eabcbbc0515450aee"
+ },
+ "responses": {
+  "__blank____png__a1_p1.json": "4287cf290b6e60fc74eacc200f90621bd1a711c21e7229e4a106c1d0bc49363a",
+  "GW-LAB__lowlight__a1_p1.json": "5bcea01e2f146d6929657f208339390c659b06348f1d413892306fa54d45531d",
+  "GW-LAB__png__a1_p1.json": "cc789962ff4a1319325e53a88fc9b4d2eb7daf6d530c87e60b40a8930354860b"
+ }
+}

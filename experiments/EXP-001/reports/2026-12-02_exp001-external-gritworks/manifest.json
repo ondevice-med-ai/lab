@@ -1,0 +1,26 @@
+{
+ "report_code": {
+  "file": "report.py",
+  "sha256": "6ef44ad1fa864ae10a529aaa0189e8a7905d286853bb2039104ca4b768caba71"
+ },
+ "scorer_version": "1.0.0",
+ "git": {
+  "commit": "bbb4f98c40bfc5188f7f95a72c2764339121f13e",
+  "dirty": false
+ },
+ "score_manifests": {
+  "20261201T194631Z_A-gemma4-e2b_external_dde25c": "aaa9d4a4e5b55918b4f42c0f3dc88029278602b858b54eecbf8e157ede401e42",
+  "20261201T194811Z_A-qwen3.5-4b_external_bcffa8": "b78fbf49812096fb4fb04c2d7a84c65e32c591c82a603b8f203b2964322fccc9",
+  "20261201T195057Z_B-ocr-gemma4-e2b_external_c47553": "d28fe7bcf1d969945873d4ea08e183cf6425823477025303f7a5ccd5516bd6af",
+  "20261201T195422Z_B-ocr-qwen3.5-4b_external_af1ccb": "cc607266e814e926c5299e74072296cf52a90e08f2d990d3f35956c348d90eca",
+  "20261201T195626Z_C-ocr-rules_external_1ec70d": "3dff9b398223917ada057d04800d53b43ae586c5ed09632abaed5f43878e5641"
+ },
+ "official_attempts_under_freeze": [],
+ "outputs": {
+  "figure.png": "be31490b0d365fc73dd8c438357eaeb4fe9270536d8a40dbb18673dd6970d08d",
+  "report.html": "6ccd4b843fb0c01539eedbdbc276517cde9a433954d31669a188dd6d7ab59e41",
+  "report.md": "2f06474aeac4c564cc2d5df3abf74b898387192f9bdcc7ba0dd8a26cada4e499",
+  "results.csv": "2bb303211c02676e587763ffbb3e24c020e5f88219f39512c3d79a49393c1a9f",
+  "results.json": "82ce138e414aecd29d4c0726dafa2e937c55dae386fbc9374504b6eaabd10ced"
+ }
+}

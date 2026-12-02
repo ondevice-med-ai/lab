@@ -1,0 +1,42 @@
+{
+ "scorer_version": "1.0.0",
+ "scorer_code_sha256": "2d3a98369c78c6f73836b47b03074b4e96a19fad8362c4ae4c87cd89e1e9c954",
+ "output_schema": "extraction-1",
+ "schema_sha256": "a2604708cd201bcef00731db348a5ae30f06da72bf86ad1a2b2480d7565878e2",
+ "dataset": {
+  "dir": "~/.cache/ondevice-med-ai/external/gritworks/omai",
+  "manifest_sha256": "f7c05980e6807ae7b1cdf6502b1774d9b95d5d3f70e8990eabcbbc0515450aee",
+  "expected_by_run": "f7c05980e6807ae7b1cdf6502b1774d9b95d5d3f70e8990eabcbbc0515450aee",
+  "files_used": {
+   "gt/GW-LAB.json": "c280459e5639135b87ab1e08388dda1b24fa1f5e50fadd3e3b833b7c0844fa8a"
+  }
+ },
+ "run": {
+  "run.json": "c0de58334c2939e619dfc5d93fe638436920ad07b5e9438112f10e21400f5f44",
+  "jobs.json": "2793b50f6b11944423eeec0e7c83809288ab139a928aededbbd14918cb8f036d"
+ },
+ "predictions": {
+  "GW-LAB__lowlight.json": "3ae2e3942787d79d5a21c430609da0ca15e9bdcb5a35611e74564a645420203d",
+  "GW-LAB__png.json": "d110aaf16fad05c42772354d43785baaa22481e0a63efe44d1cd0b69ca3c8612"
+ },
+ "artifacts": {
+  "ocr/GW-LAB__lowlight.ocr.json": "f2a18c02e22840627d56857a0ec48878ebc559569638ed0ee1270b640ae2a97b",
+  "ocr/GW-LAB__png.ocr.json": "8c6ff45639f6ce0ded948206ead822216aed64299a367c290c4a83ab56f21994",
+  "ocr/__blank__.ocr.json": "9013a4152e82173f237f001838bb6aad7291e6cd3abbc36e407225d334893d6b"
+ },
+ "outputs": {
+  "records.jsonl": "bca53b6e1c3f154a6993d3a2b08c49aca9f48a34efa7714e13923e08e9e8065b",
+  "documents.jsonl": "30bfd473654d0b218f1e1443a467768123aa2946cb8de77cf9c2bca7fdbbe890",
+  "anomalies.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "aggregate.json": "1df3994a3f7dad8a732b0af6b6dc49010be423c20d8f1525cd3f40a061a4fdf1"
+ },
+ "input_documents": {
+  "verified_at_score_time": true,
+  "n_files": 2,
+  "manifest_sha256": "f7c05980e6807ae7b1cdf6502b1774d9b95d5d3f70e8990eabcbbc0515450aee"
+ },
+ "responses": {
+  "GW-LAB__lowlight__a1_p1.json": "652757cd44f77b9995b8b5a0b39211376d24ccb472832d17afeb65756b8d70ac",
+  "GW-LAB__png__a1_p1.json": "500da5c6bf7582d4559650732e6db4f7d8e88759b12bc799a3ddd871201daa52"
+ }
+}

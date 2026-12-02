@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"SYNTHETIC TEST DOCUMENT - NOT A REAL PATIENT - FOR RESEARCH ONLY\",\n    \"collection_date\": null,\n    \"report_date\": null\n  },\n  \"results\": [],\"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\"\n  ],\n  \"inconsistencies\": []\n}",
+  "finish_reason": "stop",
+  "wall_s": 3.291339600000356,
+  "t0": 30584.9973918,
+  "t1": 30588.2887314,
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 1589,
+    "total_tokens": 1698,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1589,
+    "prompt_ms": 1247.749,
+    "prompt_per_token_ms": 0.7852416614222781,
+    "prompt_per_second": 1273.4933067467896,
+    "predicted_n": 109,
+    "predicted_ms": 1890.931,
+    "predicted_per_token_ms": 17.50862037037037,
+    "predicted_per_second": 57.11472285345155
+  },
+  "vram_peak_mib": 3273,
+  "rss_peak_bytes": 3414188032,
+  "phase": "subsequent"
+}

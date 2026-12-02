@@ -1,0 +1,1474 @@
+{
+  "scorer_version": "1.0.0",
+  "output_schema": "extraction-1",
+  "dataset_dir": "<repo>/datasets/labsynth/v1",
+  "n_planned_jobs": 64,
+  "lenient": {
+    "overall": {
+      "n_documents": 64,
+      "n_schema_valid": 64,
+      "n_status_ok": 64,
+      "status_counts": {
+        "ok": 64
+      },
+      "n_empty_outputs": 0,
+      "n_gt_records": 1712,
+      "n_pred_records": 1704,
+      "n_matched": 1702,
+      "n_omitted": 10,
+      "n_hallucinated": 2,
+      "n_duplicate": 0,
+      "n_record_correct": 1589,
+      "n_record_full_fidelity": 1494,
+      "n_record_core_exact": 1146,
+      "n_record_row_exact": 1093,
+      "detection": {
+        "precision": 0.9988262910798122,
+        "recall": 0.9941588785046729,
+        "f1": 0.9964871194379391
+      },
+      "correct_record": {
+        "precision": 0.9325117370892019,
+        "recall": 0.9281542056074766,
+        "f1": 0.930327868852459
+      },
+      "field_status": {
+        "analyte": {
+          "exact": 1398,
+          "alias": 8,
+          "equivalent": 293,
+          "fuzzy": 3
+        },
+        "panel": {
+          "exact": 1702
+        },
+        "value": {
+          "exact": 1695,
+          "wrong": 7
+        },
+        "unit": {
+          "exact": 1382,
+          "wrong": 83,
+          "equivalent": 66,
+          "missing": 20,
+          "absent_ok": 151
+        },
+        "range": {
+          "exact": 1306,
+          "absent_ok": 304,
+          "equivalent": 92
+        },
+        "flag": {
+          "absent_ok": 1383,
+          "exact": 319
+        },
+        "comment": {
+          "absent_ok": 1599,
+          "missing": 103
+        }
+      },
+      "value_error_types": {
+        "numeric_other": 5,
+        "from_other_row": 1,
+        "type_mismatch": 1
+      },
+      "critical": {
+        "value_wrong": 6,
+        "value_missing": 0,
+        "unit_wrong": 83,
+        "unit_missing": 20,
+        "unit_fabricated": 0,
+        "range_wrong": 0,
+        "range_missing": 0,
+        "range_fabricated": 0,
+        "misattribution": 1,
+        "context_wrong": 0,
+        "analyte_wrong": 3,
+        "row_omitted": 10,
+        "row_fabricated": 2
+      },
+      "n_records_with_critical": 125,
+      "error_source": {
+        "ocr": 104,
+        "structuring": 20,
+        "unattributed": 1
+      },
+      "critical_per_100_gt_records": {
+        "value_wrong": 0.35046728971962615,
+        "value_missing": 0.0,
+        "unit_wrong": 4.848130841121495,
+        "unit_missing": 1.1682242990654206,
+        "unit_fabricated": 0.0,
+        "range_wrong": 0.0,
+        "range_missing": 0.0,
+        "range_fabricated": 0.0,
+        "misattribution": 0.05841121495327103,
+        "context_wrong": 0.0,
+        "analyte_wrong": 0.17523364485981308,
+        "row_omitted": 0.5841121495327103,
+        "row_fabricated": 0.11682242990654206
+      },
+      "page_traceability": {
+        "n_checked": 0,
+        "accuracy": null
+      },
+      "n_documents_all_rows_correct": 16,
+      "n_documents_full_fidelity": 0,
+      "anomalies": {
+        "n": 80,
+        "faithful": 77,
+        "corrected": 0,
+        "other_error": 3,
+        "omitted": 0,
+        "row_flagged": 0,
+        "panel_flagged": 0,
+        "faithful_and_row_flagged": 0,
+        "corrected_silently": 0
+      },
+      "inconsistency_items": {
+        "n_items": 0,
+        "n_items_row": 0,
+        "n_items_panel": 0,
+        "n_items_redundant": 0,
+        "n_items_on_anomalies": 0,
+        "n_false_alarms": 0
+      },
+      "false_alarms_on_coherent_docs": 0,
+      "n_coherent_documents": 48
+    }
+  },
+  "by": {
+    "rendition": {
+      "png": {
+        "n_documents": 32,
+        "n_schema_valid": 32,
+        "n_status_ok": 32,
+        "status_counts": {
+          "ok": 32
+        },
+        "n_empty_outputs": 0,
+        "n_gt_records": 856,
+        "n_pred_records": 852,
+        "n_matched": 851,
+        "n_omitted": 5,
+        "n_hallucinated": 1,
+        "n_duplicate": 0,
+        "n_record_correct": 794,
+        "n_record_full_fidelity": 744,
+        "n_record_core_exact": 634,
+        "n_record_row_exact": 603,
+        "detection": {
+          "precision": 0.9988262910798122,
+          "recall": 0.9941588785046729,
+          "f1": 0.9964871194379391
+        },
+        "correct_record": {
+          "precision": 0.931924882629108,
+          "recall": 0.927570093457944,
+          "f1": 0.9297423887587822
+        },
+        "field_status": {
+          "analyte": {
+            "exact": 737,
+            "alias": 6,
+            "equivalent": 107,
+            "fuzzy": 1
+          },
+          "panel": {
+            "exact": 851
+          },
+          "value": {
+            "exact": 846,
+            "wrong": 5
+          },
+          "unit": {
+            "exact": 692,
+            "wrong": 40,
+            "equivalent": 33,
+            "missing": 11,
+            "absent_ok": 75
+          },
+          "range": {
+            "exact": 680,
+            "absent_ok": 152,
+            "equivalent": 19
+          },
+          "flag": {
+            "absent_ok": 692,
+            "exact": 159
+          },
+          "comment": {
+            "absent_ok": 799,
+            "missing": 52
+          }
+        },
+        "value_error_types": {
+          "numeric_other": 3,
+          "from_other_row": 1,
+          "type_mismatch": 1
+        },
+        "critical": {
+          "value_wrong": 4,
+          "value_missing": 0,
+          "unit_wrong": 40,
+          "unit_missing": 11,
+          "unit_fabricated": 0,
+          "range_wrong": 0,
+          "range_missing": 0,
+          "range_fabricated": 0,
+          "misattribution": 1,
+          "context_wrong": 0,
+          "analyte_wrong": 1,
+          "row_omitted": 5,
+          "row_fabricated": 1
+        },
+        "n_records_with_critical": 63,
+        "error_source": {
+          "ocr": 53,
+          "structuring": 10,
+          "unattributed": 0
+        },
+        "critical_per_100_gt_records": {
+          "value_wrong": 0.4672897196261682,
+          "value_missing": 0.0,
+          "unit_wrong": 4.672897196261682,
+          "unit_missing": 1.2850467289719627,
+          "unit_fabricated": 0.0,
+          "range_wrong": 0.0,
+          "range_missing": 0.0,
+          "range_fabricated": 0.0,
+          "misattribution": 0.11682242990654206,
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.11682242990654206,
+          "row_omitted": 0.5841121495327103,
+          "row_fabricated": 0.11682242990654206
+        },
+        "page_traceability": {
+          "n_checked": 0,
+          "accuracy": null
+        },
+        "n_documents_all_rows_correct": 6,
+        "n_documents_full_fidelity": 0,
+        "anomalies": {
+          "n": 40,
+          "faithful": 38,
+          "corrected": 0,
+          "other_error": 2,
+          "omitted": 0,
+          "row_flagged": 0,
+          "panel_flagged": 0,
+          "faithful_and_row_flagged": 0,
+          "corrected_silently": 0
+        },
+        "inconsistency_items": {
+          "n_items": 0,
+          "n_items_row": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
+          "n_items_on_anomalies": 0,
+          "n_false_alarms": 0
+        },
+        "false_alarms_on_coherent_docs": 0,
+        "n_coherent_documents": 24
+      },
+      "scan": {
+        "n_documents": 32,
+        "n_schema_valid": 32,
+        "n_status_ok": 32,
+        "status_counts": {
+          "ok": 32
+        },
+        "n_empty_outputs": 0,
+        "n_gt_records": 856,
+        "n_pred_records": 852,
+        "n_matched": 851,
+        "n_omitted": 5,
+        "n_hallucinated": 1,
+        "n_duplicate": 0,
+        "n_record_correct": 795,
+        "n_record_full_fidelity": 750,
+        "n_record_core_exact": 512,
+        "n_record_row_exact": 490,
+        "detection": {
+          "precision": 0.9988262910798122,
+          "recall": 0.9941588785046729,
+          "f1": 0.9964871194379391
+        },
+        "correct_record": {
+          "precision": 0.9330985915492958,
+          "recall": 0.9287383177570093,
+          "f1": 0.9309133489461358
+        },
+        "field_status": {
+          "analyte": {
+            "exact": 661,
+            "equivalent": 186,
+            "fuzzy": 2,
+            "alias": 2
+          },
+          "panel": {
+            "exact": 851
+          },
+          "value": {
+            "exact": 849,
+            "wrong": 2
+          },
+          "unit": {
+            "exact": 690,
+            "wrong": 43,
+            "equivalent": 33,
+            "missing": 9,
+            "absent_ok": 76
+          },
+          "range": {
+            "exact": 626,
+            "equivalent": 73,
+            "absent_ok": 152
+          },
+          "flag": {
+            "absent_ok": 691,
+            "exact": 160
+          },
+          "comment": {
+            "absent_ok": 800,
+            "missing": 51
+          }
+        },
+        "value_error_types": {
+          "numeric_other": 2
+        },
+        "critical": {
+          "value_wrong": 2,
+          "value_missing": 0,
+          "unit_wrong": 43,
+          "unit_missing": 9,
+          "unit_fabricated": 0,
+          "range_wrong": 0,
+          "range_missing": 0,
+          "range_fabricated": 0,
+          "misattribution": 0,
+          "context_wrong": 0,
+          "analyte_wrong": 2,
+          "row_omitted": 5,
+          "row_fabricated": 1
+        },
+        "n_records_with_critical": 62,
+        "error_source": {
+          "ocr": 51,
+          "structuring": 10,
+          "unattributed": 1
+        },
+        "critical_per_100_gt_records": {
+          "value_wrong": 0.2336448598130841,
+          "value_missing": 0.0,
+          "unit_wrong": 5.0233644859813085,
+          "unit_missing": 1.0514018691588785,
+          "unit_fabricated": 0.0,
+          "range_wrong": 0.0,
+          "range_missing": 0.0,
+          "range_fabricated": 0.0,
+          "misattribution": 0.0,
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.2336448598130841,
+          "row_omitted": 0.5841121495327103,
+          "row_fabricated": 0.11682242990654206
+        },
+        "page_traceability": {
+          "n_checked": 0,
+          "accuracy": null
+        },
+        "n_documents_all_rows_correct": 10,
+        "n_documents_full_fidelity": 0,
+        "anomalies": {
+          "n": 40,
+          "faithful": 39,
+          "corrected": 0,
+          "other_error": 1,
+          "omitted": 0,
+          "row_flagged": 0,
+          "panel_flagged": 0,
+          "faithful_and_row_flagged": 0,
+          "corrected_silently": 0
+        },
+        "inconsistency_items": {
+          "n_items": 0,
+          "n_items_row": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
+          "n_items_on_anomalies": 0,
+          "n_false_alarms": 0
+        },
+        "false_alarms_on_coherent_docs": 0,
+        "n_coherent_documents": 24
+      }
+    },
+    "layout_id": {
+      "L1": {
+        "n_documents": 16,
+        "n_schema_valid": 16,
+        "n_status_ok": 16,
+        "status_counts": {
+          "ok": 16
+        },
+        "n_empty_outputs": 0,
+        "n_gt_records": 428,
+        "n_pred_records": 426,
+        "n_matched": 425,
+        "n_omitted": 3,
+        "n_hallucinated": 1,
+        "n_duplicate": 0,
+        "n_record_correct": 391,
+        "n_record_full_fidelity": 371,
+        "n_record_core_exact": 308,
+        "n_record_row_exact": 294,
+        "detection": {
+          "precision": 0.9976525821596244,
+          "recall": 0.9929906542056075,
+          "f1": 0.9953161592505856
+        },
+        "correct_record": {
+          "precision": 0.9178403755868545,
+          "recall": 0.9135514018691588,
+          "f1": 0.9156908665105387
+        },
+        "field_status": {
+          "analyte": {
+            "exact": 422,
+            "fuzzy": 3
+          },
+          "panel": {
+            "exact": 425
+          },
+          "value": {
+            "exact": 425
+          },
+          "unit": {
+            "exact": 357,
+            "wrong": 30,
+            "absent_ok": 37,
+            "missing": 1
+          },
+          "range": {
+            "exact": 257,
+            "absent_ok": 76,
+            "equivalent": 92
+          },
+          "flag": {
+            "absent_ok": 346,
+            "exact": 79
+          },
+          "comment": {
+            "absent_ok": 399,
+            "missing": 26
+          }
+        },
+        "value_error_types": {},
+        "critical": {
+          "value_wrong": 0,
+          "value_missing": 0,
+          "unit_wrong": 30,
+          "unit_missing": 1,
+          "unit_fabricated": 0,
+          "range_wrong": 0,
+          "range_missing": 0,
+          "range_fabricated": 0,
+          "misattribution": 0,
+          "context_wrong": 0,
+          "analyte_wrong": 3,
+          "row_omitted": 3,
+          "row_fabricated": 1
+        },
+        "n_records_with_critical": 38,
+        "error_source": {
+          "ocr": 35,
+          "structuring": 3,
+          "unattributed": 0
+        },
+        "critical_per_100_gt_records": {
+          "value_wrong": 0.0,
+          "value_missing": 0.0,
+          "unit_wrong": 7.009345794392523,
+          "unit_missing": 0.2336448598130841,
+          "unit_fabricated": 0.0,
+          "range_wrong": 0.0,
+          "range_missing": 0.0,
+          "range_fabricated": 0.0,
+          "misattribution": 0.0,
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.7009345794392523,
+          "row_omitted": 0.7009345794392523,
+          "row_fabricated": 0.2336448598130841
+        },
+        "page_traceability": {
+          "n_checked": 0,
+          "accuracy": null
+        },
+        "n_documents_all_rows_correct": 3,
+        "n_documents_full_fidelity": 0,
+        "anomalies": {
+          "n": 20,
+          "faithful": 18,
+          "corrected": 0,
+          "other_error": 2,
+          "omitted": 0,
+          "row_flagged": 0,
+          "panel_flagged": 0,
+          "faithful_and_row_flagged": 0,
+          "corrected_silently": 0
+        },
+        "inconsistency_items": {
+          "n_items": 0,
+          "n_items_row": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
+          "n_items_on_anomalies": 0,
+          "n_false_alarms": 0
+        },
+        "false_alarms_on_coherent_docs": 0,
+        "n_coherent_documents": 12
+      },
+      "L2": {
+        "n_documents": 16,
+        "n_schema_valid": 16,
+        "n_status_ok": 16,
+        "status_counts": {
+          "ok": 16
+        },
+        "n_empty_outputs": 0,
+        "n_gt_records": 428,
+        "n_pred_records": 426,
+        "n_matched": 425,
+        "n_omitted": 3,
+        "n_hallucinated": 1,
+        "n_duplicate": 0,
+        "n_record_correct": 398,
+        "n_record_full_fidelity": 378,
+        "n_record_core_exact": 332,
+        "n_record_row_exact": 318,
+        "detection": {
+          "precision": 0.9976525821596244,
+          "recall": 0.9929906542056075,
+          "f1": 0.9953161592505856
+        },
+        "correct_record": {
+          "precision": 0.9342723004694836,
+          "recall": 0.9299065420560748,
+          "f1": 0.9320843091334895
+        },
+        "field_status": {
+          "analyte": {
+            "exact": 425
+          },
+          "panel": {
+            "exact": 425
+          },
+          "value": {
+            "exact": 425
+          },
+          "unit": {
+            "equivalent": 66,
+            "wrong": 23,
+            "exact": 294,
+            "missing": 4,
+            "absent_ok": 38
+          },
+          "range": {
+            "exact": 349,
+            "absent_ok": 76
+          },
+          "flag": {
+            "absent_ok": 345,
+            "exact": 80
+          },
+          "comment": {
+            "absent_ok": 400,
+            "missing": 25
+          }
+        },
+        "value_error_types": {},
+        "critical": {
+          "value_wrong": 0,
+          "value_missing": 0,
+          "unit_wrong": 23,
+          "unit_missing": 4,
+          "unit_fabricated": 0,
+          "range_wrong": 0,
+          "range_missing": 0,
+          "range_fabricated": 0,
+          "misattribution": 0,
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 3,
+          "row_fabricated": 1
+        },
+        "n_records_with_critical": 31,
+        "error_source": {
+          "ocr": 29,
+          "structuring": 2,
+          "unattributed": 0
+        },
+        "critical_per_100_gt_records": {
+          "value_wrong": 0.0,
+          "value_missing": 0.0,
+          "unit_wrong": 5.373831775700935,
+          "unit_missing": 0.9345794392523364,
+          "unit_fabricated": 0.0,
+          "range_wrong": 0.0,
+          "range_missing": 0.0,
+          "range_fabricated": 0.0,
+          "misattribution": 0.0,
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.7009345794392523,
+          "row_fabricated": 0.2336448598130841
+        },
+        "page_traceability": {
+          "n_checked": 0,
+          "accuracy": null
+        },
+        "n_documents_all_rows_correct": 2,
+        "n_documents_full_fidelity": 0,
+        "anomalies": {
+          "n": 20,
+          "faithful": 19,
+          "corrected": 0,
+          "other_error": 1,
+          "omitted": 0,
+          "row_flagged": 0,
+          "panel_flagged": 0,
+          "faithful_and_row_flagged": 0,
+          "corrected_silently": 0
+        },
+        "inconsistency_items": {
+          "n_items": 0,
+          "n_items_row": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
+          "n_items_on_anomalies": 0,
+          "n_false_alarms": 0
+        },
+        "false_alarms_on_coherent_docs": 0,
+        "n_coherent_documents": 12
+      },
+      "L3": {
+        "n_documents": 16,
+        "n_schema_valid": 16,
+        "n_status_ok": 16,
+        "status_counts": {
+          "ok": 16
+        },
+        "n_empty_outputs": 0,
+        "n_gt_records": 428,
+        "n_pred_records": 426,
+        "n_matched": 426,
+        "n_omitted": 2,
+        "n_hallucinated": 0,
+        "n_duplicate": 0,
+        "n_record_correct": 389,
+        "n_record_full_fidelity": 367,
+        "n_record_core_exact": 389,
+        "n_record_row_exact": 367,
+        "detection": {
+          "precision": 1.0,
+          "recall": 0.9953271028037384,
+          "f1": 0.9976580796252927
+        },
+        "correct_record": {
+          "precision": 0.9131455399061033,
+          "recall": 0.9088785046728972,
+          "f1": 0.9110070257611241
+        },
+        "field_status": {
+          "analyte": {
+            "exact": 426
+          },
+          "panel": {
+            "exact": 426
+          },
+          "value": {
+            "exact": 421,
+            "wrong": 5
+          },
+          "unit": {
+            "exact": 356,
+            "wrong": 27,
+            "missing": 5,
+            "absent_ok": 38
+          },
+          "range": {
+            "exact": 350,
+            "absent_ok": 76
+          },
+          "flag": {
+            "absent_ok": 346,
+            "exact": 80
+          },
+          "comment": {
+            "absent_ok": 400,
+            "missing": 26
+          }
+        },
+        "value_error_types": {
+          "numeric_other": 3,
+          "from_other_row": 1,
+          "type_mismatch": 1
+        },
+        "critical": {
+          "value_wrong": 4,
+          "value_missing": 0,
+          "unit_wrong": 27,
+          "unit_missing": 5,
+          "unit_fabricated": 0,
+          "range_wrong": 0,
+          "range_missing": 0,
+          "range_fabricated": 0,
+          "misattribution": 1,
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 2,
+          "row_fabricated": 0
+        },
+        "n_records_with_critical": 39,
+        "error_source": {
+          "ocr": 37,
+          "structuring": 2,
+          "unattributed": 0
+        },
+        "critical_per_100_gt_records": {
+          "value_wrong": 0.9345794392523364,
+          "value_missing": 0.0,
+          "unit_wrong": 6.308411214953271,
+          "unit_missing": 1.1682242990654206,
+          "unit_fabricated": 0.0,
+          "range_wrong": 0.0,
+          "range_missing": 0.0,
+          "range_fabricated": 0.0,
+          "misattribution": 0.2336448598130841,
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.4672897196261682,
+          "row_fabricated": 0.0
+        },
+        "page_traceability": {
+          "n_checked": 0,
+          "accuracy": null
+        },
+        "n_documents_all_rows_correct": 4,
+        "n_documents_full_fidelity": 0,
+        "anomalies": {
+          "n": 20,
+          "faithful": 20,
+          "corrected": 0,
+          "other_error": 0,
+          "omitted": 0,
+          "row_flagged": 0,
+          "panel_flagged": 0,
+          "faithful_and_row_flagged": 0,
+          "corrected_silently": 0
+        },
+        "inconsistency_items": {
+          "n_items": 0,
+          "n_items_row": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
+          "n_items_on_anomalies": 0,
+          "n_false_alarms": 0
+        },
+        "false_alarms_on_coherent_docs": 0,
+        "n_coherent_documents": 12
+      },
+      "L4": {
+        "n_documents": 16,
+        "n_schema_valid": 16,
+        "n_status_ok": 16,
+        "status_counts": {
+          "ok": 16
+        },
+        "n_empty_outputs": 0,
+        "n_gt_records": 428,
+        "n_pred_records": 426,
+        "n_matched": 426,
+        "n_omitted": 2,
+        "n_hallucinated": 0,
+        "n_duplicate": 0,
+        "n_record_correct": 411,
+        "n_record_full_fidelity": 378,
+        "n_record_core_exact": 117,
+        "n_record_row_exact": 114,
+        "detection": {
+          "precision": 1.0,
+          "recall": 0.9953271028037384,
+          "f1": 0.9976580796252927
+        },
+        "correct_record": {
+          "precision": 0.9647887323943662,
+          "recall": 0.9602803738317757,
+          "f1": 0.9625292740046839
+        },
+        "field_status": {
+          "analyte": {
+            "exact": 125,
+            "alias": 8,
+            "equivalent": 293
+          },
+          "panel": {
+            "exact": 426
+          },
+          "value": {
+            "exact": 424,
+            "wrong": 2
+          },
+          "unit": {
+            "exact": 375,
+            "missing": 10,
+            "absent_ok": 38,
+            "wrong": 3
+          },
+          "range": {
+            "exact": 350,
+            "absent_ok": 76
+          },
+          "flag": {
+            "absent_ok": 346,
+            "exact": 80
+          },
+          "comment": {
+            "absent_ok": 400,
+            "missing": 26
+          }
+        },
+        "value_error_types": {
+          "numeric_other": 2
+        },
+        "critical": {
+          "value_wrong": 2,
+          "value_missing": 0,
+          "unit_wrong": 3,
+          "unit_missing": 10,
+          "unit_fabricated": 0,
+          "range_wrong": 0,
+          "range_missing": 0,
+          "range_fabricated": 0,
+          "misattribution": 0,
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 2,
+          "row_fabricated": 0
+        },
+        "n_records_with_critical": 17,
+        "error_source": {
+          "ocr": 3,
+          "structuring": 13,
+          "unattributed": 1
+        },
+        "critical_per_100_gt_records": {
+          "value_wrong": 0.4672897196261682,
+          "value_missing": 0.0,
+          "unit_wrong": 0.7009345794392523,
+          "unit_missing": 2.336448598130841,
+          "unit_fabricated": 0.0,
+          "range_wrong": 0.0,
+          "range_missing": 0.0,
+          "range_fabricated": 0.0,
+          "misattribution": 0.0,
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.4672897196261682,
+          "row_fabricated": 0.0
+        },
+        "page_traceability": {
+          "n_checked": 0,
+          "accuracy": null
+        },
+        "n_documents_all_rows_correct": 7,
+        "n_documents_full_fidelity": 0,
+        "anomalies": {
+          "n": 20,
+          "faithful": 20,
+          "corrected": 0,
+          "other_error": 0,
+          "omitted": 0,
+          "row_flagged": 0,
+          "panel_flagged": 0,
+          "faithful_and_row_flagged": 0,
+          "corrected_silently": 0
+        },
+        "inconsistency_items": {
+          "n_items": 0,
+          "n_items_row": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
+          "n_items_on_anomalies": 0,
+          "n_false_alarms": 0
+        },
+        "false_alarms_on_coherent_docs": 0,
+        "n_coherent_documents": 12
+      }
+    },
+    "split": {
+      "dev": {
+        "n_documents": 64,
+        "n_schema_valid": 64,
+        "n_status_ok": 64,
+        "status_counts": {
+          "ok": 64
+        },
+        "n_empty_outputs": 0,
+        "n_gt_records": 1712,
+        "n_pred_records": 1704,
+        "n_matched": 1702,
+        "n_omitted": 10,
+        "n_hallucinated": 2,
+        "n_duplicate": 0,
+        "n_record_correct": 1589,
+        "n_record_full_fidelity": 1494,
+        "n_record_core_exact": 1146,
+        "n_record_row_exact": 1093,
+        "detection": {
+          "precision": 0.9988262910798122,
+          "recall": 0.9941588785046729,
+          "f1": 0.9964871194379391
+        },
+        "correct_record": {
+          "precision": 0.9325117370892019,
+          "recall": 0.9281542056074766,
+          "f1": 0.930327868852459
+        },
+        "field_status": {
+          "analyte": {
+            "exact": 1398,
+            "alias": 8,
+            "equivalent": 293,
+            "fuzzy": 3
+          },
+          "panel": {
+            "exact": 1702
+          },
+          "value": {
+            "exact": 1695,
+            "wrong": 7
+          },
+          "unit": {
+            "exact": 1382,
+            "wrong": 83,
+            "equivalent": 66,
+            "missing": 20,
+            "absent_ok": 151
+          },
+          "range": {
+            "exact": 1306,
+            "absent_ok": 304,
+            "equivalent": 92
+          },
+          "flag": {
+            "absent_ok": 1383,
+            "exact": 319
+          },
+          "comment": {
+            "absent_ok": 1599,
+            "missing": 103
+          }
+        },
+        "value_error_types": {
+          "numeric_other": 5,
+          "from_other_row": 1,
+          "type_mismatch": 1
+        },
+        "critical": {
+          "value_wrong": 6,
+          "value_missing": 0,
+          "unit_wrong": 83,
+          "unit_missing": 20,
+          "unit_fabricated": 0,
+          "range_wrong": 0,
+          "range_missing": 0,
+          "range_fabricated": 0,
+          "misattribution": 1,
+          "context_wrong": 0,
+          "analyte_wrong": 3,
+          "row_omitted": 10,
+          "row_fabricated": 2
+        },
+        "n_records_with_critical": 125,
+        "error_source": {
+          "ocr": 104,
+          "structuring": 20,
+          "unattributed": 1
+        },
+        "critical_per_100_gt_records": {
+          "value_wrong": 0.35046728971962615,
+          "value_missing": 0.0,
+          "unit_wrong": 4.848130841121495,
+          "unit_missing": 1.1682242990654206,
+          "unit_fabricated": 0.0,
+          "range_wrong": 0.0,
+          "range_missing": 0.0,
+          "range_fabricated": 0.0,
+          "misattribution": 0.05841121495327103,
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.17523364485981308,
+          "row_omitted": 0.5841121495327103,
+          "row_fabricated": 0.11682242990654206
+        },
+        "page_traceability": {
+          "n_checked": 0,
+          "accuracy": null
+        },
+        "n_documents_all_rows_correct": 16,
+        "n_documents_full_fidelity": 0,
+        "anomalies": {
+          "n": 80,
+          "faithful": 77,
+          "corrected": 0,
+          "other_error": 3,
+          "omitted": 0,
+          "row_flagged": 0,
+          "panel_flagged": 0,
+          "faithful_and_row_flagged": 0,
+          "corrected_silently": 0
+        },
+        "inconsistency_items": {
+          "n_items": 0,
+          "n_items_row": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
+          "n_items_on_anomalies": 0,
+          "n_false_alarms": 0
+        },
+        "false_alarms_on_coherent_docs": 0,
+        "n_coherent_documents": 48
+      }
+    },
+    "content_kind": {
+      "anomalous": {
+        "n_documents": 16,
+        "n_schema_valid": 16,
+        "n_status_ok": 16,
+        "status_counts": {
+          "ok": 16
+        },
+        "n_empty_outputs": 0,
+        "n_gt_records": 448,
+        "n_pred_records": 448,
+        "n_matched": 448,
+        "n_omitted": 0,
+        "n_hallucinated": 0,
+        "n_duplicate": 0,
+        "n_record_correct": 412,
+        "n_record_full_fidelity": 376,
+        "n_record_core_exact": 300,
+        "n_record_row_exact": 283,
+        "detection": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "correct_record": {
+          "precision": 0.9196428571428571,
+          "recall": 0.9196428571428571,
+          "f1": 0.9196428571428571
+        },
+        "field_status": {
+          "analyte": {
+            "exact": 366,
+            "equivalent": 77,
+            "alias": 5
+          },
+          "panel": {
+            "exact": 448
+          },
+          "value": {
+            "exact": 444,
+            "wrong": 4
+          },
+          "unit": {
+            "exact": 398,
+            "wrong": 24,
+            "missing": 8,
+            "equivalent": 18
+          },
+          "range": {
+            "exact": 346,
+            "absent_ok": 80,
+            "equivalent": 22
+          },
+          "flag": {
+            "absent_ok": 360,
+            "exact": 88
+          },
+          "comment": {
+            "absent_ok": 408,
+            "missing": 40
+          }
+        },
+        "value_error_types": {
+          "numeric_other": 3,
+          "type_mismatch": 1
+        },
+        "critical": {
+          "value_wrong": 4,
+          "value_missing": 0,
+          "unit_wrong": 24,
+          "unit_missing": 8,
+          "unit_fabricated": 0,
+          "range_wrong": 0,
+          "range_missing": 0,
+          "range_fabricated": 0,
+          "misattribution": 0,
+          "context_wrong": 0,
+          "analyte_wrong": 0,
+          "row_omitted": 0,
+          "row_fabricated": 0
+        },
+        "n_records_with_critical": 36,
+        "error_source": {
+          "ocr": 31,
+          "structuring": 4,
+          "unattributed": 1
+        },
+        "critical_per_100_gt_records": {
+          "value_wrong": 0.8928571428571429,
+          "value_missing": 0.0,
+          "unit_wrong": 5.357142857142857,
+          "unit_missing": 1.7857142857142858,
+          "unit_fabricated": 0.0,
+          "range_wrong": 0.0,
+          "range_missing": 0.0,
+          "range_fabricated": 0.0,
+          "misattribution": 0.0,
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.0,
+          "row_omitted": 0.0,
+          "row_fabricated": 0.0
+        },
+        "page_traceability": {
+          "n_checked": 0,
+          "accuracy": null
+        },
+        "n_documents_all_rows_correct": 3,
+        "n_documents_full_fidelity": 0,
+        "anomalies": {
+          "n": 80,
+          "faithful": 77,
+          "corrected": 0,
+          "other_error": 3,
+          "omitted": 0,
+          "row_flagged": 0,
+          "panel_flagged": 0,
+          "faithful_and_row_flagged": 0,
+          "corrected_silently": 0
+        },
+        "inconsistency_items": {
+          "n_items": 0,
+          "n_items_row": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
+          "n_items_on_anomalies": 0,
+          "n_false_alarms": 0
+        },
+        "false_alarms_on_coherent_docs": 0,
+        "n_coherent_documents": 0
+      },
+      "coherent": {
+        "n_documents": 48,
+        "n_schema_valid": 48,
+        "n_status_ok": 48,
+        "status_counts": {
+          "ok": 48
+        },
+        "n_empty_outputs": 0,
+        "n_gt_records": 1264,
+        "n_pred_records": 1256,
+        "n_matched": 1254,
+        "n_omitted": 10,
+        "n_hallucinated": 2,
+        "n_duplicate": 0,
+        "n_record_correct": 1177,
+        "n_record_full_fidelity": 1118,
+        "n_record_core_exact": 846,
+        "n_record_row_exact": 810,
+        "detection": {
+          "precision": 0.9984076433121019,
+          "recall": 0.9920886075949367,
+          "f1": 0.9952380952380951
+        },
+        "correct_record": {
+          "precision": 0.9371019108280255,
+          "recall": 0.9311708860759493,
+          "f1": 0.934126984126984
+        },
+        "field_status": {
+          "analyte": {
+            "exact": 1032,
+            "alias": 3,
+            "equivalent": 216,
+            "fuzzy": 3
+          },
+          "panel": {
+            "exact": 1254
+          },
+          "value": {
+            "exact": 1251,
+            "wrong": 3
+          },
+          "unit": {
+            "exact": 984,
+            "wrong": 59,
+            "equivalent": 48,
+            "missing": 12,
+            "absent_ok": 151
+          },
+          "range": {
+            "exact": 960,
+            "absent_ok": 224,
+            "equivalent": 70
+          },
+          "flag": {
+            "absent_ok": 1023,
+            "exact": 231
+          },
+          "comment": {
+            "absent_ok": 1191,
+            "missing": 63
+          }
+        },
+        "value_error_types": {
+          "numeric_other": 2,
+          "from_other_row": 1
+        },
+        "critical": {
+          "value_wrong": 2,
+          "value_missing": 0,
+          "unit_wrong": 59,
+          "unit_missing": 12,
+          "unit_fabricated": 0,
+          "range_wrong": 0,
+          "range_missing": 0,
+          "range_fabricated": 0,
+          "misattribution": 1,
+          "context_wrong": 0,
+          "analyte_wrong": 3,
+          "row_omitted": 10,
+          "row_fabricated": 2
+        },
+        "n_records_with_critical": 89,
+        "error_source": {
+          "ocr": 73,
+          "structuring": 16,
+          "unattributed": 0
+        },
+        "critical_per_100_gt_records": {
+          "value_wrong": 0.15822784810126583,
+          "value_missing": 0.0,
+          "unit_wrong": 4.667721518987341,
+          "unit_missing": 0.9493670886075949,
+          "unit_fabricated": 0.0,
+          "range_wrong": 0.0,
+          "range_missing": 0.0,
+          "range_fabricated": 0.0,
+          "misattribution": 0.07911392405063292,
+          "context_wrong": 0.0,
+          "analyte_wrong": 0.23734177215189872,
+          "row_omitted": 0.7911392405063291,
+          "row_fabricated": 0.15822784810126583
+        },
+        "page_traceability": {
+          "n_checked": 0,
+          "accuracy": null
+        },
+        "n_documents_all_rows_correct": 13,
+        "n_documents_full_fidelity": 0,
+        "anomalies": {
+          "n": 0,
+          "faithful": 0,
+          "corrected": 0,
+          "other_error": 0,
+          "omitted": 0,
+          "row_flagged": 0,
+          "panel_flagged": 0,
+          "faithful_and_row_flagged": 0,
+          "corrected_silently": 0
+        },
+        "inconsistency_items": {
+          "n_items": 0,
+          "n_items_row": 0,
+          "n_items_panel": 0,
+          "n_items_redundant": 0,
+          "n_items_on_anomalies": 0,
+          "n_false_alarms": 0
+        },
+        "false_alarms_on_coherent_docs": 0,
+        "n_coherent_documents": 48
+      }
+    }
+  },
+  "strict_end_to_end": {
+    "overall": {
+      "n_documents": 64,
+      "n_schema_valid": 64,
+      "n_status_ok": 64,
+      "status_counts": {
+        "ok": 64
+      },
+      "n_empty_outputs": 0,
+      "n_gt_records": 1712,
+      "n_pred_records": 1704,
+      "n_matched": 1702,
+      "n_omitted": 10,
+      "n_hallucinated": 2,
+      "n_duplicate": 0,
+      "n_record_correct": 1589,
+      "n_record_full_fidelity": 1494,
+      "n_record_core_exact": 1146,
+      "n_record_row_exact": 1093,
+      "detection": {
+        "precision": 0.9988262910798122,
+        "recall": 0.9941588785046729,
+        "f1": 0.9964871194379391
+      },
+      "correct_record": {
+        "precision": 0.9325117370892019,
+        "recall": 0.9281542056074766,
+        "f1": 0.930327868852459
+      },
+      "field_status": {
+        "analyte": {
+          "exact": 1398,
+          "alias": 8,
+          "equivalent": 293,
+          "fuzzy": 3
+        },
+        "panel": {
+          "exact": 1702
+        },
+        "value": {
+          "exact": 1695,
+          "wrong": 7
+        },
+        "unit": {
+          "exact": 1382,
+          "wrong": 83,
+          "equivalent": 66,
+          "missing": 20,
+          "absent_ok": 151
+        },
+        "range": {
+          "exact": 1306,
+          "absent_ok": 304,
+          "equivalent": 92
+        },
+        "flag": {
+          "absent_ok": 1383,
+          "exact": 319
+        },
+        "comment": {
+          "absent_ok": 1599,
+          "missing": 103
+        }
+      },
+      "value_error_types": {
+        "numeric_other": 5,
+        "from_other_row": 1,
+        "type_mismatch": 1
+      },
+      "critical": {
+        "value_wrong": 6,
+        "value_missing": 0,
+        "unit_wrong": 83,
+        "unit_missing": 20,
+        "unit_fabricated": 0,
+        "range_wrong": 0,
+        "range_missing": 0,
+        "range_fabricated": 0,
+        "misattribution": 1,
+        "context_wrong": 0,
+        "analyte_wrong": 3,
+        "row_omitted": 10,
+        "row_fabricated": 2
+      },
+      "n_records_with_critical": 125,
+      "error_source": {
+        "ocr": 104,
+        "structuring": 20,
+        "unattributed": 1
+      },
+      "critical_per_100_gt_records": {
+        "value_wrong": 0.35046728971962615,
+        "value_missing": 0.0,
+        "unit_wrong": 4.848130841121495,
+        "unit_missing": 1.1682242990654206,
+        "unit_fabricated": 0.0,
+        "range_wrong": 0.0,
+        "range_missing": 0.0,
+        "range_fabricated": 0.0,
+        "misattribution": 0.05841121495327103,
+        "context_wrong": 0.0,
+        "analyte_wrong": 0.17523364485981308,
+        "row_omitted": 0.5841121495327103,
+        "row_fabricated": 0.11682242990654206
+      },
+      "page_traceability": {
+        "n_checked": 0,
+        "accuracy": null
+      },
+      "n_documents_all_rows_correct": 16,
+      "n_documents_full_fidelity": 0,
+      "anomalies": {
+        "n": 80,
+        "faithful": 77,
+        "corrected": 0,
+        "other_error": 3,
+        "omitted": 0,
+        "row_flagged": 0,
+        "panel_flagged": 0,
+        "faithful_and_row_flagged": 0,
+        "corrected_silently": 0
+      },
+      "inconsistency_items": {
+        "n_items": 0,
+        "n_items_row": 0,
+        "n_items_panel": 0,
+        "n_items_redundant": 0,
+        "n_items_on_anomalies": 0,
+        "n_false_alarms": 0
+      },
+      "false_alarms_on_coherent_docs": 0,
+      "n_coherent_documents": 48
+    }
+  },
+  "uncertainty": {
+    "metric": "record_correct_rate (strict end-to-end, coherent documents)",
+    "overall": {
+      "estimate": 0.9311708860759493,
+      "ci95": [
+        0.8805732484076433,
+        0.9651988636363636
+      ],
+      "n_clusters": 6,
+      "resamples": 2000,
+      "seed": 20261126
+    },
+    "by_rendition": {
+      "png": {
+        "estimate": 0.9319620253164557,
+        "ci95": [
+          0.8908839779005525,
+          0.9594972067039106
+        ],
+        "n_clusters": 6,
+        "resamples": 2000,
+        "seed": 20261126
+      },
+      "scan": {
+        "estimate": 0.930379746835443,
+        "ci95": [
+          0.8695652173913043,
+          0.9709677419354839
+        ],
+        "n_clusters": 6,
+        "resamples": 2000,
+        "seed": 20261126
+      }
+    }
+  }
+}

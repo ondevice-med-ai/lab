@@ -4,3 +4,6 @@
 *.png binary
 *.jpg binary
 *.jpeg binary
+*.mp4 binary
+# Frozen communication plan: bytes must match the sha256 in PLAN_FREEZE.txt
+experiments/EXP-001/communication/* -text

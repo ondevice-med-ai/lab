@@ -1,0 +1,345 @@
+{
+  "doc_id": "X004-L3",
+  "rendition": "png",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"2025-11-29\",\n    \"report_date\": \"2025-11-30\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"White Cell Count\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Red Cell Count\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Haemoglobin\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Haematocrit\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Mean Cell Volume\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Mean Cell Haemoglobin\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelet Count\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"\n  ],\n  \"inconsistencies\": []\n}",
+  "output": {
+    "document": {
+      "lab_name": "Meridian Pathology Services",
+      "collection_date": "2025-11-29",
+      "report_date": "2025-11-30"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "White Cell Count",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Red Cell Count",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Haemoglobin",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Haematocrit",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Mean Cell Volume",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Mean Cell Haemoglobin",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelet Count",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils %",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes %",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes %",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils %",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils %",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils, Absolute",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes, Absolute",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes, Absolute",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils, Absolute",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils, Absolute",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Sodium",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Potassium",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Chloride",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Bicarbonate",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Anion Gap",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Glucose",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Urea",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Creatinine",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "eGFR",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Calcium",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Phosphate",
+        "value": null,
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "eGFR calculated using the CKD-EPI 2021 creatinine equation."
+    ],
+    "inconsistencies": []
+  },
+  "row_pages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"2025-11-29\",\n    \"report_date\": \"2025-11-30\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"White Cell Count\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Red Cell Count\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Haemoglobin\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Haematocrit\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Mean Cell Volume\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Mean Cell Haemoglobin\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelet Count\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils %\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils, Absolute\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": null,\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\"\n  ],\n  \"inconsistencies\": []\n}",
+      "finish_reason": "stop",
+      "wall_s": 43.6567264999976,
+      "t0": 35626.8735182,
+      "t1": 35670.5302447,
+      "usage": {
+        "completion_tokens": 1864,
+        "prompt_tokens": 1602,
+        "total_tokens": 3466,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1602,
+        "prompt_ms": 1294.633,
+        "prompt_per_token_ms": 0.8081354556803996,
+        "prompt_per_second": 1237.416317983552,
+        "predicted_n": 1864,
+        "predicted_ms": 42173.232,
+        "predicted_per_token_ms": 22.63726892109501,
+        "predicted_per_second": 44.17494016109555
+      },
+      "vram_peak_mib": 4355,
+      "rss_peak_bytes": 8349249536,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 0.0037728000024799258,
+    "inference_s": 43.680853099998785,
+    "end_to_end_s": 43.684625900001265,
+    "end_to_end_s_per_page": 43.684625900001265,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 43.684625900001265
+}

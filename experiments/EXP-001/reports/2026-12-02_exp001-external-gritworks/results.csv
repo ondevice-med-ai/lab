@@ -1,0 +1,11 @@
+configuration,split,rendition,jobs,jobs_scored,jobs_failed_or_invalid,gt_rows,correct,incorrect,omitted,rows_in_failed_jobs,correct_pct,correct_pct_ci,full_fidelity_pct,core_exact_pct,row_exact_pct,critical_analyte_wrong,critical_context_wrong,critical_misattribution,critical_range_fabricated,critical_range_missing,critical_range_wrong,critical_row_fabricated,critical_row_omitted,critical_unit_fabricated,critical_unit_missing,critical_unit_wrong,critical_value_missing,critical_value_wrong,flag_missing,flag_wrong,flag_fabricated,hallucinated,duplicates,blank_control_results,blank_control_doc_fields_fabricated
+A-gemma4-e2b,external,lowlight,1,1,0,24,24,0,0,0,100.0,100.0,0.0,100.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
+A-gemma4-e2b,external,png,1,1,0,24,24,0,0,0,100.0,100.0,0.0,100.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
+A-qwen3.5-4b,external,lowlight,1,1,0,24,24,0,0,0,100.0,100.0,100.0,100.0,100.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+A-qwen3.5-4b,external,png,1,1,0,24,24,0,0,0,100.0,100.0,100.0,100.0,100.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+B-ocr-gemma4-e2b,external,lowlight,1,1,0,24,23,1,0,0,95.8,95.8,95.8,95.8,95.8,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,5,3
+B-ocr-gemma4-e2b,external,png,1,1,0,24,24,0,0,0,100.0,100.0,100.0,100.0,100.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,3
+B-ocr-qwen3.5-4b,external,lowlight,1,1,0,24,23,1,0,0,95.8,95.8,95.8,95.8,95.8,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+B-ocr-qwen3.5-4b,external,png,1,1,0,24,24,0,0,0,100.0,100.0,100.0,100.0,100.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+C-ocr-rules,external,lowlight,1,1,0,24,23,1,0,0,95.8,95.8,,95.8,,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+C-ocr-rules,external,png,1,1,0,24,24,0,0,0,100.0,100.0,,100.0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

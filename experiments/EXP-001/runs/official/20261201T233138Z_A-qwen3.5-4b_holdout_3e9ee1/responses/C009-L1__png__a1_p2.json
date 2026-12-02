@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "error": null,
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": null,\n    \"collection_date\": null,\n    \"report_date\": null\n  },\n  \"results\": [],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\"\n  ],\n  \"inconsistencies\": []\n}",
+  "finish_reason": "stop",
+  "wall_s": 3.567822299999534,
+  "t0": 33098.9766721,
+  "t1": 33102.5444944,
+  "usage": {
+    "completion_tokens": 87,
+    "prompt_tokens": 1592,
+    "total_tokens": 1679,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1592,
+    "prompt_ms": 1272.3,
+    "prompt_per_token_ms": 0.7991834170854271,
+    "prompt_per_second": 1251.2772144934372,
+    "predicted_n": 87,
+    "predicted_ms": 2112.022,
+    "predicted_per_token_ms": 24.55839534883721,
+    "predicted_per_second": 40.71927281060519
+  },
+  "vram_peak_mib": 4355,
+  "rss_peak_bytes": 7571865600,
+  "phase": "subsequent"
+}

@@ -1,6 +1,6 @@
 # ADR-0009 - Shared OCR baseline for B-OCR and C
 
-Status: accepted for development (2026-11-27); official configuration not frozen
+Status: accepted (2026-11-27); part of the frozen EXP-001 batch-1 configuration (`exp001-freeze-1`, 2026-12-01)
 
 ## Context
 

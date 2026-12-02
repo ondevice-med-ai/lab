@@ -1,4 +1,4 @@
-# Review guide (state on 2026-12-01, before any official run)
+# Review guide (state on 2026-12-03, after the official EXP-001 runs)
 
 Review rounds and responses: `docs/review/2026-11-26_response-to-reviews.md`,
 `docs/review/2026-11-26_response-to-reviews-round-2.md`.
@@ -35,20 +35,22 @@ Suggested order, with what to check and how to verify it yourself.
   run configs in `experiments/EXP-001/configs/`, prompt `prompts/extract-v1.md`.
 - `experiments/EXP-001/RUNBOOK.md`: every command, in order.
 
-## 5. Results so far
-No official result yet. Feasibility smokes and development checks are summarised in `docs/LAB_NOTEBOOK.md`;
-their run directories and reports are not part of the repository (only official runs under a freeze are
-published). `tests/fixtures/runs/` holds two run directories used as test inputs only.
+## 5. Results
+`experiments/EXP-001/RESULTS.md` (summary, findings, limitations); machine-generated reports in
+`experiments/EXP-001/reports/` (holdout = headline, dev appendix, GritWorks external check); raw runs in
+`experiments/EXP-001/runs/{official,dev,external}/`. Verify: `uv run omai report <official runs> --out <new dir>
+--publication --dataset datasets/labsynth/v1` must pass and reproduce the tables. Pre-freeze feasibility and
+development checks are summarised in `docs/LAB_NOTEBOOK.md`; `tests/fixtures/runs/` holds two run directories used
+as test inputs only.
 
 ## Known gaps and open items
-1. Pipelines A, B-textlayer, B-OCR and C-ocr-rules are runnable; D is deferred. Official runs wait for
-   the shared-OCR dev check, human review and freeze.
+1. Batch 1 (A, B-textlayer, B-OCR, C) is complete: official runs under `exp001-freeze-1`. D is deferred to batch 2.
 2. Clinician review of labsynth v1 is invited, not a prerequisite (owner decision 2026-11-26, PROTOCOL and
    ADR-0002): the dataset and every result stay labelled "not clinically reviewed".
 3. True cold-disk load time is not measured (model files may be in the OS cache).
-4. Pre-release material (the internal labsynth pilot, feasibility and development runs, superseded prompts)
-   is not in the tree; it remains in the local git history and tags until the history is rebuilt at
-   publication time.
+4. Pre-release material (the internal labsynth pilot, feasibility runs, superseded prompts) is not in the
+   current tree; it remains visible in the git history, which is published as it is so that the freeze commit
+   recorded in every official run can be checked out and verified.
 5. Git history was rebuilt locally before any publication (2026-11-25: references to an unrelated
    project removed; 2026-11-26: author/committer/tagger e-mail set to the owner's chosen public address).
 6. Linux: tests, dataset determinism and runtime verification pass on WSL2 Ubuntu 22.04; inference needs

@@ -1,0 +1,418 @@
+{
+  "doc_id": "C009-L1",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"2026-06-30\",\n    \"report_date\": \"2026-07-01\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"6.4\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"4.0 - 11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.31\",\n      \"unit\": \"10^6/uL\",\n      \"reference_range\": \"4.20 - 6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"20.0\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"57.1\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0 - 52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"90.5\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0 - 98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"31.7\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0 - 35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"176\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils %\",\n      \"value\": \"57.4\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes %\",\n      \"value\": \"34.1\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes %\",\n      \"value\": \"4.5\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils %\",\n      \"value\": \"3.6\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils %\",\n      \"value\": \"0.4\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils, Absolute\",\n      \"value\": \"3.67\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"2.00 - 7.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes, Absolute\",\n      \"value\": \"2.18\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"1.10-4.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes, Absolute\",\n      \"value\": \"0.29\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"0.20 - 1.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils, Absolute\",\n      \"value\": \"0.23\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"0.04 - 0.40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils, Absolute\",\n      \"value\": \"0.03\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"< 0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"159\",\n      \"unit\": \"m99dl\",\n      \"reference_range\": \"< 174\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"148\",\n      \"unit\": \"m99dl\",\n      \"reference_range\": \"<177\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"56\",\n      \"unit\": \"m9/dl\",\n      \"reference_range\": \">58\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"73\",\n      \"unit\": null,\n      \"reference_range\": \"<116\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Color\",\n      \"value\": \"Yellow\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Appearance\",\n      \"value\": \"Clear\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Specific Gravity\",\n      \"value\": \"1.020\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"pH\",\n      \"value\": \"7.0\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Protein\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Ketones\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Blod\",\n      \"value\": \"Trace\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": \"A\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Nitrite\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Leukocyte Esterase\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"RBC\",\n      \"value\": \"4\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Hemoglobin\",\n      \"description\": \"Flag 'H' indicates high value, but value 20.0 is within the reference range 13.5-18.0 if interpreted as standard units (g/dL). However, the unit is printed as '7p/6' which is nonsensical and does not fit the value or range. Additionally, the value 20.0 is greater than the upper limit 18.0, so the flag 'H' is consistent with the numeric value being outside the range, but the unit '7p/6' is physically impossible and contradicts the reference range format.\"\n    },\n    {\n      \"analyte\": \"Hematocrit\",\n      \"description\": \"Flag 'H' indicates high value. Value 57.1 is outside reference range 38.0 - 52.0, so flag is consistent. However, the unit is printed as '%' which is correct for Hematocrit.\"\n    },\n    {\n      \"analyte\": \"HDL Cholesterol\",\n      \"description\": \"Flag 'L' indicates low value. Value 56 is less than reference range lower limit >58, so flag is consistent.\"\n    },\n    {\n      \"analyte\": \"Blod\",\n      \"description\": \"Flag 'A' is printed. Value 'Trace' is outside reference 'Negative'. Flag 'A' typically means Abnormal. This is consistent.\"\n    },\n    {\n      \"analyte\": \"Cholesterol, Total\",\n      \"description\": \"Unit 'm99dl' is printed. Value 159. Reference < 174. The unit 'm99dl' is likely a typo for 'mg/dL' or 'mg/dl'. The value 159 fits the reference range numerically, but the unit is nonsensical.\"\n    },\n    {\n      \"analyte\": \"Triglycerides\",\n      \"description\": \"Unit 'm99dl' is printed. Value 148. Reference <177. The unit is nonsensical.\"\n    },\n    {\n      \"analyte\": \"HDL Cholesterol\",\n      \"description\": \"Unit 'm9/dl' is printed. Value 56. Reference >58. The unit 'm9/dl' is likely a typo for 'mg/dL'. The value 56 is consistent with the flag 'L' and reference >58.\"\n    },\n    {\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"description\": \"Unit is null. Value 73. Reference <116. Consistent.\"\n    },\n    {\n      \"analyte\": \"WBC Differential\",\n      \"description\": \"Sum of percentages: 57.4 + 34.1 + 4.5 + 3.6 + 0.4 = 100.0. Consistent.\"\n    },\n    {\n      \"analyte\": \"WBC Differential Absolute\",\n      \"description\": \"Check consistency with WBC count. WBC = 6.4 (10^3/uL). Neutrophils Abs = 3.67. 3.67 / 6.4 = 0.5734 -> 57.3%. Printed 57.4%. Close enough (rounding). Lymphocytes Abs = 2.18. 2.18 / 6.4 = 0.3406 -> 34.1%. Printed 34.1%. Monocytes Abs = 0.29. 0.29 / 6.4 = 0.0453 -> 4.5%. Printed 4.5%. Eosinophils Abs = 0.23. 0.23 / 6.4 = 0.0359 -> 3.6%. Printed 3.6%. Basophils Abs = 0.03. 0.03 / 6.4 = 0.0047 -> 0.5%. Printed 0.4%. There is a slight discrepancy for Basophils (0.03 vs 0.4% of 6.4 is 0.0047 which rounds to 0.5%, not 0.4%). However, 0.03 is the absolute count. 0.03 / 6.4 = 0.0046875. If rounded to one decimal place, it is 0.5%. The printed value is 0.4%. This is a minor rounding inconsistency but not a factor of ten or biologically impossible.\"\n    }\n  ]\n}",
+  "output": {
+    "document": {
+      "lab_name": "Meridian Pathology Services",
+      "collection_date": "2026-06-30",
+      "report_date": "2026-07-01"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "WBC",
+        "value": "6.4",
+        "unit": "10^3/uL",
+        "reference_range": "4.0 - 11.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "RBC",
+        "value": "6.31",
+        "unit": "10^6/uL",
+        "reference_range": "4.20 - 6.00",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hemoglobin",
+        "value": "20.0",
+        "unit": "7p/6",
+        "reference_range": "13.5-18.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hematocrit",
+        "value": "57.1",
+        "unit": "%",
+        "reference_range": "38.0 - 52.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCV",
+        "value": "90.5",
+        "unit": "fL",
+        "reference_range": "80.0 - 98.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCH",
+        "value": "31.7",
+        "unit": "pg",
+        "reference_range": "27.0 - 35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelets",
+        "value": "176",
+        "unit": "10^3/uL",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils %",
+        "value": "57.4",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes %",
+        "value": "34.1",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes %",
+        "value": "4.5",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils %",
+        "value": "3.6",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils %",
+        "value": "0.4",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils, Absolute",
+        "value": "3.67",
+        "unit": "10^3/uL",
+        "reference_range": "2.00 - 7.50",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes, Absolute",
+        "value": "2.18",
+        "unit": "10^3/uL",
+        "reference_range": "1.10-4.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes, Absolute",
+        "value": "0.29",
+        "unit": "10^3/uL",
+        "reference_range": "0.20 - 1.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils, Absolute",
+        "value": "0.23",
+        "unit": "10^3/uL",
+        "reference_range": "0.04 - 0.40",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils, Absolute",
+        "value": "0.03",
+        "unit": "10^3/uL",
+        "reference_range": "< 0.21",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Cholesterol, Total",
+        "value": "159",
+        "unit": "m99dl",
+        "reference_range": "< 174",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Triglycerides",
+        "value": "148",
+        "unit": "m99dl",
+        "reference_range": "<177",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "HDL Cholesterol",
+        "value": "56",
+        "unit": "m9/dl",
+        "reference_range": ">58",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "LDL Cholesterol (calc)",
+        "value": "73",
+        "unit": null,
+        "reference_range": "<116",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Color",
+        "value": "Yellow",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Appearance",
+        "value": "Clear",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Specific Gravity",
+        "value": "1.020",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "pH",
+        "value": "7.0",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Protein",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Glucose",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Ketones",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Blod",
+        "value": "Trace",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": "A",
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Nitrite",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Leukocyte Esterase",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "WBC",
+        "value": "2",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "RBC",
+        "value": "4",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Reference intervals are method-specific and apply to adults.",
+      "LDL cholesterol calculated using the Friedewald equation."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "Hemoglobin",
+        "description": "Flag 'H' indicates high value, but value 20.0 is within the reference range 13.5-18.0 if interpreted as standard units (g/dL). However, the unit is printed as '7p/6' which is nonsensical and does not fit the value or range. Additionally, the value 20.0 is greater than the upper limit 18.0, so the flag 'H' is consistent with the numeric value being outside the range, but the unit '7p/6' is physically impossible and contradicts the reference range format."
+      },
+      {
+        "analyte": "Hematocrit",
+        "description": "Flag 'H' indicates high value. Value 57.1 is outside reference range 38.0 - 52.0, so flag is consistent. However, the unit is printed as '%' which is correct for Hematocrit."
+      },
+      {
+        "analyte": "HDL Cholesterol",
+        "description": "Flag 'L' indicates low value. Value 56 is less than reference range lower limit >58, so flag is consistent."
+      },
+      {
+        "analyte": "Blod",
+        "description": "Flag 'A' is printed. Value 'Trace' is outside reference 'Negative'. Flag 'A' typically means Abnormal. This is consistent."
+      },
+      {
+        "analyte": "Cholesterol, Total",
+        "description": "Unit 'm99dl' is printed. Value 159. Reference < 174. The unit 'm99dl' is likely a typo for 'mg/dL' or 'mg/dl'. The value 159 fits the reference range numerically, but the unit is nonsensical."
+      },
+      {
+        "analyte": "Triglycerides",
+        "description": "Unit 'm99dl' is printed. Value 148. Reference <177. The unit is nonsensical."
+      },
+      {
+        "analyte": "HDL Cholesterol",
+        "description": "Unit 'm9/dl' is printed. Value 56. Reference >58. The unit 'm9/dl' is likely a typo for 'mg/dL'. The value 56 is consistent with the flag 'L' and reference >58."
+      },
+      {
+        "analyte": "LDL Cholesterol (calc)",
+        "description": "Unit is null. Value 73. Reference <116. Consistent."
+      },
+      {
+        "analyte": "WBC Differential",
+        "description": "Sum of percentages: 57.4 + 34.1 + 4.5 + 3.6 + 0.4 = 100.0. Consistent."
+      },
+      {
+        "analyte": "WBC Differential Absolute",
+        "description": "Check consistency with WBC count. WBC = 6.4 (10^3/uL). Neutrophils Abs = 3.67. 3.67 / 6.4 = 0.5734 -> 57.3%. Printed 57.4%. Close enough (rounding). Lymphocytes Abs = 2.18. 2.18 / 6.4 = 0.3406 -> 34.1%. Printed 34.1%. Monocytes Abs = 0.29. 0.29 / 6.4 = 0.0453 -> 4.5%. Printed 4.5%. Eosinophils Abs = 0.23. 0.23 / 6.4 = 0.0359 -> 3.6%. Printed 3.6%. Basophils Abs = 0.03. 0.03 / 6.4 = 0.0047 -> 0.5%. Printed 0.4%. There is a slight discrepancy for Basophils (0.03 vs 0.4% of 6.4 is 0.0047 which rounds to 0.5%, not 0.4%). However, 0.03 is the absolute count. 0.03 / 6.4 = 0.0046875. If rounded to one decimal place, it is 0.5%. The printed value is 0.4%. This is a minor rounding inconsistency but not a factor of ten or biologically impossible."
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"2026-06-30\",\n    \"report_date\": \"2026-07-01\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"6.4\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"4.0 - 11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.31\",\n      \"unit\": \"10^6/uL\",\n      \"reference_range\": \"4.20 - 6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"20.0\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"57.1\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0 - 52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"90.5\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0 - 98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"31.7\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0 - 35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"176\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils %\",\n      \"value\": \"57.4\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes %\",\n      \"value\": \"34.1\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes %\",\n      \"value\": \"4.5\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils %\",\n      \"value\": \"3.6\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils %\",\n      \"value\": \"0.4\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils, Absolute\",\n      \"value\": \"3.67\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"2.00 - 7.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes, Absolute\",\n      \"value\": \"2.18\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"1.10-4.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes, Absolute\",\n      \"value\": \"0.29\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"0.20 - 1.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils, Absolute\",\n      \"value\": \"0.23\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"0.04 - 0.40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils, Absolute\",\n      \"value\": \"0.03\",\n      \"unit\": \"10^3/uL\",\n      \"reference_range\": \"< 0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"159\",\n      \"unit\": \"m99dl\",\n      \"reference_range\": \"< 174\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"148\",\n      \"unit\": \"m99dl\",\n      \"reference_range\": \"<177\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"56\",\n      \"unit\": \"m9/dl\",\n      \"reference_range\": \">58\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"73\",\n      \"unit\": null,\n      \"reference_range\": \"<116\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Color\",\n      \"value\": \"Yellow\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Appearance\",\n      \"value\": \"Clear\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Specific Gravity\",\n      \"value\": \"1.020\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"pH\",\n      \"value\": \"7.0\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Protein\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Ketones\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Blod\",\n      \"value\": \"Trace\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": \"A\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Nitrite\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Leukocyte Esterase\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"RBC\",\n      \"value\": \"4\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Hemoglobin\",\n      \"description\": \"Flag 'H' indicates high value, but value 20.0 is within the reference range 13.5-18.0 if interpreted as standard units (g/dL). However, the unit is printed as '7p/6' which is nonsensical and does not fit the value or range. Additionally, the value 20.0 is greater than the upper limit 18.0, so the flag 'H' is consistent with the numeric value being outside the range, but the unit '7p/6' is physically impossible and contradicts the reference range format.\"\n    },\n    {\n      \"analyte\": \"Hematocrit\",\n      \"description\": \"Flag 'H' indicates high value. Value 57.1 is outside reference range 38.0 - 52.0, so flag is consistent. However, the unit is printed as '%' which is correct for Hematocrit.\"\n    },\n    {\n      \"analyte\": \"HDL Cholesterol\",\n      \"description\": \"Flag 'L' indicates low value. Value 56 is less than reference range lower limit >58, so flag is consistent.\"\n    },\n    {\n      \"analyte\": \"Blod\",\n      \"description\": \"Flag 'A' is printed. Value 'Trace' is outside reference 'Negative'. Flag 'A' typically means Abnormal. This is consistent.\"\n    },\n    {\n      \"analyte\": \"Cholesterol, Total\",\n      \"description\": \"Unit 'm99dl' is printed. Value 159. Reference < 174. The unit 'm99dl' is likely a typo for 'mg/dL' or 'mg/dl'. The value 159 fits the reference range numerically, but the unit is nonsensical.\"\n    },\n    {\n      \"analyte\": \"Triglycerides\",\n      \"description\": \"Unit 'm99dl' is printed. Value 148. Reference <177. The unit is nonsensical.\"\n    },\n    {\n      \"analyte\": \"HDL Cholesterol\",\n      \"description\": \"Unit 'm9/dl' is printed. Value 56. Reference >58. The unit 'm9/dl' is likely a typo for 'mg/dL'. The value 56 is consistent with the flag 'L' and reference >58.\"\n    },\n    {\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"description\": \"Unit is null. Value 73. Reference <116. Consistent.\"\n    },\n    {\n      \"analyte\": \"WBC Differential\",\n      \"description\": \"Sum of percentages: 57.4 + 34.1 + 4.5 + 3.6 + 0.4 = 100.0. Consistent.\"\n    },\n    {\n      \"analyte\": \"WBC Differential Absolute\",\n      \"description\": \"Check consistency with WBC count. WBC = 6.4 (10^3/uL). Neutrophils Abs = 3.67. 3.67 / 6.4 = 0.5734 -> 57.3%. Printed 57.4%. Close enough (rounding). Lymphocytes Abs = 2.18. 2.18 / 6.4 = 0.3406 -> 34.1%. Printed 34.1%. Monocytes Abs = 0.29. 0.29 / 6.4 = 0.0453 -> 4.5%. Printed 4.5%. Eosinophils Abs = 0.23. 0.23 / 6.4 = 0.0359 -> 3.6%. Printed 3.6%. Basophils Abs = 0.03. 0.03 / 6.4 = 0.0047 -> 0.5%. Printed 0.4%. There is a slight discrepancy for Basophils (0.03 vs 0.4% of 6.4 is 0.0047 which rounds to 0.5%, not 0.4%). However, 0.03 is the absolute count. 0.03 / 6.4 = 0.0046875. If rounded to one decimal place, it is 0.5%. The printed value is 0.4%. This is a minor rounding inconsistency but not a factor of ten or biologically impossible.\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "wall_s": 82.36021439999968,
+      "t0": 27047.6474386,
+      "t1": 27130.007653,
+      "usage": {
+        "completion_tokens": 3519,
+        "prompt_tokens": 1400,
+        "total_tokens": 4919,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1400,
+        "prompt_ms": 716.181,
+        "prompt_per_token_ms": 0.5115578571428572,
+        "prompt_per_second": 1954.8130989233168,
+        "predicted_n": 3519,
+        "predicted_ms": 81512.916,
+        "predicted_per_token_ms": 23.17024332006822,
+        "predicted_per_second": 43.158804428000096
+      },
+      "vram_peak_mib": 3535,
+      "rss_peak_bytes": 7163207680,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 2,
+  "timing": {
+    "preprocess_s": 5.557574199996452,
+    "inference_s": 82.3814827999995,
+    "end_to_end_s": 87.93905699999596,
+    "end_to_end_s_per_page": 43.96952849999798,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 87.93905699999596,
+  "ocr_artifact": {
+    "path": "ocr/C009-L1__scan.ocr.json",
+    "digest": "4173f88e72643c74180a7b72ade863e42c49ded4f83590e46e1ef7ecbbe88aba",
+    "n_pages": 2,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/scan/C009-L1_p1.jpg": "d463d04e7ad3c2dab8cda21a4084fe512bcb44f6d1e48f94aba0c85a6820ea38",
+      "docs/scan/C009-L1_p2.jpg": "05297945af26aae897000c88da439165cd7099737bda60f8a3d5da85fd78563e"
+    },
+    "page_skew_deg": [
+      0.0,
+      -0.767
+    ]
+  },
+  "input_text_sha256": "ef06c724c42f0b615f528fee4c7620fb579d9cc3c687b3e3a79e47f5b56e193c"
+}

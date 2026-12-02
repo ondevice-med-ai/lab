@@ -1,0 +1,7 @@
+{
+  "config_id": "B-textlayer-qwen3.5-4b",
+  "freeze_commit": "bbb4f98c40bfc5188f7f95a72c2764339121f13e",
+  "reserved_utc": "2026-12-02T00:52:12+00:00",
+  "run_id": "20261202T005212Z_B-textlayer-qwen3.5-4b_holdout_9d9db7",
+  "status": "completed"
+}

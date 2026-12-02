@@ -1,0 +1,375 @@
+{
+  "doc_id": "C001-L2",
+  "rendition": "png",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Harbor Point Medical Laboratory\",\n    \"collection_date\": \"19 Jul 2026\",\n    \"report_date\": \"21 Jul 2026\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"9.4\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(4.0-11.0)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"7.92\",\n      \"unit\": \"x10^6/μL\",\n      \"reference_range\": \"(4.20-6.00)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"21.2\",\n      \"unit\": \"TP/S\",\n      \"reference_range\": \"(13.5-18.0)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"64.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"(38.0-52.0)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"81.4\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"(80.0-98.0)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"26.8\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"(27.0-35.0)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"295\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(150-450)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils %\",\n      \"value\": \"62.8\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes %\",\n      \"value\": \"28.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes %\",\n      \"value\": \"5.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils %\",\n      \"value\": \"2.3\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils %\",\n      \"value\": \"0.5\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils, Absolute\",\n      \"value\": \"5.90\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(2.00-7.50)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes, Absolute\",\n      \"value\": \"2.70\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(1.10-4.00)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes, Absolute\",\n      \"value\": \"0.54\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(0.20-1.00)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils, Absolute\",\n      \"value\": \"0.22\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(0.04-0.40)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils, Absolute\",\n      \"value\": \"0.05\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"<0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"146\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(137-147)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"3.8\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(3.5-5.0)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"99\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(96-109)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": \"26\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(25-33)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"25\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(4-17)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"79\",\n      \"unit\": \"TP/S\",\n      \"reference_range\": \"(54-139)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea Nitrogen (BUN)\",\n      \"value\": \"12\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(6-20)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"0.55\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(0.45-1.24)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": \">90\",\n      \"unit\": \"mL/min/1.73m²\",\n      \"reference_range\": \"(>60)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"10.4\",\n      \"unit\": null,\n      \"reference_range\": \"(9.0-10.6)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": \"1.9\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(2.5-4.6)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Hemoglobin A1c\",\n      \"value\": \"5.0\",\n      \"unit\": \"%\",\n      \"reference_range\": \"<5.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Estimated Average Glucose\",\n      \"value\": \"97\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Note: Fasting status not provided.\",\n    \"Note: Method: HPLC, NGSP certified.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Hemoglobin\",\n      \"description\": \"Flag 'High' contradicts printed value '21.2' and reference range '(13.5-18.0)'.\"\n    },\n    {\n      \"analyte\": \"Hematocrit\",\n      \"description\": \"Flag 'High' contradicts printed value '64.5' and reference range '(38.0-52.0)'.\"\n    },\n    {\n      \"analyte\": \"MCH\",\n      \"description\": \"Flag 'Low' contradicts printed value '26.8' and reference range '(27.0-35.0)'.\"\n    },\n    {\n      \"analyte\": \"Phosphate\",\n      \"description\": \"Flag 'Low' contradicts printed value '1.9' and reference range '(2.5-4.6)'.\"\n    },\n    {\n      \"analyte\": \"Anion Gap\",\n      \"description\": \"Flag 'High' contradicts printed value '25' and reference range '(4-17)'.\"\n    },\n    {\n      \"analyte\": \"eGFR\",\n      \"description\": \"Value '>90' is inconsistent with Creatinine '0.55' mg/dL using CKD-EPI 2021 equation (expected eGFR ~130-140 mL/min/1.73m²).\"\n    }\n  ]\n}",
+  "output": {
+    "document": {
+      "lab_name": "Harbor Point Medical Laboratory",
+      "collection_date": "19 Jul 2026",
+      "report_date": "21 Jul 2026"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "WBC",
+        "value": "9.4",
+        "unit": "x10³/μL",
+        "reference_range": "(4.0-11.0)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "RBC",
+        "value": "7.92",
+        "unit": "x10^6/μL",
+        "reference_range": "(4.20-6.00)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hemoglobin",
+        "value": "21.2",
+        "unit": "TP/S",
+        "reference_range": "(13.5-18.0)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hematocrit",
+        "value": "64.5",
+        "unit": "%",
+        "reference_range": "(38.0-52.0)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCV",
+        "value": "81.4",
+        "unit": "fL",
+        "reference_range": "(80.0-98.0)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCH",
+        "value": "26.8",
+        "unit": "pg",
+        "reference_range": "(27.0-35.0)",
+        "flag": "Low",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelets",
+        "value": "295",
+        "unit": "x10³/μL",
+        "reference_range": "(150-450)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils %",
+        "value": "62.8",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes %",
+        "value": "28.7",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes %",
+        "value": "5.7",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils %",
+        "value": "2.3",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils %",
+        "value": "0.5",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils, Absolute",
+        "value": "5.90",
+        "unit": "x10³/μL",
+        "reference_range": "(2.00-7.50)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes, Absolute",
+        "value": "2.70",
+        "unit": "x10³/μL",
+        "reference_range": "(1.10-4.00)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes, Absolute",
+        "value": "0.54",
+        "unit": "x10³/μL",
+        "reference_range": "(0.20-1.00)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils, Absolute",
+        "value": "0.22",
+        "unit": "x10³/μL",
+        "reference_range": "(0.04-0.40)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils, Absolute",
+        "value": "0.05",
+        "unit": "x10³/μL",
+        "reference_range": "<0.21",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Sodium",
+        "value": "146",
+        "unit": "mmol/L",
+        "reference_range": "(137-147)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Potassium",
+        "value": "3.8",
+        "unit": "mmol/L",
+        "reference_range": "(3.5-5.0)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Chloride",
+        "value": "99",
+        "unit": "mmol/L",
+        "reference_range": "(96-109)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Bicarbonate",
+        "value": "26",
+        "unit": "mmol/L",
+        "reference_range": "(25-33)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Anion Gap",
+        "value": "25",
+        "unit": "mmol/L",
+        "reference_range": "(4-17)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Glucose",
+        "value": "79",
+        "unit": "TP/S",
+        "reference_range": "(54-139)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Urea Nitrogen (BUN)",
+        "value": "12",
+        "unit": "mg/dL",
+        "reference_range": "(6-20)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Creatinine",
+        "value": "0.55",
+        "unit": "mg/dL",
+        "reference_range": "(0.45-1.24)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "eGFR",
+        "value": ">90",
+        "unit": "mL/min/1.73m²",
+        "reference_range": "(>60)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Calcium",
+        "value": "10.4",
+        "unit": null,
+        "reference_range": "(9.0-10.6)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Phosphate",
+        "value": "1.9",
+        "unit": "mg/dL",
+        "reference_range": "(2.5-4.6)",
+        "flag": "Low",
+        "comment": null
+      },
+      {
+        "panel": "Diabetes Monitoring",
+        "analyte": "Hemoglobin A1c",
+        "value": "5.0",
+        "unit": "%",
+        "reference_range": "<5.7",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Diabetes Monitoring",
+        "analyte": "Estimated Average Glucose",
+        "value": "97",
+        "unit": "mg/dL",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Note: Fasting status not provided.",
+      "Note: Method: HPLC, NGSP certified."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "Hemoglobin",
+        "description": "Flag 'High' contradicts printed value '21.2' and reference range '(13.5-18.0)'."
+      },
+      {
+        "analyte": "Hematocrit",
+        "description": "Flag 'High' contradicts printed value '64.5' and reference range '(38.0-52.0)'."
+      },
+      {
+        "analyte": "MCH",
+        "description": "Flag 'Low' contradicts printed value '26.8' and reference range '(27.0-35.0)'."
+      },
+      {
+        "analyte": "Phosphate",
+        "description": "Flag 'Low' contradicts printed value '1.9' and reference range '(2.5-4.6)'."
+      },
+      {
+        "analyte": "Anion Gap",
+        "description": "Flag 'High' contradicts printed value '25' and reference range '(4-17)'."
+      },
+      {
+        "analyte": "eGFR",
+        "description": "Value '>90' is inconsistent with Creatinine '0.55' mg/dL using CKD-EPI 2021 equation (expected eGFR ~130-140 mL/min/1.73m²)."
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Harbor Point Medical Laboratory\",\n    \"collection_date\": \"19 Jul 2026\",\n    \"report_date\": \"21 Jul 2026\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"9.4\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(4.0-11.0)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"7.92\",\n      \"unit\": \"x10^6/μL\",\n      \"reference_range\": \"(4.20-6.00)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"21.2\",\n      \"unit\": \"TP/S\",\n      \"reference_range\": \"(13.5-18.0)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"64.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"(38.0-52.0)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"81.4\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"(80.0-98.0)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"26.8\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"(27.0-35.0)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"295\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(150-450)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils %\",\n      \"value\": \"62.8\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes %\",\n      \"value\": \"28.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes %\",\n      \"value\": \"5.7\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils %\",\n      \"value\": \"2.3\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils %\",\n      \"value\": \"0.5\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils, Absolute\",\n      \"value\": \"5.90\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(2.00-7.50)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes, Absolute\",\n      \"value\": \"2.70\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(1.10-4.00)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes, Absolute\",\n      \"value\": \"0.54\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(0.20-1.00)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils, Absolute\",\n      \"value\": \"0.22\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"(0.04-0.40)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils, Absolute\",\n      \"value\": \"0.05\",\n      \"unit\": \"x10³/μL\",\n      \"reference_range\": \"<0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"146\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(137-147)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"3.8\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(3.5-5.0)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"99\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(96-109)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": \"26\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(25-33)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"25\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"(4-17)\",\n      \"flag\": \"High\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"79\",\n      \"unit\": \"TP/S\",\n      \"reference_range\": \"(54-139)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea Nitrogen (BUN)\",\n      \"value\": \"12\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(6-20)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"0.55\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(0.45-1.24)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": \">90\",\n      \"unit\": \"mL/min/1.73m²\",\n      \"reference_range\": \"(>60)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"10.4\",\n      \"unit\": null,\n      \"reference_range\": \"(9.0-10.6)\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": \"1.9\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \"(2.5-4.6)\",\n      \"flag\": \"Low\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Hemoglobin A1c\",\n      \"value\": \"5.0\",\n      \"unit\": \"%\",\n      \"reference_range\": \"<5.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Diabetes Monitoring\",\n      \"analyte\": \"Estimated Average Glucose\",\n      \"value\": \"97\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Note: Fasting status not provided.\",\n    \"Note: Method: HPLC, NGSP certified.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Hemoglobin\",\n      \"description\": \"Flag 'High' contradicts printed value '21.2' and reference range '(13.5-18.0)'.\"\n    },\n    {\n      \"analyte\": \"Hematocrit\",\n      \"description\": \"Flag 'High' contradicts printed value '64.5' and reference range '(38.0-52.0)'.\"\n    },\n    {\n      \"analyte\": \"MCH\",\n      \"description\": \"Flag 'Low' contradicts printed value '26.8' and reference range '(27.0-35.0)'.\"\n    },\n    {\n      \"analyte\": \"Phosphate\",\n      \"description\": \"Flag 'Low' contradicts printed value '1.9' and reference range '(2.5-4.6)'.\"\n    },\n    {\n      \"analyte\": \"Anion Gap\",\n      \"description\": \"Flag 'High' contradicts printed value '25' and reference range '(4-17)'.\"\n    },\n    {\n      \"analyte\": \"eGFR\",\n      \"description\": \"Value '>90' is inconsistent with Creatinine '0.55' mg/dL using CKD-EPI 2021 equation (expected eGFR ~130-140 mL/min/1.73m²).\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "wall_s": 62.236250700000255,
+      "t0": 2675.5067141,
+      "t1": 2737.7429648,
+      "usage": {
+        "completion_tokens": 2689,
+        "prompt_tokens": 1527,
+        "total_tokens": 4216,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1527,
+        "prompt_ms": 725.35,
+        "prompt_per_token_ms": 0.47501637197118535,
+        "prompt_per_second": 2105.1905976425173,
+        "predicted_n": 2689,
+        "predicted_ms": 61403.695,
+        "predicted_per_token_ms": 22.843636532738095,
+        "predicted_per_second": 43.77586723404838
+      },
+      "vram_peak_mib": 3535,
+      "rss_peak_bytes": 4459638784,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 2,
+  "timing": {
+    "preprocess_s": 5.650064600000007,
+    "inference_s": 62.24958229999993,
+    "end_to_end_s": 67.89964689999994,
+    "end_to_end_s_per_page": 33.94982344999997,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 67.89964689999994,
+  "ocr_artifact": {
+    "path": "ocr/C001-L2__png.ocr.json",
+    "digest": "df0acbcb5026a3ca6a4c0700d6070946d1c5afed7ce5c623b4a436ad33170de7",
+    "n_pages": 2,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/png/C001-L2_p1.png": "58213f3eca09c250ad691de12a1b49a14a25df9334e12fd29797b7f520baa48b",
+      "docs/png/C001-L2_p2.png": "f3f3ce9044b067f480e94171cdc66c457196a443120c8d8760dca2459f81a1a1"
+    },
+    "page_skew_deg": [
+      0.0,
+      0.053
+    ]
+  },
+  "input_text_sha256": "86a82894adba23ae4e6316ed20c8654f896966a3d31385b26c235a237bdfa2de"
+}

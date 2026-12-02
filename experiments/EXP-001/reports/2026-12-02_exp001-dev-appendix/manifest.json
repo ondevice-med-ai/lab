@@ -1,0 +1,28 @@
+{
+ "report_code": {
+  "file": "report.py",
+  "sha256": "6ef44ad1fa864ae10a529aaa0189e8a7905d286853bb2039104ca4b768caba71"
+ },
+ "scorer_version": "1.0.0",
+ "git": {
+  "commit": "bbb4f98c40bfc5188f7f95a72c2764339121f13e",
+  "dirty": false
+ },
+ "score_manifests": {
+  "20261201T162514Z_A-gemma4-e2b_dev_fbf399": "e5158c3c049bc7b30bc3dcfc1280be9bb45a1fdf34bdf0d6ab616de7f355a30b",
+  "20261201T170109Z_A-qwen3.5-4b_dev_d130ac": "8f19c98e1fe4484002bb0c13bd2235f5ac4bb138109c5a49356effac09e80c86",
+  "20261201T180100Z_B-textlayer-gemma4-e2b_dev_d05385": "6b4a595be5cc29663f93be3c72719b5dcfd5d1a8ddcd2fed189fb155c27ea7fa",
+  "20261201T181747Z_B-textlayer-qwen3.5-4b_dev_3afcf9": "972ae1949693ff2a72c041a0a4a297c9a65006b292a12e5a6208f048a1299ec0",
+  "20261201T143851Z_B-ocr-gemma4-e2b_dev_5b3aac": "545280af00eeddf6039abce739e2c78ccf9888aaf8f7822328376cf8125fdebe",
+  "20261201T151730Z_B-ocr-qwen3.5-4b_dev_4d8044": "9903ec2bc76ed64d7683e800562f1dcdf29bfba05ac37d334c191deaac85375b",
+  "20261201T162450Z_C-ocr-rules_dev_66a3c6": "7140d448de08da95bceb96cb1f38895abed74637c4263b6c495096a95a602c82"
+ },
+ "official_attempts_under_freeze": [],
+ "outputs": {
+  "figure.png": "d7a5ba63b30884bebf1f9ad26ca316038cf2da6faa4091ed5b806085217efa62",
+  "report.html": "7140536e9a58190ecbccc0f93aa1b8d5887723a1e4dfd20fae3e91c5548d6e4a",
+  "report.md": "813574add507c664daab7d3d2b24c53ec961e0c89f992b7564986745e91906f8",
+  "results.csv": "059bee3b310f05a5300431c77bac2998e8609e961eb4351d57ac2618a30e679c",
+  "results.json": "4f3d35ae83d10bc0818438c957298aa2f50adf61252e283d46b8f213e4866d44"
+ }
+}

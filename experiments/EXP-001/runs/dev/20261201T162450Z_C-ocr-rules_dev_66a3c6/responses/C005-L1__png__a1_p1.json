@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "raw_output": "{\"document\":{\"lab_name\":null,\"collection_date\":null,\"report_date\":null},\"results\":[{\"panel\":\"Complete Blood Count\",\"analyte\":\"WBC\",\"value\":\"2.6\",\"unit\":\"10^3/uL\",\"reference_range\":\"4.0 - 11.0\",\"flag\":\"L\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"RBC\",\"value\":\"6.19\",\"unit\":\"10^6/uL\",\"reference_range\":\"4.20 - 6.00\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hemoglobin\",\"value\":\"20.6\",\"unit\":\"7p/6\",\"reference_range\":\"13.5 - 18.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Hematocrit\",\"value\":\"58.0\",\"unit\":\"%\",\"reference_range\":\"38.0 - 52.0\",\"flag\":\"H\",\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCV\",\"value\":\"93.7\",\"unit\":\"fL\",\"reference_range\":\"80.0 - 98.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"MCH\",\"value\":\"33.3\",\"unit\":\"pg\",\"reference_range\":\"27.0 - 35.0\",\"flag\":null,\"comment\":null},{\"panel\":\"Complete Blood Count\",\"analyte\":\"Platelets\",\"value\":\"364\",\"unit\":\"10^3/uL\",\"reference_range\":\"150 - 450\",\"flag\":null,\"comment\":null},{\"panel\":\"Diabetes Monitoring\",\"analyte\":\"Hemoglobin A1c\",\"value\":\"4.6\",\"unit\":\"%\",\"reference_range\":\"< 5.7\",\"flag\":null,\"comment\":null},{\"panel\":\"Diabetes Monitoring\",\"analyte\":\"Estimated Average Glucose\",\"value\":\"85\",\"unit\":\"7mp/6dl\",\"reference_range\":null,\"flag\":null,\"comment\":null}],\"notes\":[\"Comment: Method: HPLC, NGSP certified.\",\"Notes\",\"Reference intervals are method-specific and apply to adults.\",\"This re ps   srens r sort\"],\"inconsistencies\":[]}",
+  "wall_s": 0.002426000000014028,
+  "phase": "subsequent",
+  "t0": 6583.418607,
+  "t1": 6583.4210775,
+  "vram_peak_mib": null,
+  "rss_peak_bytes": null,
+  "usage": null
+}

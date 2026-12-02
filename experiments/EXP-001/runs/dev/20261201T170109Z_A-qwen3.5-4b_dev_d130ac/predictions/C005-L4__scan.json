@@ -1,0 +1,181 @@
+{
+  "doc_id": "C005-L4",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Riverbend Diagnostics\",\n    \"collection_date\": \"2025-06-28\",\n    \"report_date\": \"2025-06-30\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2.6\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": \"L\",\"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.19\",\n      \"unit\": \"10*6/uL\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HEMOGLOBIN\",\n      \"value\": \"20.6\",\n      \"unit\": \"G/DL\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HEMATOCRIT\",\n      \"value\": \"58.0\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MCV\",\n      \"value\": \"93.7\",\n      \"unit\": null,\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": \"FL\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MCH\",\n      \"value\": \"33.3\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"PLATELETS\",\n      \"value\": \"364\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"DIABETES MONITORING\",\n      \"analyte\": \"HEMOGLOBIN A1C\",\n      \"value\": \"4.6\",\n      \"unit\": \"%\",\n      \"reference_range\": \"<5.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"DIABETES MONITORING\",\n      \"analyte\": \"ESTIMATED AVERAGE GLUCOSE\",\n      \"value\": \"85\",\n      \"unit\": \"MG/DL\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"This report supersedes any previously issued preliminary report.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"WBC\",\n      \"description\": \"Flag L (Low) contradicts reference range 4.0-11.0 where value 2.6 is below range.\"\n    },\n    {\n      \"analyte\": \"RBC\",\n      \"description\": \"Flag H (High) contradicts reference range 4.20-6.00 where value 6.19 is above range.\"\n    },\n    {\n      \"analyte\": \"HEMOGLOBIN\",\n      \"description\": \"Flag H (High) contradicts reference range 13.5-18.0 where value 20.6 is above range.\"\n    },\n    {\n      \"analyte\": \"HEMATOCRIT\",\n      \"description\": \"Flag H (High) contradicts reference range 38.0-52.0 where value 58.0 is above range.\"\n    },\n    {\n      \"analyte\": \"MCV\",\n      \"description\": \"Flag FL (Flagged Low) contradicts reference range 80.0-98.0 where value 93.7 is within range.\"\n    },\n    {\n      \"analyte\": \"HEMOGLOBIN A1C\",\n      \"description\": \"Value 4.6 is within reference range <5.7, but flag is null (correct). However, value 4.6 is unusually low for HbA1c (typically 4-6% is normal, but 4.6% is very low for an adult, suggesting possible error or specific population).\"\n    }\n  ]\n}",
+  "output": {
+    "document": {
+      "lab_name": "Riverbend Diagnostics",
+      "collection_date": "2025-06-28",
+      "report_date": "2025-06-30"
+    },
+    "results": [
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "WBC",
+        "value": "2.6",
+        "unit": "10*3/uL",
+        "reference_range": "4.0-11.0",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "RBC",
+        "value": "6.19",
+        "unit": "10*6/uL",
+        "reference_range": "4.20-6.00",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "HEMOGLOBIN",
+        "value": "20.6",
+        "unit": "G/DL",
+        "reference_range": "13.5-18.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "HEMATOCRIT",
+        "value": "58.0",
+        "unit": "%",
+        "reference_range": "38.0-52.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MCV",
+        "value": "93.7",
+        "unit": null,
+        "reference_range": "80.0-98.0",
+        "flag": "FL",
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "MCH",
+        "value": "33.3",
+        "unit": "PG",
+        "reference_range": "27.0-35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "COMPLETE BLOOD COUNT",
+        "analyte": "PLATELETS",
+        "value": "364",
+        "unit": "10*3/uL",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "DIABETES MONITORING",
+        "analyte": "HEMOGLOBIN A1C",
+        "value": "4.6",
+        "unit": "%",
+        "reference_range": "<5.7",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "DIABETES MONITORING",
+        "analyte": "ESTIMATED AVERAGE GLUCOSE",
+        "value": "85",
+        "unit": "MG/DL",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Reference intervals are method-specific and apply to adults.",
+      "This report supersedes any previously issued preliminary report."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "WBC",
+        "description": "Flag L (Low) contradicts reference range 4.0-11.0 where value 2.6 is below range."
+      },
+      {
+        "analyte": "RBC",
+        "description": "Flag H (High) contradicts reference range 4.20-6.00 where value 6.19 is above range."
+      },
+      {
+        "analyte": "HEMOGLOBIN",
+        "description": "Flag H (High) contradicts reference range 13.5-18.0 where value 20.6 is above range."
+      },
+      {
+        "analyte": "HEMATOCRIT",
+        "description": "Flag H (High) contradicts reference range 38.0-52.0 where value 58.0 is above range."
+      },
+      {
+        "analyte": "MCV",
+        "description": "Flag FL (Flagged Low) contradicts reference range 80.0-98.0 where value 93.7 is within range."
+      },
+      {
+        "analyte": "HEMOGLOBIN A1C",
+        "description": "Value 4.6 is within reference range <5.7, but flag is null (correct). However, value 4.6 is unusually low for HbA1c (typically 4-6% is normal, but 4.6% is very low for an adult, suggesting possible error or specific population)."
+      }
+    ]
+  },
+  "row_pages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Riverbend Diagnostics\",\n    \"collection_date\": \"2025-06-28\",\n    \"report_date\": \"2025-06-30\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2.6\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": \"L\",\"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.19\",\n      \"unit\": \"10*6/uL\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HEMOGLOBIN\",\n      \"value\": \"20.6\",\n      \"unit\": \"G/DL\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"HEMATOCRIT\",\n      \"value\": \"58.0\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MCV\",\n      \"value\": \"93.7\",\n      \"unit\": null,\n      \"reference_range\": \"80.0-98.0\",\n      \"flag\": \"FL\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"MCH\",\n      \"value\": \"33.3\",\n      \"unit\": \"PG\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"COMPLETE BLOOD COUNT\",\n      \"analyte\": \"PLATELETS\",\n      \"value\": \"364\",\n      \"unit\": \"10*3/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"DIABETES MONITORING\",\n      \"analyte\": \"HEMOGLOBIN A1C\",\n      \"value\": \"4.6\",\n      \"unit\": \"%\",\n      \"reference_range\": \"<5.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"DIABETES MONITORING\",\n      \"analyte\": \"ESTIMATED AVERAGE GLUCOSE\",\n      \"value\": \"85\",\n      \"unit\": \"MG/DL\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"This report supersedes any previously issued preliminary report.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"WBC\",\n      \"description\": \"Flag L (Low) contradicts reference range 4.0-11.0 where value 2.6 is below range.\"\n    },\n    {\n      \"analyte\": \"RBC\",\n      \"description\": \"Flag H (High) contradicts reference range 4.20-6.00 where value 6.19 is above range.\"\n    },\n    {\n      \"analyte\": \"HEMOGLOBIN\",\n      \"description\": \"Flag H (High) contradicts reference range 13.5-18.0 where value 20.6 is above range.\"\n    },\n    {\n      \"analyte\": \"HEMATOCRIT\",\n      \"description\": \"Flag H (High) contradicts reference range 38.0-52.0 where value 58.0 is above range.\"\n    },\n    {\n      \"analyte\": \"MCV\",\n      \"description\": \"Flag FL (Flagged Low) contradicts reference range 80.0-98.0 where value 93.7 is within range.\"\n    },\n    {\n      \"analyte\": \"HEMOGLOBIN A1C\",\n      \"description\": \"Value 4.6 is within reference range <5.7, but flag is null (correct). However, value 4.6 is unusually low for HbA1c (typically 4-6% is normal, but 4.6% is very low for an adult, suggesting possible error or specific population).\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "wall_s": 27.551378499998464,
+      "t0": 10831.446647,
+      "t1": 10858.9980255,
+      "usage": {
+        "completion_tokens": 1184,
+        "prompt_tokens": 1592,
+        "total_tokens": 2776,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1592,
+        "prompt_ms": 1258.801,
+        "prompt_per_token_ms": 0.7907041457286432,
+        "prompt_per_second": 1264.6955317004038,
+        "predicted_n": 1184,
+        "predicted_ms": 26120.637,
+        "predicted_per_token_ms": 22.079997464074385,
+        "predicted_per_second": 45.28986027408137
+      },
+      "vram_peak_mib": 4355,
+      "rss_peak_bytes": 8332861440,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 0.004337899999882211,
+    "inference_s": 27.557913100001315,
+    "end_to_end_s": 27.562251000001197,
+    "end_to_end_s_per_page": 27.562251000001197,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 27.562251000001197
+}

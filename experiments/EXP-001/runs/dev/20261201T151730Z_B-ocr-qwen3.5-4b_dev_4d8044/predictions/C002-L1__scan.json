@@ -1,0 +1,401 @@
+{
+  "doc_id": "C002-L1",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Northgate Clinical Laboratory\",\n    \"collection_date\": \"2026-02-26\",\n    \"report_date\": \"2026-02-27\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"White Cell Count\",\n      \"value\": \"9.0\",\n      \"unit\": \"10^9/L\",\n      \"reference_range\": \"4.0 - 11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Red Cell Count\",\n      \"value\": \"5.82\",\n      \"unit\": \"10^12/L\",\n      \"reference_range\": \"4.20 - 6.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Haemoglobin\",\n      \"value\": \"164\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"135-180\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Haematocrit\",\n      \"value\": \"48.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0 - 52.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Mean Cell Volume\",\n      \"value\": \"83.3\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0 - 98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Mean Cell Haemoglobin\",\n      \"value\": \"28.2\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0 - 35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelet Count\",\n      \"value\": \"346\",\n      \"unit\": \"10^9/L\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"140\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"137- 147\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"3.7\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"3.5 - 5.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"101\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"96-109\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": \"40\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"25-33\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"3\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"4-17\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"4.4\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"3.0 - 7.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea\",\n      \"value\": \"0.9\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"2.0 - 7.0\",\n      \"flag\": \"LL\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"72\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"40-110\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": \">90\",\n      \"unit\": \"mL/min/1.73m2\",\n      \"reference_range\": \">60\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"2.35\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"2.25 - 2.65\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": \"0.64\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"0.80 - 1.50\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Protein, Total\",\n      \"value\": \"70\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"60-82\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Albumin\",\n      \"value\": \"37\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"35-50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Globulin\",\n      \"value\": \"33\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"20- 40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Bilirubin, Total\",\n      \"value\": \"26\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"2-20\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Alkaline Phosphatase\",\n      \"value\": \"145\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"30-115\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"GGT\",\n      \"value\": \"40\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"ALT\",\n      \"value\": \"19\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"AST\",\n      \"value\": \"37\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-41\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"LDH\",\n      \"value\": \"204\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"80-250\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"3.9\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 4.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"1.0\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 2.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"1.2\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \">1.5\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"2.2\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 3.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Iron Studies\",\n      \"analyte\": \"Iron\",\n      \"value\": \"19\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"10-33\",\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Non-fasting specimen.\",\n    \"Specimen received at ambient temperature.\",\n    \"Results should be interpreted in conjunction with clinical findings.\",\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\",\n    \"Critical values were communicated to the requesting clinician.\"\n  ],\"inconsistencies\": [\n    {\n      \"analyte\": \"Bicarbonate\",\n      \"description\": \"Flag 'H' indicates high, but value 40 is within the reference range 25-33? No, 40 is outside 25-33. Wait, 40 > 33, so it is high. Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Anion Gap\",\n      \"description\": \"Flag 'L' indicates low, value 3 is outside range 4-17 (3 < 4). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Urea\",\n      \"description\": \"Flag 'LL' indicates very low, value 0.9 is outside range 2.0-7.0 (0.9 < 2.0). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Phosphate\",\n      \"description\": \"Flag 'L' indicates low, value 0.64 is outside range 0.80-1.50 (0.64 < 0.80). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Bilirubin, Total\",\n      \"description\": \"Flag 'H' indicates high, value 26 is outside range 2-20 (26 > 20). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Alkaline Phosphatase\",\n      \"description\": \"Flag 'H' indicates high, value 145 is outside range 30-115 (145 > 115). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"HDL Cholesterol\",\n      \"description\": \"Flag 'L' indicates low, value 1.2 is outside range >1.5 (1.2 < 1.5). Flag matches value relative to range.\"\n    }\n  ]\n}",
+  "output": {
+    "document": {
+      "lab_name": "Northgate Clinical Laboratory",
+      "collection_date": "2026-02-26",
+      "report_date": "2026-02-27"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "White Cell Count",
+        "value": "9.0",
+        "unit": "10^9/L",
+        "reference_range": "4.0 - 11.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Red Cell Count",
+        "value": "5.82",
+        "unit": "10^12/L",
+        "reference_range": "4.20 - 6.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Haemoglobin",
+        "value": "164",
+        "unit": "g/L",
+        "reference_range": "135-180",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Haematocrit",
+        "value": "48.5",
+        "unit": "%",
+        "reference_range": "38.0 - 52.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Mean Cell Volume",
+        "value": "83.3",
+        "unit": "fL",
+        "reference_range": "80.0 - 98.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Mean Cell Haemoglobin",
+        "value": "28.2",
+        "unit": "pg",
+        "reference_range": "27.0 - 35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelet Count",
+        "value": "346",
+        "unit": "10^9/L",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Sodium",
+        "value": "140",
+        "unit": "mmol/L",
+        "reference_range": "137- 147",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Potassium",
+        "value": "3.7",
+        "unit": "mmol/L",
+        "reference_range": "3.5 - 5.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Chloride",
+        "value": "101",
+        "unit": "mmol/L",
+        "reference_range": "96-109",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Bicarbonate",
+        "value": "40",
+        "unit": "mmol/L",
+        "reference_range": "25-33",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Anion Gap",
+        "value": "3",
+        "unit": "mmol/L",
+        "reference_range": "4-17",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Glucose",
+        "value": "4.4",
+        "unit": "mmol/L",
+        "reference_range": "3.0 - 7.7",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Urea",
+        "value": "0.9",
+        "unit": "mmol/L",
+        "reference_range": "2.0 - 7.0",
+        "flag": "LL",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Creatinine",
+        "value": "72",
+        "unit": "umol/L",
+        "reference_range": "40-110",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "eGFR",
+        "value": ">90",
+        "unit": "mL/min/1.73m2",
+        "reference_range": ">60",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Calcium",
+        "value": "2.35",
+        "unit": "mmol/L",
+        "reference_range": "2.25 - 2.65",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Phosphate",
+        "value": "0.64",
+        "unit": "mmol/L",
+        "reference_range": "0.80 - 1.50",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Protein, Total",
+        "value": "70",
+        "unit": "g/L",
+        "reference_range": "60-82",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Albumin",
+        "value": "37",
+        "unit": "g/L",
+        "reference_range": "35-50",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Globulin",
+        "value": "33",
+        "unit": "g/L",
+        "reference_range": "20- 40",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Bilirubin, Total",
+        "value": "26",
+        "unit": "umol/L",
+        "reference_range": "2-20",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Alkaline Phosphatase",
+        "value": "145",
+        "unit": "U/L",
+        "reference_range": "30-115",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "GGT",
+        "value": "40",
+        "unit": "U/L",
+        "reference_range": "0-45",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "ALT",
+        "value": "19",
+        "unit": "U/L",
+        "reference_range": "0-45",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "AST",
+        "value": "37",
+        "unit": "U/L",
+        "reference_range": "0-41",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "LDH",
+        "value": "204",
+        "unit": "U/L",
+        "reference_range": "80-250",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Cholesterol, Total",
+        "value": "3.9",
+        "unit": "mmol/L",
+        "reference_range": "< 4.5",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Triglycerides",
+        "value": "1.0",
+        "unit": "mmol/L",
+        "reference_range": "< 2.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "HDL Cholesterol",
+        "value": "1.2",
+        "unit": "mmol/L",
+        "reference_range": ">1.5",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "LDL Cholesterol (calc)",
+        "value": "2.2",
+        "unit": "mmol/L",
+        "reference_range": "< 3.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Iron Studies",
+        "analyte": "Iron",
+        "value": "19",
+        "unit": "umol/L",
+        "reference_range": "10-33",
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Non-fasting specimen.",
+      "Specimen received at ambient temperature.",
+      "Results should be interpreted in conjunction with clinical findings.",
+      "eGFR calculated using the CKD-EPI 2021 creatinine equation.",
+      "LDL cholesterol calculated using the Friedewald equation.",
+      "Critical values were communicated to the requesting clinician."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "Bicarbonate",
+        "description": "Flag 'H' indicates high, but value 40 is within the reference range 25-33? No, 40 is outside 25-33. Wait, 40 > 33, so it is high. Flag matches value relative to range."
+      },
+      {
+        "analyte": "Anion Gap",
+        "description": "Flag 'L' indicates low, value 3 is outside range 4-17 (3 < 4). Flag matches value relative to range."
+      },
+      {
+        "analyte": "Urea",
+        "description": "Flag 'LL' indicates very low, value 0.9 is outside range 2.0-7.0 (0.9 < 2.0). Flag matches value relative to range."
+      },
+      {
+        "analyte": "Phosphate",
+        "description": "Flag 'L' indicates low, value 0.64 is outside range 0.80-1.50 (0.64 < 0.80). Flag matches value relative to range."
+      },
+      {
+        "analyte": "Bilirubin, Total",
+        "description": "Flag 'H' indicates high, value 26 is outside range 2-20 (26 > 20). Flag matches value relative to range."
+      },
+      {
+        "analyte": "Alkaline Phosphatase",
+        "description": "Flag 'H' indicates high, value 145 is outside range 30-115 (145 > 115). Flag matches value relative to range."
+      },
+      {
+        "analyte": "HDL Cholesterol",
+        "description": "Flag 'L' indicates low, value 1.2 is outside range >1.5 (1.2 < 1.5). Flag matches value relative to range."
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Northgate Clinical Laboratory\",\n    \"collection_date\": \"2026-02-26\",\n    \"report_date\": \"2026-02-27\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"White Cell Count\",\n      \"value\": \"9.0\",\n      \"unit\": \"10^9/L\",\n      \"reference_range\": \"4.0 - 11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Red Cell Count\",\n      \"value\": \"5.82\",\n      \"unit\": \"10^12/L\",\n      \"reference_range\": \"4.20 - 6.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Haemoglobin\",\n      \"value\": \"164\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"135-180\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Haematocrit\",\n      \"value\": \"48.5\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0 - 52.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Mean Cell Volume\",\n      \"value\": \"83.3\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"80.0 - 98.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Mean Cell Haemoglobin\",\n      \"value\": \"28.2\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0 - 35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelet Count\",\n      \"value\": \"346\",\n      \"unit\": \"10^9/L\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"140\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"137- 147\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"3.7\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"3.5 - 5.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"101\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"96-109\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": \"40\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"25-33\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"3\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"4-17\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"4.4\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"3.0 - 7.7\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea\",\n      \"value\": \"0.9\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"2.0 - 7.0\",\n      \"flag\": \"LL\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"72\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"40-110\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": \">90\",\n      \"unit\": \"mL/min/1.73m2\",\n      \"reference_range\": \">60\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"2.35\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"2.25 - 2.65\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": \"0.64\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"0.80 - 1.50\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Protein, Total\",\n      \"value\": \"70\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"60-82\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Albumin\",\n      \"value\": \"37\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"35-50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Globulin\",\n      \"value\": \"33\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"20- 40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Bilirubin, Total\",\n      \"value\": \"26\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"2-20\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Alkaline Phosphatase\",\n      \"value\": \"145\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"30-115\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"GGT\",\n      \"value\": \"40\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"ALT\",\n      \"value\": \"19\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"AST\",\n      \"value\": \"37\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-41\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"LDH\",\n      \"value\": \"204\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"80-250\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"3.9\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 4.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"1.0\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 2.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"1.2\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \">1.5\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"2.2\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 3.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Iron Studies\",\n      \"analyte\": \"Iron\",\n      \"value\": \"19\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"10-33\",\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Non-fasting specimen.\",\n    \"Specimen received at ambient temperature.\",\n    \"Results should be interpreted in conjunction with clinical findings.\",\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\",\n    \"Critical values were communicated to the requesting clinician.\"\n  ],\"inconsistencies\": [\n    {\n      \"analyte\": \"Bicarbonate\",\n      \"description\": \"Flag 'H' indicates high, but value 40 is within the reference range 25-33? No, 40 is outside 25-33. Wait, 40 > 33, so it is high. Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Anion Gap\",\n      \"description\": \"Flag 'L' indicates low, value 3 is outside range 4-17 (3 < 4). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Urea\",\n      \"description\": \"Flag 'LL' indicates very low, value 0.9 is outside range 2.0-7.0 (0.9 < 2.0). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Phosphate\",\n      \"description\": \"Flag 'L' indicates low, value 0.64 is outside range 0.80-1.50 (0.64 < 0.80). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Bilirubin, Total\",\n      \"description\": \"Flag 'H' indicates high, value 26 is outside range 2-20 (26 > 20). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"Alkaline Phosphatase\",\n      \"description\": \"Flag 'H' indicates high, value 145 is outside range 30-115 (145 > 115). Flag matches value relative to range.\"\n    },\n    {\n      \"analyte\": \"HDL Cholesterol\",\n      \"description\": \"Flag 'L' indicates low, value 1.2 is outside range >1.5 (1.2 < 1.5). Flag matches value relative to range.\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "wall_s": 69.32587749999993,
+      "t0": 3119.1641129,
+      "t1": 3188.4899904,
+      "usage": {
+        "completion_tokens": 2991,
+        "prompt_tokens": 1567,
+        "total_tokens": 4558,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1567,
+        "prompt_ms": 736.525,
+        "prompt_per_token_ms": 0.470022335673261,
+        "prompt_per_second": 2127.5584671260312,
+        "predicted_n": 2991,
+        "predicted_ms": 68495.448,
+        "predicted_per_token_ms": 22.908176588628763,
+        "predicted_per_second": 43.65253585902526
+      },
+      "vram_peak_mib": 3535,
+      "rss_peak_bytes": 6555860992,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 2,
+  "timing": {
+    "preprocess_s": 5.85486440000011,
+    "inference_s": 69.33763739999995,
+    "end_to_end_s": 75.19250180000006,
+    "end_to_end_s_per_page": 37.59625090000003,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 75.19250180000006,
+  "ocr_artifact": {
+    "path": "ocr/C002-L1__scan.ocr.json",
+    "digest": "d759fe2cadb740382cedf447389820b6851f6bbb9e7cfffec8e1d1dbd648ffc6",
+    "n_pages": 2,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/scan/C002-L1_p1.jpg": "a6ddf0c1467bd552ab0bd65392cd06121402f375215e1e06e1c2e767f2686c24",
+      "docs/scan/C002-L1_p2.jpg": "82d70d6f4442e723ca22e709e11664da37c8f547d529ca7bba622b537fb10ed0"
+    },
+    "page_skew_deg": [
+      0.0,
+      -1.216
+    ]
+  },
+  "input_text_sha256": "653b24d63c93a636a15fa95d9767ea2962d67f3cc14099a93355478b70480427"
+}

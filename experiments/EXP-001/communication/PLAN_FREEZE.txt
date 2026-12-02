@@ -1,0 +1,18 @@
+EXP-001 graphics plan freeze record
+recorded_utc: 2026-12-02T13:37:50Z
+holdout results opened: NO (this record precedes the first read of runs/official scores)
+freeze commit of the benchmark: bbb4f98c40bfc5188f7f95a72c2764339121f13e (exp001-freeze-1)
+pending at freeze: video lanes reduced from 8 to 6 rows (owner decision); social post selection deferred to after results (owner decision)
+sha256:
+f1286bc770b22802a8995950a5fdb848f0ea2966bccfa69315022b35273b2b3a *FIGURE_PLAN.md
+3d9f363b266708a5019305508c57f592ae2f3fcfd1d78580a562340418aacec4 *IDENTITY.md
+cfe65e7a6582c23c3f24dbd7ded5474fff1842e75211137088f96fa206ad50d4 *VIDEO_STORYBOARD.md
+3a59a4d658312d962d121cc33e50c1bc698c287868b1dc880556dc58e107bd73 *DATA_INVENTORY.md
+a328215512fbd5e9fe6d97d3afaca1e4c26212195f7d2712b96abed25bb46abe *RENDERING_ARCHITECTURE.md
+82f7e3813ce0424a1146a65c9453289b3b5b590f5be0ae9ea6d6f0a02cfab820 *scripts/contrast_check.py
+46792d4d594fd9e5fb6cf2874f96dfdc26804bda01b399dd6df2664436a80196 *scripts/fig_workflow.py
+c8358ea26c9f3538c4e5d333fbbf4c19fe9063a432d2a02fc45fe4ef88e6cb00 *scripts/figs.py
+2a14d0f14d66749a5eac7439ec89533a6d10c9ae65135d04f83900fed7f61452 *scripts/icons.py
+25ac87ebfaa640325d4b506b9e38a22e882a177dfe11031ef665d4ff65e4f28a *scripts/omai_data.py
+c37b2860bdff15cbafc74035f51979bdca2b3656f2fac6652c0470c1e6218043 *scripts/theme.py
+5b66650ccc3b00e39c5fe7f43abad53a079ff5cc71a0547d85b6d708fcdc2f75 *scripts/video_frames.py

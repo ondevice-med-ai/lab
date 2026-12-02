@@ -1,0 +1,301 @@
+{
+  "doc_id": "C010-L1",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"St. Aurelia General Hospital - Laboratory Medicine\",\n    \"collection_date\": \"2026-07-06\",\n    \"report_date\": \"2026-07-08\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"143\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"137- 147\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"2.9\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"3.5 - 5.0\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"87\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"96- 109\",\n      \"flag\": \"LL\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": \"30\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"25-33\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"29\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"4-17\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"5.7\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"3.0 - 7.7\",\n      \"flag\": null,\n      \"comment\": \"Fasting status not provided.\"\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea\",\n      \"value\": \"3.2\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"2.0 - 7.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"83\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"40-110\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": \"76\",\n      \"unit\": \"mL/min/1.73m2\",\n      \"reference_range\": \">60\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"2.36\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"2.25 - 2.65\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": \"1.18\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"0.80 - 1.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Protein, Total\",\n      \"value\": \"66\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"60 - 82\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Albumin\",\n      \"value\": \"47\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"35- 50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Globulin\",\n      \"value\": \"19\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"20-40\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Bilirubin, Total\",\n      \"value\": \"24\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"2-20\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Alkaline Phosphatase\",\n      \"value\": \"74\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"30-115\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"GGT\",\n      \"value\": \"17\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"A7T\",\n      \"value\": \"12\",\n      \"unit\": \"/n\",\n      \"reference_range\": \"0-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"AST\",\n      \"value\": \"5\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-41\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"LDH\",\n      \"value\": \"191\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"80 - 250\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"5.1\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 4.5\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"1.5\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 2.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"1.9\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"> 1.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"2.5\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 3.0\",\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\",\n    \"Critical values were communicated to the requesting clinician.\",\n    \"Non-fasting specimen; interpret with caution.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Creatinine\",\n      \"description\": \"Unit mismatch: Value 83 is printed as umol/L, but the reference range 40-110 corresponds to umol/L while the value 83 in mmol/L would be physiologically impossible (equivalent to 1492 mg/dL). The reference range 40-110 umol/L is consistent with the value 83 umol/L, but the unit label 'umol/L' is inconsistent with the magnitude if interpreted as mmol/L. However, checking the value 83 against the range 40-110 in umol/L is consistent. The inconsistency is likely the unit label 'umol/L' vs the value magnitude relative to typical mmol/L ranges, but strictly following rules: The value 83 umol/L is within 40-110. No contradiction here. Wait, re-evaluating: 83 umol/L is normal. 83 mmol/L is impossible. The text says '83 umol/L'. This is consistent. Let's look for other contradictions. A7T unit is '/n'. This is a typo for 'U/L' or similar, but is it a contradiction? The reference range is 0-45 (implied U/L). The value is 12. The unit '/n' does not fit the value 12 in a standard way, but is it a 'contradiction' per rules? 'a unit that does not fit the printed value and reference range'. '/n' is not a valid unit for 12 U/L. This is an inconsistency. Also, A7T is likely a typo for ALT. But the rule says 'unit that does not fit'. '/n' is clearly wrong. Another potential: Creatinine 83 umol/L. eGFR 76 mL/min/1.73m2. This is consistent. Anion Gap 29 (H) vs Na 143, K 2.9, Cl 87, HCO3 30. AG = Na - (Cl + HCO3) = 143 - (87 + 30) = 143 - 117 = 26. Printed AG is 29. 26 vs 29. This is a calculation inconsistency (off by 3). Also, Potassium 2.9 (L) is flagged Low, but reference is 3.5-5.0. 2.9 is indeed low. Chloride 87 (LL) is flagged Low Low, ref 96-109. 87 is low. Bilirubin 24 (H) ref 2-20. 24 > 20. Globulin 19 (L) ref 20-40. 19 < 20. All flags seem to match values. The main inconsistency is the Anion Gap calculation. Na(143) - Cl(87) - HCO3(30) = 26. Printed is 29. Difference of 3. Also A7T unit '/n' is nonsensical. Let's list the unit mismatch for A7T and the calculation error for Anion Gap.\"\n    }\n  ]\n}",
+  "output": {
+    "document": {
+      "lab_name": "St. Aurelia General Hospital - Laboratory Medicine",
+      "collection_date": "2026-07-06",
+      "report_date": "2026-07-08"
+    },
+    "results": [
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Sodium",
+        "value": "143",
+        "unit": "mmol/L",
+        "reference_range": "137- 147",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Potassium",
+        "value": "2.9",
+        "unit": "mmol/L",
+        "reference_range": "3.5 - 5.0",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Chloride",
+        "value": "87",
+        "unit": "mmol/L",
+        "reference_range": "96- 109",
+        "flag": "LL",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Bicarbonate",
+        "value": "30",
+        "unit": "mmol/L",
+        "reference_range": "25-33",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Anion Gap",
+        "value": "29",
+        "unit": "mmol/L",
+        "reference_range": "4-17",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Glucose",
+        "value": "5.7",
+        "unit": "mmol/L",
+        "reference_range": "3.0 - 7.7",
+        "flag": null,
+        "comment": "Fasting status not provided."
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Urea",
+        "value": "3.2",
+        "unit": "mmol/L",
+        "reference_range": "2.0 - 7.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Creatinine",
+        "value": "83",
+        "unit": "umol/L",
+        "reference_range": "40-110",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "eGFR",
+        "value": "76",
+        "unit": "mL/min/1.73m2",
+        "reference_range": ">60",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Calcium",
+        "value": "2.36",
+        "unit": "mmol/L",
+        "reference_range": "2.25 - 2.65",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Phosphate",
+        "value": "1.18",
+        "unit": "mmol/L",
+        "reference_range": "0.80 - 1.50",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Protein, Total",
+        "value": "66",
+        "unit": "g/L",
+        "reference_range": "60 - 82",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Albumin",
+        "value": "47",
+        "unit": "g/L",
+        "reference_range": "35- 50",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Globulin",
+        "value": "19",
+        "unit": "g/L",
+        "reference_range": "20-40",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Bilirubin, Total",
+        "value": "24",
+        "unit": "umol/L",
+        "reference_range": "2-20",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Alkaline Phosphatase",
+        "value": "74",
+        "unit": "U/L",
+        "reference_range": "30-115",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "GGT",
+        "value": "17",
+        "unit": "U/L",
+        "reference_range": "0-45",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "A7T",
+        "value": "12",
+        "unit": "/n",
+        "reference_range": "0-45",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "AST",
+        "value": "5",
+        "unit": "U/L",
+        "reference_range": "0-41",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "LDH",
+        "value": "191",
+        "unit": "U/L",
+        "reference_range": "80 - 250",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Cholesterol, Total",
+        "value": "5.1",
+        "unit": "mmol/L",
+        "reference_range": "< 4.5",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Triglycerides",
+        "value": "1.5",
+        "unit": "mmol/L",
+        "reference_range": "< 2.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "HDL Cholesterol",
+        "value": "1.9",
+        "unit": "mmol/L",
+        "reference_range": "> 1.5",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "LDL Cholesterol (calc)",
+        "value": "2.5",
+        "unit": "mmol/L",
+        "reference_range": "< 3.0",
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "eGFR calculated using the CKD-EPI 2021 creatinine equation.",
+      "LDL cholesterol calculated using the Friedewald equation.",
+      "Critical values were communicated to the requesting clinician.",
+      "Non-fasting specimen; interpret with caution."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "Creatinine",
+        "description": "Unit mismatch: Value 83 is printed as umol/L, but the reference range 40-110 corresponds to umol/L while the value 83 in mmol/L would be physiologically impossible (equivalent to 1492 mg/dL). The reference range 40-110 umol/L is consistent with the value 83 umol/L, but the unit label 'umol/L' is inconsistent with the magnitude if interpreted as mmol/L. However, checking the value 83 against the range 40-110 in umol/L is consistent. The inconsistency is likely the unit label 'umol/L' vs the value magnitude relative to typical mmol/L ranges, but strictly following rules: The value 83 umol/L is within 40-110. No contradiction here. Wait, re-evaluating: 83 umol/L is normal. 83 mmol/L is impossible. The text says '83 umol/L'. This is consistent. Let's look for other contradictions. A7T unit is '/n'. This is a typo for 'U/L' or similar, but is it a contradiction? The reference range is 0-45 (implied U/L). The value is 12. The unit '/n' does not fit the value 12 in a standard way, but is it a 'contradiction' per rules? 'a unit that does not fit the printed value and reference range'. '/n' is not a valid unit for 12 U/L. This is an inconsistency. Also, A7T is likely a typo for ALT. But the rule says 'unit that does not fit'. '/n' is clearly wrong. Another potential: Creatinine 83 umol/L. eGFR 76 mL/min/1.73m2. This is consistent. Anion Gap 29 (H) vs Na 143, K 2.9, Cl 87, HCO3 30. AG = Na - (Cl + HCO3) = 143 - (87 + 30) = 143 - 117 = 26. Printed AG is 29. 26 vs 29. This is a calculation inconsistency (off by 3). Also, Potassium 2.9 (L) is flagged Low, but reference is 3.5-5.0. 2.9 is indeed low. Chloride 87 (LL) is flagged Low Low, ref 96-109. 87 is low. Bilirubin 24 (H) ref 2-20. 24 > 20. Globulin 19 (L) ref 20-40. 19 < 20. All flags seem to match values. The main inconsistency is the Anion Gap calculation. Na(143) - Cl(87) - HCO3(30) = 26. Printed is 29. Difference of 3. Also A7T unit '/n' is nonsensical. Let's list the unit mismatch for A7T and the calculation error for Anion Gap."
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"St. Aurelia General Hospital - Laboratory Medicine\",\n    \"collection_date\": \"2026-07-06\",\n    \"report_date\": \"2026-07-08\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Sodium\",\n      \"value\": \"143\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"137- 147\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Potassium\",\n      \"value\": \"2.9\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"3.5 - 5.0\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Chloride\",\n      \"value\": \"87\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"96- 109\",\n      \"flag\": \"LL\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Bicarbonate\",\n      \"value\": \"30\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"25-33\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Anion Gap\",\n      \"value\": \"29\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"4-17\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"5.7\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"3.0 - 7.7\",\n      \"flag\": null,\n      \"comment\": \"Fasting status not provided.\"\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Urea\",\n      \"value\": \"3.2\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"2.0 - 7.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Creatinine\",\n      \"value\": \"83\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"40-110\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"eGFR\",\n      \"value\": \"76\",\n      \"unit\": \"mL/min/1.73m2\",\n      \"reference_range\": \">60\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Calcium\",\n      \"value\": \"2.36\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"2.25 - 2.65\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Chemistry Panel\",\n      \"analyte\": \"Phosphate\",\n      \"value\": \"1.18\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"0.80 - 1.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Protein, Total\",\n      \"value\": \"66\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"60 - 82\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Albumin\",\n      \"value\": \"47\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"35- 50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Globulin\",\n      \"value\": \"19\",\n      \"unit\": \"g/L\",\n      \"reference_range\": \"20-40\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Bilirubin, Total\",\n      \"value\": \"24\",\n      \"unit\": \"umol/L\",\n      \"reference_range\": \"2-20\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"Alkaline Phosphatase\",\n      \"value\": \"74\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"30-115\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"GGT\",\n      \"value\": \"17\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"A7T\",\n      \"value\": \"12\",\n      \"unit\": \"/n\",\n      \"reference_range\": \"0-45\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"AST\",\n      \"value\": \"5\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"0-41\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Liver Function\",\n      \"analyte\": \"LDH\",\n      \"value\": \"191\",\n      \"unit\": \"U/L\",\n      \"reference_range\": \"80 - 250\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"5.1\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 4.5\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"1.5\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 2.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"1.9\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"> 1.5\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"2.5\",\n      \"unit\": \"mmol/L\",\n      \"reference_range\": \"< 3.0\",\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\",\n    \"Critical values were communicated to the requesting clinician.\",\n    \"Non-fasting specimen; interpret with caution.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"Creatinine\",\n      \"description\": \"Unit mismatch: Value 83 is printed as umol/L, but the reference range 40-110 corresponds to umol/L while the value 83 in mmol/L would be physiologically impossible (equivalent to 1492 mg/dL). The reference range 40-110 umol/L is consistent with the value 83 umol/L, but the unit label 'umol/L' is inconsistent with the magnitude if interpreted as mmol/L. However, checking the value 83 against the range 40-110 in umol/L is consistent. The inconsistency is likely the unit label 'umol/L' vs the value magnitude relative to typical mmol/L ranges, but strictly following rules: The value 83 umol/L is within 40-110. No contradiction here. Wait, re-evaluating: 83 umol/L is normal. 83 mmol/L is impossible. The text says '83 umol/L'. This is consistent. Let's look for other contradictions. A7T unit is '/n'. This is a typo for 'U/L' or similar, but is it a contradiction? The reference range is 0-45 (implied U/L). The value is 12. The unit '/n' does not fit the value 12 in a standard way, but is it a 'contradiction' per rules? 'a unit that does not fit the printed value and reference range'. '/n' is not a valid unit for 12 U/L. This is an inconsistency. Also, A7T is likely a typo for ALT. But the rule says 'unit that does not fit'. '/n' is clearly wrong. Another potential: Creatinine 83 umol/L. eGFR 76 mL/min/1.73m2. This is consistent. Anion Gap 29 (H) vs Na 143, K 2.9, Cl 87, HCO3 30. AG = Na - (Cl + HCO3) = 143 - (87 + 30) = 143 - 117 = 26. Printed AG is 29. 26 vs 29. This is a calculation inconsistency (off by 3). Also, Potassium 2.9 (L) is flagged Low, but reference is 3.5-5.0. 2.9 is indeed low. Chloride 87 (LL) is flagged Low Low, ref 96-109. 87 is low. Bilirubin 24 (H) ref 2-20. 24 > 20. Globulin 19 (L) ref 20-40. 19 < 20. All flags seem to match values. The main inconsistency is the Anion Gap calculation. Na(143) - Cl(87) - HCO3(30) = 26. Printed is 29. Difference of 3. Also A7T unit '/n' is nonsensical. Let's list the unit mismatch for A7T and the calculation error for Anion Gap.\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "wall_s": 60.582955500001844,
+      "t0": 27620.2096211,
+      "t1": 27680.7925766,
+      "usage": {
+        "completion_tokens": 2638,
+        "prompt_tokens": 1302,
+        "total_tokens": 3940,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1302,
+        "prompt_ms": 638.155,
+        "prompt_per_token_ms": 0.4901344086021505,
+        "prompt_per_second": 2040.25667745297,
+        "predicted_n": 2638,
+        "predicted_ms": 59858.641,
+        "predicted_per_token_ms": 22.699522563519153,
+        "predicted_per_second": 44.05378999499838
+      },
+      "vram_peak_mib": 3537,
+      "rss_peak_bytes": 8337178624,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 1,
+  "timing": {
+    "preprocess_s": 3.987746499999048,
+    "inference_s": 60.58932730000015,
+    "end_to_end_s": 64.5770737999992,
+    "end_to_end_s_per_page": 64.5770737999992,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 64.5770737999992,
+  "ocr_artifact": {
+    "path": "ocr/C010-L1__scan.ocr.json",
+    "digest": "df00a1da4be9ad32d62d82035b35854fe6683b279b69a38d626a082962754c49",
+    "n_pages": 1,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/scan/C010-L1_p1.jpg": "332955ce331431aa9b0b0f88759427d70b796fbeb7711dc7949a34f9b81eece5"
+    },
+    "page_skew_deg": [
+      0.827
+    ]
+  },
+  "input_text_sha256": "378faa954eb07fe74c8a27bddc4b5369745a1bf4fa6a145da2ee1e19b906f340"
+}

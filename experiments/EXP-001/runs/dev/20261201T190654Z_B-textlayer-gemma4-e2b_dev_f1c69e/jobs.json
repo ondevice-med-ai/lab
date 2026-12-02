@@ -1,0 +1,21 @@
+{
+  "jobs": [
+    {
+      "doc_id": "C001-L4",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C003-L1",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C004-L3",
+      "rendition": "pdf"
+    },
+    {
+      "doc_id": "C006-L2",
+      "rendition": "pdf"
+    }
+  ],
+  "repeats": 3
+}

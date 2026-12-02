@@ -1,0 +1,279 @@
+{
+  "doc_id": "C010-L2",
+  "rendition": "scan",
+  "status": "ok",
+  "raw_output": "{\"document\":{\"lab_name\":null,\"collection_date\":null,\"report_date\":null},\"results\":[{\"panel\":\"Chemistry Panel\",\"analyte\":\"Sodium\",\"value\":\"143\",\"unit\":\"mmol/L\",\"reference_range\":\"(137-147)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Potassium\",\"value\":\"2.9\",\"unit\":\"mmol/L\",\"reference_range\":\"(3.5-5.0)\",\"flag\":\"Low\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Chloride\",\"value\":\"87\",\"unit\":\"mmol/L\",\"reference_range\":\"(96-109)\",\"flag\":\"Critical Low\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Bicarbonate\",\"value\":\"30\",\"unit\":\"mmol/L\",\"reference_range\":\"(25-33)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Anion Gap\",\"value\":\"29\",\"unit\":\"mmol/L\",\"reference_range\":\"(4-17)\",\"flag\":\"High\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Glucose\",\"value\":\"5.7\",\"unit\":\"mmol/L\",\"reference_range\":\"(3.0-7.7)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Urea\",\"value\":\"3.2\",\"unit\":\"mmol/L\",\"reference_range\":\"(2.0-7.0)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Creatinine\",\"value\":\"83\",\"unit\":\"μmol/L\",\"reference_range\":\"(40-110)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"eGFR\",\"value\":\"76\",\"unit\":\"mL/min/1.73m²\",\"reference_range\":\"(>60)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Calcium\",\"value\":\"2.36\",\"unit\":\"mmol/L\",\"reference_range\":\"(2.25-2.65)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Phosphate\",\"value\":\"1.18\",\"unit\":\"mmol/L\",\"reference_range\":\"(0.80-1.50)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Protein, Total\",\"value\":\"66\",\"unit\":\"g/L\",\"reference_range\":\"(60-82)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Albumin\",\"value\":\"47\",\"unit\":\"g/L\",\"reference_range\":\"(35-50)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Globulin\",\"value\":\"19\",\"unit\":\"g/L\",\"reference_range\":\"(20-40)\",\"flag\":\"Low\",\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Bilirubin, Total\",\"value\":\"24\",\"unit\":\"μmol/L\",\"reference_range\":\"(2-20)\",\"flag\":\"High\",\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Alkaline Phosphatase\",\"value\":\"74\",\"unit\":\"T/Ω\",\"reference_range\":\"(30-115)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"GGT\",\"value\":\"17\",\"unit\":\"T/Ω\",\"reference_range\":\"(0-45)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"ALT\",\"value\":\"12\",\"unit\":\"T/Ω\",\"reference_range\":\"(0-45)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"AST\",\"value\":\"5\",\"unit\":\"T/Ω\",\"reference_range\":\"(0-41)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"LDH\",\"value\":\"191\",\"unit\":\"T/Ω\",\"reference_range\":\"(80-250)\",\"flag\":null,\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"Cholesterol, Total\",\"value\":\"5.1\",\"unit\":\"mmol/L\",\"reference_range\":\"(<4.5)\",\"flag\":\"High\",\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"Triglycerides\",\"value\":\"1.5\",\"unit\":\"mmol/L\",\"reference_range\":\"(<2.0)\",\"flag\":null,\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"HDL Cholesterol\",\"value\":\"1.9\",\"unit\":\"mmol/L\",\"reference_range\":\"(>1.5)\",\"flag\":null,\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"LDL Cholesterol (calc)\",\"value\":\"2.5\",\"unit\":\"mmol/L\",\"reference_range\":\"(<3.0)\",\"flag\":null,\"comment\":null}],\"notes\":[\"Note: Fasting status not provided.\",\"Note: Non-fasting specimen; interpret with caution.\",\"Notes\",\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\"LDL cholesterol calculated using the Friedewald equation.\",\"Critical values were communicated to the requesting clinician.\"],\"inconsistencies\":[]}",
+  "output": {
+    "document": {
+      "lab_name": null,
+      "collection_date": null,
+      "report_date": null
+    },
+    "results": [
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Sodium",
+        "value": "143",
+        "unit": "mmol/L",
+        "reference_range": "(137-147)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Potassium",
+        "value": "2.9",
+        "unit": "mmol/L",
+        "reference_range": "(3.5-5.0)",
+        "flag": "Low",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Chloride",
+        "value": "87",
+        "unit": "mmol/L",
+        "reference_range": "(96-109)",
+        "flag": "Critical Low",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Bicarbonate",
+        "value": "30",
+        "unit": "mmol/L",
+        "reference_range": "(25-33)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Anion Gap",
+        "value": "29",
+        "unit": "mmol/L",
+        "reference_range": "(4-17)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Glucose",
+        "value": "5.7",
+        "unit": "mmol/L",
+        "reference_range": "(3.0-7.7)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Urea",
+        "value": "3.2",
+        "unit": "mmol/L",
+        "reference_range": "(2.0-7.0)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Creatinine",
+        "value": "83",
+        "unit": "μmol/L",
+        "reference_range": "(40-110)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "eGFR",
+        "value": "76",
+        "unit": "mL/min/1.73m²",
+        "reference_range": "(>60)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Calcium",
+        "value": "2.36",
+        "unit": "mmol/L",
+        "reference_range": "(2.25-2.65)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Chemistry Panel",
+        "analyte": "Phosphate",
+        "value": "1.18",
+        "unit": "mmol/L",
+        "reference_range": "(0.80-1.50)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Protein, Total",
+        "value": "66",
+        "unit": "g/L",
+        "reference_range": "(60-82)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Albumin",
+        "value": "47",
+        "unit": "g/L",
+        "reference_range": "(35-50)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Globulin",
+        "value": "19",
+        "unit": "g/L",
+        "reference_range": "(20-40)",
+        "flag": "Low",
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Bilirubin, Total",
+        "value": "24",
+        "unit": "μmol/L",
+        "reference_range": "(2-20)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "Alkaline Phosphatase",
+        "value": "74",
+        "unit": "T/Ω",
+        "reference_range": "(30-115)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "GGT",
+        "value": "17",
+        "unit": "T/Ω",
+        "reference_range": "(0-45)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "ALT",
+        "value": "12",
+        "unit": "T/Ω",
+        "reference_range": "(0-45)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "AST",
+        "value": "5",
+        "unit": "T/Ω",
+        "reference_range": "(0-41)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Liver Function",
+        "analyte": "LDH",
+        "value": "191",
+        "unit": "T/Ω",
+        "reference_range": "(80-250)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Cholesterol, Total",
+        "value": "5.1",
+        "unit": "mmol/L",
+        "reference_range": "(<4.5)",
+        "flag": "High",
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Triglycerides",
+        "value": "1.5",
+        "unit": "mmol/L",
+        "reference_range": "(<2.0)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "HDL Cholesterol",
+        "value": "1.9",
+        "unit": "mmol/L",
+        "reference_range": "(>1.5)",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "LDL Cholesterol (calc)",
+        "value": "2.5",
+        "unit": "mmol/L",
+        "reference_range": "(<3.0)",
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Note: Fasting status not provided.",
+      "Note: Non-fasting specimen; interpret with caution.",
+      "Notes",
+      "eGFR calculated using the CKD-EPI 2021 creatinine equation.",
+      "LDL cholesterol calculated using the Friedewald equation.",
+      "Critical values were communicated to the requesting clinician."
+    ],
+    "inconsistencies": []
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "raw_output": "{\"document\":{\"lab_name\":null,\"collection_date\":null,\"report_date\":null},\"results\":[{\"panel\":\"Chemistry Panel\",\"analyte\":\"Sodium\",\"value\":\"143\",\"unit\":\"mmol/L\",\"reference_range\":\"(137-147)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Potassium\",\"value\":\"2.9\",\"unit\":\"mmol/L\",\"reference_range\":\"(3.5-5.0)\",\"flag\":\"Low\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Chloride\",\"value\":\"87\",\"unit\":\"mmol/L\",\"reference_range\":\"(96-109)\",\"flag\":\"Critical Low\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Bicarbonate\",\"value\":\"30\",\"unit\":\"mmol/L\",\"reference_range\":\"(25-33)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Anion Gap\",\"value\":\"29\",\"unit\":\"mmol/L\",\"reference_range\":\"(4-17)\",\"flag\":\"High\",\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Glucose\",\"value\":\"5.7\",\"unit\":\"mmol/L\",\"reference_range\":\"(3.0-7.7)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Urea\",\"value\":\"3.2\",\"unit\":\"mmol/L\",\"reference_range\":\"(2.0-7.0)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Creatinine\",\"value\":\"83\",\"unit\":\"μmol/L\",\"reference_range\":\"(40-110)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"eGFR\",\"value\":\"76\",\"unit\":\"mL/min/1.73m²\",\"reference_range\":\"(>60)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Calcium\",\"value\":\"2.36\",\"unit\":\"mmol/L\",\"reference_range\":\"(2.25-2.65)\",\"flag\":null,\"comment\":null},{\"panel\":\"Chemistry Panel\",\"analyte\":\"Phosphate\",\"value\":\"1.18\",\"unit\":\"mmol/L\",\"reference_range\":\"(0.80-1.50)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Protein, Total\",\"value\":\"66\",\"unit\":\"g/L\",\"reference_range\":\"(60-82)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Albumin\",\"value\":\"47\",\"unit\":\"g/L\",\"reference_range\":\"(35-50)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Globulin\",\"value\":\"19\",\"unit\":\"g/L\",\"reference_range\":\"(20-40)\",\"flag\":\"Low\",\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Bilirubin, Total\",\"value\":\"24\",\"unit\":\"μmol/L\",\"reference_range\":\"(2-20)\",\"flag\":\"High\",\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"Alkaline Phosphatase\",\"value\":\"74\",\"unit\":\"T/Ω\",\"reference_range\":\"(30-115)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"GGT\",\"value\":\"17\",\"unit\":\"T/Ω\",\"reference_range\":\"(0-45)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"ALT\",\"value\":\"12\",\"unit\":\"T/Ω\",\"reference_range\":\"(0-45)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"AST\",\"value\":\"5\",\"unit\":\"T/Ω\",\"reference_range\":\"(0-41)\",\"flag\":null,\"comment\":null},{\"panel\":\"Liver Function\",\"analyte\":\"LDH\",\"value\":\"191\",\"unit\":\"T/Ω\",\"reference_range\":\"(80-250)\",\"flag\":null,\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"Cholesterol, Total\",\"value\":\"5.1\",\"unit\":\"mmol/L\",\"reference_range\":\"(<4.5)\",\"flag\":\"High\",\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"Triglycerides\",\"value\":\"1.5\",\"unit\":\"mmol/L\",\"reference_range\":\"(<2.0)\",\"flag\":null,\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"HDL Cholesterol\",\"value\":\"1.9\",\"unit\":\"mmol/L\",\"reference_range\":\"(>1.5)\",\"flag\":null,\"comment\":null},{\"panel\":\"Lipid Panel\",\"analyte\":\"LDL Cholesterol (calc)\",\"value\":\"2.5\",\"unit\":\"mmol/L\",\"reference_range\":\"(<3.0)\",\"flag\":null,\"comment\":null}],\"notes\":[\"Note: Fasting status not provided.\",\"Note: Non-fasting specimen; interpret with caution.\",\"Notes\",\"eGFR calculated using the CKD-EPI 2021 creatinine equation.\",\"LDL cholesterol calculated using the Friedewald equation.\",\"Critical values were communicated to the requesting clinician.\"],\"inconsistencies\":[]}",
+      "wall_s": 0.005585599999903934,
+      "phase": "subsequent",
+      "t0": 29980.4742886,
+      "t1": 29980.4799423,
+      "vram_peak_mib": null,
+      "rss_peak_bytes": null,
+      "usage": null
+    }
+  ],
+  "n_pages": 1,
+  "ocr_artifact": {
+    "path": "ocr/C010-L2__scan.ocr.json",
+    "digest": "d203700e0a3a2d65fc3da3c4e15f8ebcc2eb301afd48bb8738e01bed48fe410d",
+    "n_pages": 1,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/scan/C010-L2_p1.jpg": "616ee1a4828f5f8b75ef72f6aedc8c96d4b38df477401e80e5d1baac3ba78f71"
+    },
+    "page_skew_deg": [
+      0.0
+    ]
+  },
+  "timing": {
+    "preprocess_s": 3.364732999998523,
+    "artifact_reuse_s": 0.039731500000925735,
+    "inference_s": 0.005585599999903934,
+    "structure_s": 0.005585599999903934,
+    "end_to_end_s": 3.370318599998427,
+    "end_to_end_s_per_page": 3.370318599998427,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 3.370318599998427
+}

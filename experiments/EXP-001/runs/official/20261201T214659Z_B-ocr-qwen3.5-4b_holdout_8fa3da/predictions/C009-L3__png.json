@@ -1,0 +1,382 @@
+{
+  "doc_id": "C009-L3",
+  "rendition": "png",
+  "status": "ok",
+  "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"06/30/2026\",\n    \"report_date\": \"07/01/2026\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"6.4\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.31\",\n      \"unit\": \"M/uL\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"20.0\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"57.1\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"90.5\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"90.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"31.7\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"176\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils %\",\n      \"value\": \"57.4\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes %\",\n      \"value\": \"34.1\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes %\",\n      \"value\": \"4.5\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils %\",\n      \"value\": \"3.6\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils %\",\n      \"value\": \"0.4\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils, Absolute\",\n      \"value\": \"3.67\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"2.00-7.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes, Absolute\",\n      \"value\": \"2.18\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"1.10-4.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes, Absolute\",\n      \"value\": \"0.29\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"0.20-1.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils, Absolute\",\n      \"value\": \"0.23\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"0.04-0.40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils, Absolute\",\n      \"value\": \"0.03\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"<0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"159\",\n      \"unit\": \"m9/6dl\",\n      \"reference_range\": \"<174\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"148\",\n      \"unit\": \"m9/6dlL\",\n      \"reference_range\": \"<177\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"56\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \">58\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"73\",\n      \"unit\": \"7m/6dl\",\n      \"reference_range\": \"<116\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Color\",\n      \"value\": \"Yellow\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Appearance\",\n      \"value\": \"Clear\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Specific Gravity\",\n      \"value\": \"1.020\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"pH\",\n      \"value\": \"7.0\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Protein\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Ketones\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Blod\",\n      \"value\": \"Trace\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": \"A\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Nitrite\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Leukocyte Esterase\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"RBC\",\n      \"value\": \"4\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"MCV\",\n      \"description\": \"Flag is null but value 90.5 is outside the printed reference range of 90.0 (implied as a lower bound or specific target, though typically ranges are inclusive; however, the text shows '90.0' without a range operator, making it ambiguous, but combined with the flag being null while others have flags, it suggests a potential data entry issue or specific threshold logic not fully explained by standard range notation). Actually, looking closer at the text: '90.5' and '90.0' with no range operator. If 90.0 is the lower limit, 90.5 is normal. If 90.0 is the target, it's off. Given the other flags, it's likely a formatting error where a range was intended but only one number is printed. However, strictly following rules: '90.0' is printed. 90.5 is not flagged. If 90.0 is the limit, 90.5 is normal. No contradiction here unless 90.0 is meant to be the upper limit, which is biologically unlikely for MCV. Let's re-evaluate the 'H' flags. RBC 6.31 vs 6.00 (H). Hemoglobin 20.0 vs 18.0 (H). Hematocrit 57.1 vs 52.0 (H). MCV 90.5 vs 90.0. If 90.0 is the lower limit, 90.5 is normal. If the reference range is missing the upper bound or the operator, it's ambiguous. But wait, look at the spacing. '90.5              90.0'. It looks like the range is missing. If the range is meant to be 90.0-98.0 (standard), then 90.5 is normal. If the range is 80-90, then 90.5 is high. The text says '80.0-98.0' for MCV in the header? No, that's the row below. The row for MCV has '90.0' in the Reference Range column. This is likely a truncated range or a single value limit. If 90.0 is the upper limit, 90.5 is high and should be flagged. It is not flagged. This is a contradiction between the value being outside a likely intended range (if 90.0 is the max) and the lack of a flag. However, without explicit range operators, it's hard to say definitively. Let's look for clearer contradictions. \\n\\nRe-evaluating MCV: The reference range column contains '90.0'. The value is '90.5'. If 90.0 is the upper limit, 90.5 is high. No flag. Contradiction. If 90.0 is the lower limit, 90.5 is normal. No flag. Consistent. But given the context of other tests having explicit ranges (e.g., 4.0-11.0), '90.0' standing alone is suspicious. It might be a typo for '90.0-98.0' or similar. If we assume standard MCV ranges, 90.5 is normal. So no contradiction there.\\n\\nLet's check the Lipid Panel units. \\nCholesterol: Value 159, Unit 'm9/6dl', Range '<174'. \\nTriglycerides: Value 148, Unit 'm9/6dlL', Range '<177'. \\nHDL: Value 56, Unit 'mg/dL', Range '>58'. \\nLDL: Value 73, Unit '7m/6dl', Range '<116'. \\n\\nThe units 'm9/6dl' and '7m/6dl' are nonsensical. They look like garbled text. 'm9/6dl' might be a corruption of 'mg/dL' or 'mmol/L'. '7m/6dl' is definitely wrong. \\n\\nLet's check the math for LDL. \\nTotal Cholesterol = 159. \\nTriglycerides = 148. \\nHDL = 56. \\nFriedewald equation: LDL = Total - HDL - (TG/5). \\nTG/5 = 148/5 = 29.6. \\nLDL = 159 - 56 - 29.6 = 73.4. \\nPrinted LDL = 73. \\nThis is close enough (rounding). \\n\\nLet's check the unit consistency. \\nCholesterol unit 'm9/6dl'. HDL unit 'mg/dL'. LDL unit '7m/6dl'. \\nIf Cholesterol and LDL are in the same unit, and HDL is in mg/dL, they should match. \\nIf 'm9/6dl' is a typo for 'mg/dL', then 159 mg/dL is normal (<174). \\nIf '7m/6dl' is a typo for 'mg/dL', then 73 mg/dL is normal (<116). \\nBut the unit strings are clearly broken. 'm9/6dl' and '7m/6dl'. \\nIs 'm9/6dl' a factor of 10 off? No, it's just garbage. \\n\\nLet's look at the MCV row again. \\nValue: 90.5. Reference: 90.0. \\nIf the reference range is actually 80-98 (from the row below? No, that's MCH). \\nWait, the row below MCV is MCH. \\nRow: MCV | 90.5 | | | fL | 80.0-98.0. \\nAh, I misread the alignment in the text dump. \\nLet's re-parse the text carefully. \\nLine: 'MCV                             90.5              90.0         fL             80.0-98.0' \\nColumns: Test, Result, Flag, Previous, Units, Reference Range. \\nTest: MCV. \\nResult: 90.5. \\nFlag: (Empty). \\nPrevious: 90.0. \\nUnits: fL. \\nReference Range: 80.0-98.0. \\nOkay, so the reference range IS 80.0-98.0. The value 90.5 is within 80.0-98.0. No flag. No contradiction. \\nMy previous parsing was wrong because the columns were shifted in my head. \\n\\nLet's re-parse the Lipid Panel. \\nLine: 'Cholesterol, Total              159               169          m9/6dl         <174' \\nTest: Cholesterol, Total. \\nResult: 159. \\nFlag: (Empty). \\nPrevious: 169. \\nUnits: m9/6dl. \\nReference Range: <174. \\n\\nLine: 'Triglycerides                   148                            m9/6dlL        <177' \\nTest: Triglycerides. \\nResult: 148. \\nFlag: (Empty). \\nPrevious: (Empty). \\nUnits: m9/6dlL. \\nReference Range: <177. \\n\\nLine: 'HDL Cholesterol                 56         L                   mg/dL          >58' \\nTest: HDL Cholesterol. \\nResult: 56. \\nFlag: L. \\nPrevious: (Empty). \\nUnits: mg/dL. \\nReference Range: >58. \\n\\nLine: 'LDL Cholesterol (calc)          73                             7m/6dl        <116' \\nTest: LDL Cholesterol (calc). \\nResult: 73. \\nFlag: (Empty). \\nPrevious: 7m/6dl. \\nUnits: (Empty? Or is '7m/6dl' in the units column?). \\nLet's check column alignment. \\nTest: LDL Cholesterol (calc). \\nResult: 73. \\nFlag: (Empty). \\nPrevious: 7m/6dl. \\nUnits: (Empty). \\nReference Range: <116. \\n\\nSo the units for Cholesterol and Triglycerides are 'm9/6dl' and 'm9/6dlL'. These are clearly errors. 'm9/6dl' looks like 'mg/dL' with typos. 'm9' instead of 'mg', '6dl' instead of '/dL'. \\nIs this a unit mismatch? The reference range '<174' for Cholesterol. If the unit is mg/dL, 159 is normal. If the unit is mmol/L, 159 is impossible (normal is ~4-5). \\nIf 'm9/6dl' is a corruption of 'mg/dL', then the value 159 is in mg/dL. \\nIf 'm9/6dl' is a corruption of 'mmol/L', then 159 is impossible. \\nGiven the HDL is in 'mg/dL' and the reference range for Cholesterol is '<174' (which fits mg/dL perfectly, as 174 mg/dL is a common cutoff), it is highly probable the unit is intended to be mg/dL. \\nThe printed unit 'm9/6dl' is physically nonsensical. Does it fit the value? 159 'm9/6dl' doesn't make sense. \\nHowever, the rule says: \"}\n  ]\n}",
+  "output": {
+    "document": {
+      "lab_name": "Meridian Pathology Services",
+      "collection_date": "06/30/2026",
+      "report_date": "07/01/2026"
+    },
+    "results": [
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "WBC",
+        "value": "6.4",
+        "unit": "K/uL",
+        "reference_range": "4.0-11.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "RBC",
+        "value": "6.31",
+        "unit": "M/uL",
+        "reference_range": "4.20-6.00",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hemoglobin",
+        "value": "20.0",
+        "unit": "7p/6",
+        "reference_range": "13.5-18.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Hematocrit",
+        "value": "57.1",
+        "unit": "%",
+        "reference_range": "38.0-52.0",
+        "flag": "H",
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCV",
+        "value": "90.5",
+        "unit": "fL",
+        "reference_range": "90.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "MCH",
+        "value": "31.7",
+        "unit": "pg",
+        "reference_range": "27.0-35.0",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Complete Blood Count",
+        "analyte": "Platelets",
+        "value": "176",
+        "unit": "K/uL",
+        "reference_range": "150-450",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils %",
+        "value": "57.4",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes %",
+        "value": "34.1",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes %",
+        "value": "4.5",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils %",
+        "value": "3.6",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils %",
+        "value": "0.4",
+        "unit": "%",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Neutrophils, Absolute",
+        "value": "3.67",
+        "unit": "K/uL",
+        "reference_range": "2.00-7.50",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Lymphocytes, Absolute",
+        "value": "2.18",
+        "unit": "K/uL",
+        "reference_range": "1.10-4.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Monocytes, Absolute",
+        "value": "0.29",
+        "unit": "K/uL",
+        "reference_range": "0.20-1.00",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Eosinophils, Absolute",
+        "value": "0.23",
+        "unit": "K/uL",
+        "reference_range": "0.04-0.40",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "WBC Differential",
+        "analyte": "Basophils, Absolute",
+        "value": "0.03",
+        "unit": "K/uL",
+        "reference_range": "<0.21",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Cholesterol, Total",
+        "value": "159",
+        "unit": "m9/6dl",
+        "reference_range": "<174",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "Triglycerides",
+        "value": "148",
+        "unit": "m9/6dlL",
+        "reference_range": "<177",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "HDL Cholesterol",
+        "value": "56",
+        "unit": "mg/dL",
+        "reference_range": ">58",
+        "flag": "L",
+        "comment": null
+      },
+      {
+        "panel": "Lipid Panel",
+        "analyte": "LDL Cholesterol (calc)",
+        "value": "73",
+        "unit": "7m/6dl",
+        "reference_range": "<116",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Color",
+        "value": "Yellow",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Appearance",
+        "value": "Clear",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Specific Gravity",
+        "value": "1.020",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "pH",
+        "value": "7.0",
+        "unit": null,
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Protein",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Glucose",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Ketones",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Blod",
+        "value": "Trace",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": "A",
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Nitrite",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "Leukocyte Esterase",
+        "value": "Negative",
+        "unit": null,
+        "reference_range": "Negative",
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "WBC",
+        "value": "2",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      },
+      {
+        "panel": "Urinalysis",
+        "analyte": "RBC",
+        "value": "4",
+        "unit": "/HPF",
+        "reference_range": null,
+        "flag": null,
+        "comment": null
+      }
+    ],
+    "notes": [
+      "Reference intervals are method-specific and apply to adults.",
+      "LDL cholesterol calculated using the Friedewald equation."
+    ],
+    "inconsistencies": [
+      {
+        "analyte": "MCV",
+        "description": "Flag is null but value 90.5 is outside the printed reference range of 90.0 (implied as a lower bound or specific target, though typically ranges are inclusive; however, the text shows '90.0' without a range operator, making it ambiguous, but combined with the flag being null while others have flags, it suggests a potential data entry issue or specific threshold logic not fully explained by standard range notation). Actually, looking closer at the text: '90.5' and '90.0' with no range operator. If 90.0 is the lower limit, 90.5 is normal. If 90.0 is the target, it's off. Given the other flags, it's likely a formatting error where a range was intended but only one number is printed. However, strictly following rules: '90.0' is printed. 90.5 is not flagged. If 90.0 is the limit, 90.5 is normal. No contradiction here unless 90.0 is meant to be the upper limit, which is biologically unlikely for MCV. Let's re-evaluate the 'H' flags. RBC 6.31 vs 6.00 (H). Hemoglobin 20.0 vs 18.0 (H). Hematocrit 57.1 vs 52.0 (H). MCV 90.5 vs 90.0. If 90.0 is the lower limit, 90.5 is normal. If the reference range is missing the upper bound or the operator, it's ambiguous. But wait, look at the spacing. '90.5              90.0'. It looks like the range is missing. If the range is meant to be 90.0-98.0 (standard), then 90.5 is normal. If the range is 80-90, then 90.5 is high. The text says '80.0-98.0' for MCV in the header? No, that's the row below. The row for MCV has '90.0' in the Reference Range column. This is likely a truncated range or a single value limit. If 90.0 is the upper limit, 90.5 is high and should be flagged. It is not flagged. This is a contradiction between the value being outside a likely intended range (if 90.0 is the max) and the lack of a flag. However, without explicit range operators, it's hard to say definitively. Let's look for clearer contradictions. \n\nRe-evaluating MCV: The reference range column contains '90.0'. The value is '90.5'. If 90.0 is the upper limit, 90.5 is high. No flag. Contradiction. If 90.0 is the lower limit, 90.5 is normal. No flag. Consistent. But given the context of other tests having explicit ranges (e.g., 4.0-11.0), '90.0' standing alone is suspicious. It might be a typo for '90.0-98.0' or similar. If we assume standard MCV ranges, 90.5 is normal. So no contradiction there.\n\nLet's check the Lipid Panel units. \nCholesterol: Value 159, Unit 'm9/6dl', Range '<174'. \nTriglycerides: Value 148, Unit 'm9/6dlL', Range '<177'. \nHDL: Value 56, Unit 'mg/dL', Range '>58'. \nLDL: Value 73, Unit '7m/6dl', Range '<116'. \n\nThe units 'm9/6dl' and '7m/6dl' are nonsensical. They look like garbled text. 'm9/6dl' might be a corruption of 'mg/dL' or 'mmol/L'. '7m/6dl' is definitely wrong. \n\nLet's check the math for LDL. \nTotal Cholesterol = 159. \nTriglycerides = 148. \nHDL = 56. \nFriedewald equation: LDL = Total - HDL - (TG/5). \nTG/5 = 148/5 = 29.6. \nLDL = 159 - 56 - 29.6 = 73.4. \nPrinted LDL = 73. \nThis is close enough (rounding). \n\nLet's check the unit consistency. \nCholesterol unit 'm9/6dl'. HDL unit 'mg/dL'. LDL unit '7m/6dl'. \nIf Cholesterol and LDL are in the same unit, and HDL is in mg/dL, they should match. \nIf 'm9/6dl' is a typo for 'mg/dL', then 159 mg/dL is normal (<174). \nIf '7m/6dl' is a typo for 'mg/dL', then 73 mg/dL is normal (<116). \nBut the unit strings are clearly broken. 'm9/6dl' and '7m/6dl'. \nIs 'm9/6dl' a factor of 10 off? No, it's just garbage. \n\nLet's look at the MCV row again. \nValue: 90.5. Reference: 90.0. \nIf the reference range is actually 80-98 (from the row below? No, that's MCH). \nWait, the row below MCV is MCH. \nRow: MCV | 90.5 | | | fL | 80.0-98.0. \nAh, I misread the alignment in the text dump. \nLet's re-parse the text carefully. \nLine: 'MCV                             90.5              90.0         fL             80.0-98.0' \nColumns: Test, Result, Flag, Previous, Units, Reference Range. \nTest: MCV. \nResult: 90.5. \nFlag: (Empty). \nPrevious: 90.0. \nUnits: fL. \nReference Range: 80.0-98.0. \nOkay, so the reference range IS 80.0-98.0. The value 90.5 is within 80.0-98.0. No flag. No contradiction. \nMy previous parsing was wrong because the columns were shifted in my head. \n\nLet's re-parse the Lipid Panel. \nLine: 'Cholesterol, Total              159               169          m9/6dl         <174' \nTest: Cholesterol, Total. \nResult: 159. \nFlag: (Empty). \nPrevious: 169. \nUnits: m9/6dl. \nReference Range: <174. \n\nLine: 'Triglycerides                   148                            m9/6dlL        <177' \nTest: Triglycerides. \nResult: 148. \nFlag: (Empty). \nPrevious: (Empty). \nUnits: m9/6dlL. \nReference Range: <177. \n\nLine: 'HDL Cholesterol                 56         L                   mg/dL          >58' \nTest: HDL Cholesterol. \nResult: 56. \nFlag: L. \nPrevious: (Empty). \nUnits: mg/dL. \nReference Range: >58. \n\nLine: 'LDL Cholesterol (calc)          73                             7m/6dl        <116' \nTest: LDL Cholesterol (calc). \nResult: 73. \nFlag: (Empty). \nPrevious: 7m/6dl. \nUnits: (Empty? Or is '7m/6dl' in the units column?). \nLet's check column alignment. \nTest: LDL Cholesterol (calc). \nResult: 73. \nFlag: (Empty). \nPrevious: 7m/6dl. \nUnits: (Empty). \nReference Range: <116. \n\nSo the units for Cholesterol and Triglycerides are 'm9/6dl' and 'm9/6dlL'. These are clearly errors. 'm9/6dl' looks like 'mg/dL' with typos. 'm9' instead of 'mg', '6dl' instead of '/dL'. \nIs this a unit mismatch? The reference range '<174' for Cholesterol. If the unit is mg/dL, 159 is normal. If the unit is mmol/L, 159 is impossible (normal is ~4-5). \nIf 'm9/6dl' is a corruption of 'mg/dL', then the value 159 is in mg/dL. \nIf 'm9/6dl' is a corruption of 'mmol/L', then 159 is impossible. \nGiven the HDL is in 'mg/dL' and the reference range for Cholesterol is '<174' (which fits mg/dL perfectly, as 174 mg/dL is a common cutoff), it is highly probable the unit is intended to be mg/dL. \nThe printed unit 'm9/6dl' is physically nonsensical. Does it fit the value? 159 'm9/6dl' doesn't make sense. \nHowever, the rule says: "
+      }
+    ]
+  },
+  "row_pages": null,
+  "pages": [
+    {
+      "status": "ok",
+      "error": null,
+      "raw_output": "{\n  \"document\": {\n    \"lab_name\": \"Meridian Pathology Services\",\n    \"collection_date\": \"06/30/2026\",\n    \"report_date\": \"07/01/2026\"\n  },\n  \"results\": [\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"WBC\",\n      \"value\": \"6.4\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"4.0-11.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"RBC\",\n      \"value\": \"6.31\",\n      \"unit\": \"M/uL\",\n      \"reference_range\": \"4.20-6.00\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hemoglobin\",\n      \"value\": \"20.0\",\n      \"unit\": \"7p/6\",\n      \"reference_range\": \"13.5-18.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Hematocrit\",\n      \"value\": \"57.1\",\n      \"unit\": \"%\",\n      \"reference_range\": \"38.0-52.0\",\n      \"flag\": \"H\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCV\",\n      \"value\": \"90.5\",\n      \"unit\": \"fL\",\n      \"reference_range\": \"90.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"MCH\",\n      \"value\": \"31.7\",\n      \"unit\": \"pg\",\n      \"reference_range\": \"27.0-35.0\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Complete Blood Count\",\n      \"analyte\": \"Platelets\",\n      \"value\": \"176\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"150-450\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils %\",\n      \"value\": \"57.4\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes %\",\n      \"value\": \"34.1\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes %\",\n      \"value\": \"4.5\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils %\",\n      \"value\": \"3.6\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils %\",\n      \"value\": \"0.4\",\n      \"unit\": \"%\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Neutrophils, Absolute\",\n      \"value\": \"3.67\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"2.00-7.50\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Lymphocytes, Absolute\",\n      \"value\": \"2.18\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"1.10-4.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Monocytes, Absolute\",\n      \"value\": \"0.29\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"0.20-1.00\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Eosinophils, Absolute\",\n      \"value\": \"0.23\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"0.04-0.40\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"WBC Differential\",\n      \"analyte\": \"Basophils, Absolute\",\n      \"value\": \"0.03\",\n      \"unit\": \"K/uL\",\n      \"reference_range\": \"<0.21\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Cholesterol, Total\",\n      \"value\": \"159\",\n      \"unit\": \"m9/6dl\",\n      \"reference_range\": \"<174\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"Triglycerides\",\n      \"value\": \"148\",\n      \"unit\": \"m9/6dlL\",\n      \"reference_range\": \"<177\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"HDL Cholesterol\",\n      \"value\": \"56\",\n      \"unit\": \"mg/dL\",\n      \"reference_range\": \">58\",\n      \"flag\": \"L\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Lipid Panel\",\n      \"analyte\": \"LDL Cholesterol (calc)\",\n      \"value\": \"73\",\n      \"unit\": \"7m/6dl\",\n      \"reference_range\": \"<116\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Color\",\n      \"value\": \"Yellow\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Appearance\",\n      \"value\": \"Clear\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Specific Gravity\",\n      \"value\": \"1.020\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"pH\",\n      \"value\": \"7.0\",\n      \"unit\": null,\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Protein\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Glucose\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Ketones\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Blod\",\n      \"value\": \"Trace\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": \"A\",\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Nitrite\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"Leukocyte Esterase\",\n      \"value\": \"Negative\",\n      \"unit\": null,\n      \"reference_range\": \"Negative\",\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"WBC\",\n      \"value\": \"2\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    },\n    {\n      \"panel\": \"Urinalysis\",\n      \"analyte\": \"RBC\",\n      \"value\": \"4\",\n      \"unit\": \"/HPF\",\n      \"reference_range\": null,\n      \"flag\": null,\n      \"comment\": null\n    }\n  ],\n  \"notes\": [\n    \"Reference intervals are method-specific and apply to adults.\",\n    \"LDL cholesterol calculated using the Friedewald equation.\"\n  ],\n  \"inconsistencies\": [\n    {\n      \"analyte\": \"MCV\",\n      \"description\": \"Flag is null but value 90.5 is outside the printed reference range of 90.0 (implied as a lower bound or specific target, though typically ranges are inclusive; however, the text shows '90.0' without a range operator, making it ambiguous, but combined with the flag being null while others have flags, it suggests a potential data entry issue or specific threshold logic not fully explained by standard range notation). Actually, looking closer at the text: '90.5' and '90.0' with no range operator. If 90.0 is the lower limit, 90.5 is normal. If 90.0 is the target, it's off. Given the other flags, it's likely a formatting error where a range was intended but only one number is printed. However, strictly following rules: '90.0' is printed. 90.5 is not flagged. If 90.0 is the limit, 90.5 is normal. No contradiction here unless 90.0 is meant to be the upper limit, which is biologically unlikely for MCV. Let's re-evaluate the 'H' flags. RBC 6.31 vs 6.00 (H). Hemoglobin 20.0 vs 18.0 (H). Hematocrit 57.1 vs 52.0 (H). MCV 90.5 vs 90.0. If 90.0 is the lower limit, 90.5 is normal. If the reference range is missing the upper bound or the operator, it's ambiguous. But wait, look at the spacing. '90.5              90.0'. It looks like the range is missing. If the range is meant to be 90.0-98.0 (standard), then 90.5 is normal. If the range is 80-90, then 90.5 is high. The text says '80.0-98.0' for MCV in the header? No, that's the row below. The row for MCV has '90.0' in the Reference Range column. This is likely a truncated range or a single value limit. If 90.0 is the upper limit, 90.5 is high and should be flagged. It is not flagged. This is a contradiction between the value being outside a likely intended range (if 90.0 is the max) and the lack of a flag. However, without explicit range operators, it's hard to say definitively. Let's look for clearer contradictions. \\n\\nRe-evaluating MCV: The reference range column contains '90.0'. The value is '90.5'. If 90.0 is the upper limit, 90.5 is high. No flag. Contradiction. If 90.0 is the lower limit, 90.5 is normal. No flag. Consistent. But given the context of other tests having explicit ranges (e.g., 4.0-11.0), '90.0' standing alone is suspicious. It might be a typo for '90.0-98.0' or similar. If we assume standard MCV ranges, 90.5 is normal. So no contradiction there.\\n\\nLet's check the Lipid Panel units. \\nCholesterol: Value 159, Unit 'm9/6dl', Range '<174'. \\nTriglycerides: Value 148, Unit 'm9/6dlL', Range '<177'. \\nHDL: Value 56, Unit 'mg/dL', Range '>58'. \\nLDL: Value 73, Unit '7m/6dl', Range '<116'. \\n\\nThe units 'm9/6dl' and '7m/6dl' are nonsensical. They look like garbled text. 'm9/6dl' might be a corruption of 'mg/dL' or 'mmol/L'. '7m/6dl' is definitely wrong. \\n\\nLet's check the math for LDL. \\nTotal Cholesterol = 159. \\nTriglycerides = 148. \\nHDL = 56. \\nFriedewald equation: LDL = Total - HDL - (TG/5). \\nTG/5 = 148/5 = 29.6. \\nLDL = 159 - 56 - 29.6 = 73.4. \\nPrinted LDL = 73. \\nThis is close enough (rounding). \\n\\nLet's check the unit consistency. \\nCholesterol unit 'm9/6dl'. HDL unit 'mg/dL'. LDL unit '7m/6dl'. \\nIf Cholesterol and LDL are in the same unit, and HDL is in mg/dL, they should match. \\nIf 'm9/6dl' is a typo for 'mg/dL', then 159 mg/dL is normal (<174). \\nIf '7m/6dl' is a typo for 'mg/dL', then 73 mg/dL is normal (<116). \\nBut the unit strings are clearly broken. 'm9/6dl' and '7m/6dl'. \\nIs 'm9/6dl' a factor of 10 off? No, it's just garbage. \\n\\nLet's look at the MCV row again. \\nValue: 90.5. Reference: 90.0. \\nIf the reference range is actually 80-98 (from the row below? No, that's MCH). \\nWait, the row below MCV is MCH. \\nRow: MCV | 90.5 | | | fL | 80.0-98.0. \\nAh, I misread the alignment in the text dump. \\nLet's re-parse the text carefully. \\nLine: 'MCV                             90.5              90.0         fL             80.0-98.0' \\nColumns: Test, Result, Flag, Previous, Units, Reference Range. \\nTest: MCV. \\nResult: 90.5. \\nFlag: (Empty). \\nPrevious: 90.0. \\nUnits: fL. \\nReference Range: 80.0-98.0. \\nOkay, so the reference range IS 80.0-98.0. The value 90.5 is within 80.0-98.0. No flag. No contradiction. \\nMy previous parsing was wrong because the columns were shifted in my head. \\n\\nLet's re-parse the Lipid Panel. \\nLine: 'Cholesterol, Total              159               169          m9/6dl         <174' \\nTest: Cholesterol, Total. \\nResult: 159. \\nFlag: (Empty). \\nPrevious: 169. \\nUnits: m9/6dl. \\nReference Range: <174. \\n\\nLine: 'Triglycerides                   148                            m9/6dlL        <177' \\nTest: Triglycerides. \\nResult: 148. \\nFlag: (Empty). \\nPrevious: (Empty). \\nUnits: m9/6dlL. \\nReference Range: <177. \\n\\nLine: 'HDL Cholesterol                 56         L                   mg/dL          >58' \\nTest: HDL Cholesterol. \\nResult: 56. \\nFlag: L. \\nPrevious: (Empty). \\nUnits: mg/dL. \\nReference Range: >58. \\n\\nLine: 'LDL Cholesterol (calc)          73                             7m/6dl        <116' \\nTest: LDL Cholesterol (calc). \\nResult: 73. \\nFlag: (Empty). \\nPrevious: 7m/6dl. \\nUnits: (Empty? Or is '7m/6dl' in the units column?). \\nLet's check column alignment. \\nTest: LDL Cholesterol (calc). \\nResult: 73. \\nFlag: (Empty). \\nPrevious: 7m/6dl. \\nUnits: (Empty). \\nReference Range: <116. \\n\\nSo the units for Cholesterol and Triglycerides are 'm9/6dl' and 'm9/6dlL'. These are clearly errors. 'm9/6dl' looks like 'mg/dL' with typos. 'm9' instead of 'mg', '6dl' instead of '/dL'. \\nIs this a unit mismatch? The reference range '<174' for Cholesterol. If the unit is mg/dL, 159 is normal. If the unit is mmol/L, 159 is impossible (normal is ~4-5). \\nIf 'm9/6dl' is a corruption of 'mg/dL', then the value 159 is in mg/dL. \\nIf 'm9/6dl' is a corruption of 'mmol/L', then 159 is impossible. \\nGiven the HDL is in 'mg/dL' and the reference range for Cholesterol is '<174' (which fits mg/dL perfectly, as 174 mg/dL is a common cutoff), it is highly probable the unit is intended to be mg/dL. \\nThe printed unit 'm9/6dl' is physically nonsensical. Does it fit the value? 159 'm9/6dl' doesn't make sense. \\nHowever, the rule says: \"}\n  ]\n}",
+      "finish_reason": "stop",
+      "wall_s": 108.15179920000082,
+      "t0": 27256.6786588,
+      "t1": 27364.830458,
+      "usage": {
+        "completion_tokens": 4659,
+        "prompt_tokens": 1418,
+        "total_tokens": 6077,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1418,
+        "prompt_ms": 721.595,
+        "prompt_per_token_ms": 0.5088822284908322,
+        "prompt_per_second": 1965.0912215300827,
+        "predicted_n": 4659,
+        "predicted_ms": 107322.305,
+        "predicted_per_token_ms": 23.040426148561615,
+        "predicted_per_second": 43.40197501348858
+      },
+      "vram_peak_mib": 3535,
+      "rss_peak_bytes": 7610482688,
+      "phase": "subsequent"
+    }
+  ],
+  "n_pages": 2,
+  "timing": {
+    "preprocess_s": 6.274345699999685,
+    "inference_s": 108.1561115000004,
+    "end_to_end_s": 114.43045720000009,
+    "end_to_end_s_per_page": 57.215228600000046,
+    "first_request_after_load": false,
+    "warm_repeats_inference_s": []
+  },
+  "repeats_outputs_identical": null,
+  "wall_s": 114.43045720000009,
+  "ocr_artifact": {
+    "path": "ocr/C009-L3__png.ocr.json",
+    "digest": "61312d4f2c48f82aa0ed827b6248c3be78fc963e1a5f5d3db35a7c41b3d5783e",
+    "n_pages": 2,
+    "source": "reused",
+    "page_input_hashes": {
+      "docs/png/C009-L3_p1.png": "8f222a8162ba465381e17187feb7ed5c48dae92b05eb00197d11915ecca58bdb",
+      "docs/png/C009-L3_p2.png": "8dc828cf7f20e65a5b4ad60bda9e603a3bd3be44fded31dfc8c9cb6e5cde5eb9"
+    },
+    "page_skew_deg": [
+      0.0,
+      0.11
+    ]
+  },
+  "input_text_sha256": "aef9800a2168fa9a20f22512b3760300c779a6ac48b88c3a159e64b7435dbc99"
+}
