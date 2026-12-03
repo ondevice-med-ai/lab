@@ -16,11 +16,13 @@ ground truth:
 
 ![EXP-001: inputs, four pipeline families, shared OCR artefact and independent scoring](docs/assets/exp-001/exp001-workflow.png)
 
-**Results (holdout, official): [`experiments/EXP-001/RESULTS.md`](experiments/EXP-001/RESULTS.md).** On synthetic
+**Design, results table and how to read them: [`experiments/EXP-001`](experiments/EXP-001/).**
+
+**Results (holdout, official), in short:** On synthetic
 reports with layouts its rules were written for, a plain OCR + rules pipeline read about 91% of rows fully correctly in
 about 4 s per report on CPU; small local LLMs (Gemma 4 E2B, Qwen3.5-4B) reached 77-97% in 32-59 s per report (medians) on a 6 GB laptop GPU,
-with overlapping intervals. Reading the native PDF text beat OCR on the page image. Limitations and next tests are
-listed in the results page.
+with overlapping intervals. Reading the native PDF text beat OCR on the page image. Limitations and next tests:
+[`experiments/EXP-001/RESULTS.md`](experiments/EXP-001/RESULTS.md).
 
 | Family | Path |
 |---|---|
