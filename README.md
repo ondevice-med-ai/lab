@@ -38,6 +38,17 @@ and atomic reservation of official runs, pipelines A, B-textlayer, B-OCR and con
 (batch 1 = A + B-textlayer + B-OCR + C); protocol 1.0; official runs completed under `exp001-freeze-1` (2026-12-02).
 See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
 
+## MedGemma 2 follow-up
+
+We tested MedGemma 2 E4B (`UD-IQ2_M`) locally on the same synthetic LabSynth v1 holdout used for the
+[original benchmark](experiments/EXP-001/RESULTS.md). With native PDF text as input, it read **653 of 656
+rows correctly (99.5%)** across 24 reports, with a warm median of **52 seconds per report**.
+
+**Blank-page control.** With direct vision input, MedGemma returned **47 fabricated result rows** on a
+blank page. The PDF-text and OCR-text paths returned **zero result rows** on their empty-input controls.
+All three paths fabricated three document fields. The control was scored separately from the reports
+above.
+
 ## Repository map
 
 ```
