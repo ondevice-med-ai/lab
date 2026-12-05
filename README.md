@@ -1,12 +1,35 @@
-# ondevice-med-ai
+# OnDevice Med AI — Research Lab
 
-**Open Science for On-Device Medical AI.**
+**Open science for local medical-document AI on modest, consumer-grade hardware.**
 
-How accurately and efficiently can we extract, organise and understand health data
-using *only* local compute on consumer devices?
+Our central research question: **How accurately, reliably and efficiently can openly available AI models and local software process medical documents without relying on cloud inference or high-end computing hardware?**
 
-This repository is an open, incremental and reproducible research lab. It is **not**
-a health application and **not** a medical device. All data used so far is synthetic.
+OnDevice Med AI is an independent, incremental, reproducible research initiative. This repository (`ondevice-med-ai/lab`) is its public experimental lab: benchmark protocols, synthetic datasets, local inference pipelines, independent evaluation tools and published results.
+
+## Research objectives
+
+- Evaluate open-source and open-weight language models, vision-language models, OCR engines and document readers under explicit hardware and resource constraints; check each component's actual licence separately.
+- Establish which combinations of models, deterministic methods and quantisation provide the best trade-offs between extraction fidelity, critical errors, latency, memory and deployment footprint.
+- Make experiments reproducible with versioned datasets, frozen configurations, independent ground truth, raw outputs and scoring code.
+- Investigate robustness across document formats, layouts and hardware profiles, including CPU-only and low-memory configurations where feasible.
+- Build evidence and reusable components for privacy-preserving, fully local medical information processing. Future research directions are conditional on experimental findings.
+
+The initial task is faithful extraction of laboratory report data. The research is not restricted to a particular model vendor, and a model-free baseline is essential: a larger model is not automatically a better solution.
+
+This is research software, not a health application or a clinically validated medical device. No real patient documents or clinical decision-making are part of the current benchmark. Model and runtime downloads may require connectivity; inference is local.
+
+## Start here
+
+| If you want to understand… | Read |
+|---|---|
+| Mission, scope and current research status | This README and [research index](docs/INDEX.md) |
+| Agent guidance and evidence hierarchy | [AGENTS.md](AGENTS.md) |
+| Compact machine-readable navigation | [llms.txt](llms.txt) |
+| The current experiment and planned modular selection | [EXP-001 overview](experiments/EXP-001/README.md) |
+| Official findings, caveats and measured configurations | [EXP-001 results](experiments/EXP-001/RESULTS.md) and [full holdout report](experiments/EXP-001/reports/2026-12-02_exp001-holdout/report.md) |
+| Dataset and independent ground truth | [LabSynth v1](datasets/labsynth/v1/README.md) |
+| Reproduce or critically review the experiment | [Protocol](experiments/EXP-001/PROTOCOL.md), [runbook](experiments/EXP-001/RUNBOOK.md), [review guide](docs/REVIEW_GUIDE.md) |
+| Future research directions | [Indicative roadmap](docs/ROADMAP.md) |
 
 ## Modular candidate selection
 
@@ -43,6 +66,8 @@ and atomic reservation of official runs, pipelines A, B-textlayer, B-OCR and con
 See [`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md).
 
 ## MedGemma 2 follow-up
+
+This follow-up is reported separately from the original frozen EXP-001 results. The figures below are a README-level summary; consult the corresponding versioned run and scoring artefacts before treating them as independently reproducible evidence.
 
 We tested MedGemma 2 E4B (`UD-IQ2_M`) locally on the same synthetic LabSynth v1 holdout used for the
 [original benchmark](experiments/EXP-001/RESULTS.md). With native PDF text as input, it read **653 of 656
