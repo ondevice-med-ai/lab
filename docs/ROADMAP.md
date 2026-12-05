@@ -1,5 +1,9 @@
 # Roadmap (indicative - revised after each experiment)
 
+The public research programme evaluates local AI and document-processing methods on resource-constrained consumer hardware, starting with synthetic laboratory reports. The goal is to establish reproducible evidence about accuracy, failure modes, resource efficiency and portability, not to commit to a particular model, application or deployment schedule.
+
+**Current priority:** EXP-001 candidate selection and hybrid evaluation. The original frozen batch 1 is complete; subsequent comparisons and the modular D are distinct extensions. See the [current selection programme](../experiments/EXP-001/README.md#modular-selection-programme-direction-agreed-2026-12-05) and [research index](INDEX.md). The table below describes indicative research directions, not implementation status or commitments to specific candidates.
+
 | Phase | Goal | Candidates | Entry condition |
 |---|---|---|---|
 | **EXP-001** | Compare A/B/C/D pipelines for lab-report extraction | Gemma 4 E2B, Qwen3.5-4B, Docling, PaddleOCR/RapidOCR | in progress |
