@@ -3,6 +3,44 @@
 **Question.** On a consumer laptop, how faithfully and at what cost do different local pipelines extract the
 results printed on a laboratory report (analyte, value, unit, reference range, flag)?
 
+
+## Modular selection programme (direction agreed 2026-12-05)
+
+The next stage uses two candidate-selection tracks before evaluating a new hybrid D. This is a documented design, not an implemented plugin API or a completed benchmark. Existing frozen results below remain unchanged.
+
+| Track | Candidates and comparison | Selection output |
+|---|---|---|
+| LLM extraction | Interchangeable model configurations, separately for native PDF text, OCR text, images/scans, and later image plus preliminary extraction | Preferred configuration per input mode and hardware profile, with field-level errors and trade-offs |
+| Document readers/parsers | Existing RapidOCR + rules; planned Granite Docling V2 500M and, subject to feasibility, 2B with a deterministic extraction adapter | Preferred complete reader-to-extraction pipeline, including mapping failures and resource costs |
+| Hybrid D | Selected reader + selected LLM + explicit routing and merge policies | Evidence that the combination improves accuracy, coverage or cost over its individual components |
+
+Granite is a specialised generative document reader, not a model-free parser. Its DocLang output needs an adapter to the common extraction contract. No candidate is declared a winner here. A result in one modality does not establish superiority in another; individually strongest components may share errors and fail to form the best hybrid.
+
+### Intended interchangeable contracts
+
+1. **ReaderAdapter:** source → versioned document structure (text, tables, reading order, available page/geometry provenance), immutable raw output, diagnostics and measured costs.
+2. **ExtractionAdapter:** document structure → extraction-1 plus ambiguity signals. Deterministic mapping has its own version and never reads ground truth.
+3. **LLMAdapter:** source and/or preliminary extraction under an explicit input profile → candidate extraction, raw output and available provenance.
+4. **RoutingPolicy:** observable structural signals → fallback decision and reason. Truncation, unparsed rows or ambiguous cell associations are candidates; clinically unusual printed values are not transcription errors.
+5. **MergePolicy:** validate and retain, integrate, flag conflict or abstain. Invalid/truncated model output cannot replace the first stage; agreement is not proof; numeric disagreements are not resolved by self-reported confidence. Preserve both readings.
+6. **Local orchestrator:** per-document ID/hash and stage ledger, attempts, versions, raw artefacts, routing/merge decisions, failures, cancellation/resume and resource costs. The independent scorer alone reads ground truth.
+
+Pipeline configuration selects versioned reader_id, extraction_adapter_id, llm_id, input_profile, routing_policy_id and merge_policy_id. A registry must declare input/schema capabilities, runtime, precision, context limits, licence and hardware requirements. Adding a reader or LLM means a compatible adapter, contract tests and a new pinned configuration, not hardcoding a model into D. No current implementation is claimed for these interfaces.
+
+### Selection and reporting
+
+Use the same inputs and scorer within each comparison; report native-text and image paths separately. Select on dev using criteria fixed before evaluation, then freeze components and policies. Reusing an already observed reference set is retrospective evaluation, not a new blind holdout. Preserve the original official plan, freeze, runs and scores; extensions require their own registered configurations.
+
+The comparison report should expose, per modality and hardware profile: candidate/version, evidence links, status (measured / smoke only / planned / blocked), record and field accuracy, omissions, hallucinations, failures, latency and resource footprint, selected candidate or no conclusive winner, alternatives and reasons. New data categories require explicit dataset/schema coverage; laboratory-field results do not establish competence on every medical document.
+
+Before hybrid evaluation, inspect complementary errors on dev. Compare the reader alone, the LLM alone under the relevant input profile, and D on matched documents. Measure recoveries versus regressions, fallback frequency, automatic coverage/abstention and full-denominator accuracy. Ground truth must never route or choose outputs at inference time. Image plus reader output is a separate hypothesis: it can help or propagate errors and increase context costs.
+
+### Reusable extraction path
+
+The same component contracts are intended to support downstream local applications while this repository remains the benchmarking reference. Promoting a candidate requires regression checks, resource/runtime/licence compatibility, a pinned deployment configuration and rollback. New releases never silently replace a deployed model. Experimental extraction quality is not clinical validation.
+
+Immediate order: finish the Granite 500M adapter and dev checks; assess 2B feasibility; compare standalone readers; select candidates per mode; register and evaluate a new modular D. No new dataset, clinical task or production deployment is introduced by this document.
+
 ## Design
 
 ![EXP-001 design: inputs, four pipeline families, shared OCR artefact, independent scoring](../../docs/assets/exp-001/exp001-workflow.png)
