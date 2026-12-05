@@ -8,6 +8,10 @@ using *only* local compute on consumer devices?
 This repository is an open, incremental and reproducible research lab. It is **not**
 a health application and **not** a medical device. All data used so far is synthetic.
 
+## Modular candidate selection
+
+EXP-001 is moving toward two extensible selection tracks: LLMs by input mode and document readers/parsers, followed by a configurable hybrid D. See the [selection programme, component contracts and reporting criteria](experiments/EXP-001/README.md#modular-selection-programme-direction-agreed-2026-12-05). This is the intended next architecture; existing frozen results remain the evidence baseline and the new interfaces are not yet implemented.
+
 ## Current focus: EXP-001
 
 **Benchmarking local AI pipelines for clinical laboratory report extraction.**
