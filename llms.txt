@@ -1,0 +1,29 @@
+# OnDevice Med AI — Research Lab
+
+> Open science for evaluating openly available AI models and local medical-document processing on modest, consumer-grade hardware. The current benchmark uses synthetic laboratory reports and local inference, with independent scoring, critical-error analysis, latency and resource measurement. This is research software, not clinical validation.
+
+Read the public sources below. Distinguish frozen official results from exploratory runs, follow-up summaries and plans. These links provide navigation, not proof of automatic indexing by external AI systems.
+
+## Start here
+
+- [Mission and overview](https://github.com/ondevice-med-ai/lab/blob/main/README.md): research goals, scope and current experiment.
+- [Research index](https://github.com/ondevice-med-ai/lab/blob/main/docs/INDEX.md): evidence hierarchy, status, code and decision map.
+- [Agent guide](https://github.com/ondevice-med-ai/lab/blob/main/AGENTS.md): guidance for working in the repository.
+- [EXP-001 overview](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/README.md): pipeline families and modular candidate-selection direction.
+- [Results and limitations](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RESULTS.md): original frozen benchmark.
+- [Official holdout report](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/reports/2026-12-02_exp001-holdout/report.md): generated evidence and provenance.
+- [Protocol](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/PROTOCOL.md): experimental design.
+- [LabSynth v1](https://github.com/ondevice-med-ai/lab/blob/main/datasets/labsynth/v1/README.md): synthetic dataset and ground truth.
+- [Runbook](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/RUNBOOK.md): reproducibility.
+- [Review guide](https://github.com/ondevice-med-ai/lab/blob/main/docs/REVIEW_GUIDE.md): independent review.
+- [Roadmap](https://github.com/ondevice-med-ai/lab/blob/main/docs/ROADMAP.md): conditional future research.
+- [Licensing](https://github.com/ondevice-med-ai/lab/blob/main/LICENSING.md): original code, data and third-party terms.
+
+## Optional
+
+- [Development appendix](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/reports/2026-12-02_exp001-dev-appendix/report.md): exploratory results.
+- [External check](https://github.com/ondevice-med-ai/lab/blob/main/experiments/EXP-001/reports/2026-12-02_exp001-external-gritworks/report.md): limited external evidence.
+- [Lab notebook](https://github.com/ondevice-med-ai/lab/blob/main/docs/LAB_NOTEBOOK.md): chronological record.
+- [Decision records](https://github.com/ondevice-med-ai/lab/tree/main/docs/decisions): design rationale.
+- [Source code](https://github.com/ondevice-med-ai/lab/tree/main/src/omai): implementation.
+- [Tests](https://github.com/ondevice-med-ai/lab/tree/main/tests): regression checks.
